@@ -18,6 +18,10 @@ struct FFloorLayoutParams
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 NumTiles = 4;
 
+	// The run's floor, from 1: it says which boss the floor ends with (UTileTemplate::BossNumber)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 Floor = 1;
+
 	// The walk goes right (+Y) with this chance (percent); going right lowers it, going up or down raises it
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 InitialChanceOfGoingRight = 100;

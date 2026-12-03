@@ -105,4 +105,12 @@ public:
 	/** Test setup: Target's arbiter holds no token (every character in the world lets go), before each scenario. */
 	UFUNCTION(BlueprintCallable, Category = "MyGame|Testing")
 	static bool ClearTokensForTest(AActor* Target);
+
+	/**
+	 * The plugin's checks of a pattern (AssPatternCheck) for the character that runs it: its slots are the character
+	 * Blueprint's grants, its phase effects the pattern asset's own list. Each finding as "error: ..." or "warning: ...";
+	 * none when the pattern is sound. PawnClass may be none: the slots then aren't checked.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "MyGame|Testing")
+	static TArray<FString> CheckPattern(const class UMyPatternAsset* Pattern, TSubclassOf<class AMyCharacter> PawnClass);
 };

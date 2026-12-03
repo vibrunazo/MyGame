@@ -25,4 +25,12 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pattern")
 	TMap<int32, FString> TreeTaskNames;
+
+	/**
+	 * The effects the definition's phases name (FAssAIPhase::Effects), by that name: on the pawn exactly as long as it is
+	 * in the phase (the second boss's beast, faster on its feet and in its swings). Each lasts until removed and takes
+	 * no set-by-caller magnitude.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pattern")
+	TMap<FName, TSubclassOf<class UGameplayEffect>> PhaseEffects;
 };

@@ -45,6 +45,11 @@ run = "Tests/framerate.py:suite"
 speed = "own"                      # its 1x and 3x runs
 
 [[suite]]
+name = "boss2"
+kind = "pie"
+run = "Tests/boss2.py:suite"       # the second boss: its pattern's phases, reactions and moves, in play
+
+[[suite]]
 name = "dumps"
 kind = "pie"
 run = "Tests/dumps.py:suite"         # Step 0c's content dumps (abilities, effects, montages, AI, graphs, tags)

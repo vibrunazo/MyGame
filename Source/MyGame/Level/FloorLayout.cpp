@@ -36,6 +36,25 @@ namespace
 			return Tiles[Stream.RandRange(0, Tiles.Num() - 1)];
 		}
 
+		// The floor's boss tile. The bosses take the floors in turn by their Boss number: the first floor the lowest, the
+		// next floor the next, round again after the highest. Among one boss's tiles, a random one: one draw, as any pick,
+		// so a boss added to the catalogue leaves the floors of the others as they were
+		UTileTemplate* PickBoss(int32 Difficulty, int32 Floor) const
+		{
+			TArray<UTileTemplate*> Tiles = TemplatesOfType(ETileType::Boss, Difficulty);
+			TArray<int32> Numbers;
+			for (const UTileTemplate* Tile : Tiles) Numbers.AddUnique(Tile->BossNumber);
+			if (Numbers.Num() == 0)
+			{
+				UE_LOG(LogTemp, Error, TEXT("No room in the catalogue for type %d, difficulty %d, doored %d"), (int32)ETileType::Boss, Difficulty, -1);
+				return nullptr;
+			}
+			Numbers.Sort();
+			const int32 Wanted = Numbers[(FMath::Max(Floor, 1) - 1) % Numbers.Num()];
+			Tiles = Tiles.FilterByPredicate([Wanted](const UTileTemplate* Tile) { return Tile->BossNumber == Wanted; });
+			return Tiles[Stream.RandRange(0, Tiles.Num() - 1)];
+		}
+
 		bool HasNeighborOfType(FIntPoint Coord, ETileType Type) const
 		{
 			for (const FIntPoint& Dir : Directions)
@@ -66,7 +85,7 @@ namespace
 				FPlannedTile Planned;
 				Planned.Coord = FIntPoint(X, Y);
 				if (i == 0) Planned.Template = PickTemplate(ETileType::Empty, Difficulty);
-				else if (i == Params.NumTiles - 1) Planned.Template = PickTemplate(ETileType::Boss, Difficulty);
+				else if (i == Params.NumTiles - 1) Planned.Template = PickBoss(Difficulty, Params.Floor);
 				else if (DooredIndex > 0 && i == DooredIndex)
 				{
 					Planned.Template = PickTemplate(ETileType::Enemies, Difficulty, 1);

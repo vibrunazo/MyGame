@@ -95,6 +95,19 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "My AI Controller|Pattern")
 	bool IsPatternRunning() const;
 
+	/** The pattern's phase (its index in the pattern's phases), -1 before it starts. */
+	UFUNCTION(BlueprintPure, Category = "My AI Controller|Pattern")
+	int32 GetPatternPhase() const;
+
+#if WITH_EDITOR
+	// PIE test hooks: where the pattern is (its phase, tactic, combo and command), and what it announced since it started
+	// (UMyPatternDriver::GetLog)
+	UFUNCTION(BlueprintCallable, Category = "Testing")
+	FString DescribePatternForTest() const;
+	UFUNCTION(BlueprintCallable, Category = "Testing")
+	TArray<FString> GetPatternLogForTest() const;
+#endif
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void OnPossess(APawn* InPawn) override;

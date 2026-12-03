@@ -5,6 +5,7 @@ The `loop` suite of `unreal-agent test` (`suite(ctx)`).
 Checks (each prints PASS/FAIL, the JSON keeps the states seen):
   floor_clear   killing the boss room and touching the flag travels to floor 2, one room bigger
   carry_over    health, items and learned moves (a book's move included) survive the travel
+  boss_by_floor the first floor ends in the first boss's room, the second in the second boss's, with that boss in it
   no_control    after the flag the player can't move
   game_over     dying shows the game over screen
   new_run       a new run is floor 1 again: full health, no items, starting moves only
@@ -235,6 +236,12 @@ def run_all():
           and abs(floor2_state["player"]["Health"] - 70.0) < 0.5,
           f'items {floor2_state["items"]}, health {floor2_state["player"]["Health"]}, '
           f'moves kept {floor2_state["abilities"] == before["abilities"]}')
+    # the bosses take the floors in turn: the first floor ends in the first boss's room, the second in the second's,
+    # with the second boss in it
+    boss_rooms = {n: sorted(t["map"] for t in level["tiles"] if "Boss" in t["map"]) for n, level in (("floor1", floor1), ("floor2", floor2))}
+    boss_rooms["in_play"] = sorted(c["class"] for c in tool("list_characters") if "Boss" in c["class"])
+    results["bosses"] = boss_rooms
+    check("boss_by_floor", boss_rooms == {"floor1": ["TileBoss01"], "floor2": ["TileBoss02"], "in_play": ["BP_Boss2_C"]}, boss_rooms)
     icons_floor2 = tool("hud_ability_icons", slots=ALL_SLOTS)
     results["icons"] = {"floor1": icons_floor1, "floor2": icons_floor2}
     check("hud_icons_all", icons_floor1 == icons_floor2 and icons_floor1.get("11"), {"floor1": icons_floor1, "floor2": icons_floor2})

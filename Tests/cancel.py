@@ -58,10 +58,19 @@ def enemy_runs():
                            player_x=px, player={"Defense": 1.0}, setup=[target_player("boss")]), "boss"
 
 
+def second_boss_runs():
+    """The second boss's moves, after every run recorded before it existed."""
+    for move, _, duration in strict.BOSS2_MOVES:
+        for name, px in (("hit", CLOSE), ("miss", FAR)):
+            yield scenario(f"boss2_{move}_{name}", activate(0.0, "boss", f"boss2_{move}"), duration, enemies=[enemy("boss", "boss2", x=X + 30)],
+                           player_x=px, player={"Defense": 1.0}, setup=[target_player("boss")]), "boss"
+
+
 def runs():
     ar.DUMMY[0] = {"path": strict.DUMMY_PATH}
     yield from player_runs()
     yield from enemy_runs()
+    yield from second_boss_runs()
 
 
 def states(record, role):

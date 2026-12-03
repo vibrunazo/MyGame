@@ -488,6 +488,51 @@ class MyGameTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def check_pattern(pattern_path: str, pawn_blueprint_path: str = "") -> str:
+        """The plugin's checks of a pattern asset (MyGameEditorLibrary.CheckPattern): its errors and warnings. Reads assets
+        only; PIE need not run.
+
+        Args:
+            pattern_path: The pattern asset's package path (/Game/Blueprints/AI/Patterns/PA_Boss2).
+            pawn_blueprint_path: The character Blueprint that runs it, whose grants fill its slots; none: slots unchecked.
+
+        Returns:
+            JSON ["error: ...", "warning: ...", ...], empty when the pattern is sound.
+        """
+        pattern = unreal.load_asset(pattern_path)
+        if not pattern:
+            raise RuntimeError(f"no pattern at {pattern_path}")
+        pawn = None
+        if pawn_blueprint_path:
+            name = pawn_blueprint_path.rsplit("/", 1)[1]
+            pawn = unreal.load_class(None, f"{pawn_blueprint_path}.{name}_C")
+        return json.dumps([str(f) for f in unreal.MyGameEditorLibrary.check_pattern(pattern, pawn)])
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def pattern_state(actor_path: str, log_from: int = 0) -> str:
+        """Where an AI character's pattern is, and what it announced since it started (UMyPatternDriver::GetLog).
+
+        Args:
+            actor_path: Full path of a PIE AI character.
+            log_from: The log's lines from this one on (the log keeps its last 512).
+
+        Returns:
+            JSON {"phase": its index or -1, "where": the driver's description, "log": ["<seconds> <Phase|Tactic|Combo|Command>
+            <name> [<why>]", ...], "lines": how many lines the log holds}.
+        """
+        char = unreal.find_object(None, actor_path)
+        if not char:
+            raise RuntimeError(f"no actor at {actor_path}")
+        controller = char.get_controller()
+        if not (controller and isinstance(controller, unreal.MyAIController) and controller.uses_pattern()):
+            raise RuntimeError(f"{actor_path} runs no pattern")
+        log = [str(line) for line in controller.get_pattern_log_for_test()]
+        return json.dumps({"phase": controller.get_pattern_phase(), "where": str(controller.describe_pattern_for_test()),
+                           "log": log[int(log_from):], "lines": len(log)})
+
+    @toolset_registry.tool_call
+    @staticmethod
     def ai_move(actor_path: str, stop: bool = False) -> str:
         """An AI character's path following: its status, and optionally a stop from outside its pattern's mover (as an
         abort the mover didn't ask for: the case that left a chase standing before AbilityStrategySystem 0.19).

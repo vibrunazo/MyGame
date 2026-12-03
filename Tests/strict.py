@@ -46,6 +46,7 @@ CHARS = {
     "kicker": "/Game/Blueprints/Chars/EKicker/BP_EnemyKicker.BP_EnemyKicker_C",
     "wizard": "/Game/Blueprints/Chars/EWizard/BP_EnemyWizard.BP_EnemyWizard_C",
     "boss": "/Game/Blueprints/Chars/Boss1/BP_Boss1.BP_Boss1_C",
+    "boss2": "/Game/Blueprints/Chars/Boss2/BP_Boss2.BP_Boss2_C",
 }
 ABILITY = {  # the templates the enemies' grants run (Ass Plan.md Step 4)
     "enemy1": "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
@@ -57,6 +58,8 @@ ABILITY = {  # the templates the enemies' grants run (Ass Plan.md Step 4)
     "boss_smash": "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
     "boss_summon": "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSummon1",
     "boss_debuff": "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
+    **{f"boss2_{move.lower()}": f"/Game/Blueprints/Chars/Boss2/AT_Boss2_{move}"
+       for move in ("Swipe", "Heavy", "Sweep", "Shot", "StepLeft", "StepRight", "PowerUp", "Claw", "Lunge")},
 }
 # timed effects a scenario can leave on the player; the next one starts without them (their end would fall at a time the
 # wall clock between scenarios decides)
@@ -205,6 +208,20 @@ def boss_room():
                    setup=[target_player("boss")])
 
 
+BOSS2_MOVES = (("swipe", 2.0, 4.0), ("heavy", None, 2.2), ("sweep", None, 3.0), ("shot", None, 2.2), ("stepleft", None, 1.0),
+               ("stepright", None, 1.0), ("powerup", None, 3.0), ("claw", 1.3, 2.8), ("lunge", None, 2.8))
+
+
+def second_boss():
+    """The second boss's nine moves, started directly against the player in the start room (its combos twice, for their
+    second montage). They come last, after every scenario recorded before the boss existed."""
+    for move, twice, duration in BOSS2_MOVES:
+        ability = f"boss2_{move}"
+        inputs = activate(0.0, "boss", ability) + (again(twice, "boss", ability) if twice else [])
+        yield scenario(ability, inputs, duration, enemies=[enemy("boss", "boss2", x=X + 30)], player={"Defense": 1.0},
+                       setup=[target_player("boss")])
+
+
 def scenarios():
     ar.DUMMY[0] = {"path": DUMMY_PATH}
     yield from player_moves()
@@ -213,6 +230,7 @@ def scenarios():
     yield from ai_on()
     yield from added()
     yield scenario("fire_hands_punch", [at(0.0, "give_item", item_asset_path=ar.ITEMS + "DA_ItemFireHands")] + tap("Punch", 0.2), 6.0)
+    yield from second_boss()
 
 
 def resolve(value, paths):
@@ -227,8 +245,10 @@ def resolve(value, paths):
     return value
 
 
-def run(sc, base, query=None):
-    """Runs one scenario and returns its record; query names roles whose frames also list what they could start."""
+def run(sc, base, query=None, after=None):
+    """Runs one scenario and returns its record; query names roles whose frames also list what they could start. after,
+    if given, is called with the roles' paths before the scenario's actors are removed, and its answer returned beside the
+    record: (record, answer)."""
     for b in ("Punch", "Kick", "Cast", "Jump", "Super", "Ultra"):
         tool("press_input", button=b, pressed=False)
     tool("move_input", forward=0.0, right=0.0)
@@ -266,10 +286,11 @@ def run(sc, base, query=None):
     r = wait_until(lambda: (t := tool("timeline_result"))["done"] and t, timeout=180, every=0.1, what=f"the {sc['name']} timeline")
     if r["result"].get("errors"):
         raise RuntimeError(f"{sc['name']}: inputs failed: {r['result']['errors']}")
+    answer = after(paths) if after else None
     for cls in CLEANUP:
         for path in sorted(set(tool("actors_of_class", class_path=cls)) - before[cls]):
             tool("destroy_actor", actor_path=path)
-    return r["result"]["record"]
+    return (r["result"]["record"], answer) if after else r["result"]["record"]
 
 
 def granted():

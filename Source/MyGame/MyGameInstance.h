@@ -35,11 +35,19 @@ public:
 	void SeedFloor();
 	// A fresh stream as SeedFloor leaves it, for planning the floor from its seed alone (AFloorBuilder::PlanTiles)
 	FRandomStream MakeFloorStream() const;
-	// The room -Room=N asks the first floor to start in, once per session; -1 when none
+	// The room -Room=N asks the first floor to start in, once per session; -1 when none, BossRoom for -Room=boss
 	int32 TakeStartRoom();
+	// What TakeStartRoom gives for -Room=boss: the floor's boss room, whatever its number on this seed
+	static constexpr int32 BossRoom = MAX_int32;
 	// Dev: moves the player into a room of this floor (console: GoToRoom 3; the room numbers are in the dev overlay)
 	UFUNCTION(Exec, BlueprintCallable, Category = "MyGI|Dev")
 	void GoToRoom(int32 Room);
+	// Dev: moves the player into this floor's boss room (console: GoToBoss)
+	UFUNCTION(Exec, BlueprintCallable, Category = "MyGI|Dev")
+	void GoToBoss();
+	// Dev: this run's floor N from its start, the player as it is now (console: GoToFloor 2)
+	UFUNCTION(Exec, BlueprintCallable, Category = "MyGI|Dev")
+	void GoToFloor(int32 Floor);
 	// What carries over to the next floor, taken from the player when the floor is cleared
 	void StoreCharStats();
 	void SetCharRef(class AMyCharacter* NewRef);

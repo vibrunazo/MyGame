@@ -1,0 +1,338 @@
+"""The second boss: its pattern's decisions, checked in play.
+
+The `boss2` suite of `unreal-agent test` (`suite(ctx)`). A fresh BP_Boss2 in the start room of seed 6032 (two tiles
+joined: 40 m along Y), the player in front of it, each scenario recorded by the strict recorder (strict.run) and judged
+by what the boss's pattern announced (the `pattern_state` hook: its phases, tactics, combos and commands) and by the
+record's events. No baseline: asserts.
+
+  pattern_sound     the plugin's checks of PA_Boss2 against BP_Boss2's grants and its phase effects find nothing
+  hunter_close      the player in his reach, idle: he stays the hunter in his Close tactic and plays strings (a swipe, a
+                    swipe, a heavy); no sweep, claw, lunge or roar
+  shoots_attacker   the player punches while he circles or walks in: within half a second his walk is cut for a shot,
+                    and its pellets hit
+  hunter_ranged     the player far off: the Ranged tactic, a shot first and then the chase, which closes the distance
+  long_reach        at 70% health: one roar, the Long reach phase, and his strings are sweeps; no claw, no lunge
+  beast             from full health to 40% in one go: straight to the Beast phase (never Long reach), one roar, the
+                    beast's effect on him (faster on his feet and in his swings), then claws, lunges and the heavy
+                    only: no shot, swipe, sweep or step
+  beast_from_long   70% and then 40%: Hunter, Long reach, Beast, a roar each, and the beast's effect
+  beast_pounces     the beast with the player 5 m off: it lunges
+  hunter_staggered  the player's punch lands as his first swipe starts: he starts that swipe again once he recovers,
+                    and the string goes on to its heavy (three swipes started, one heavy)
+  beast_staggered   the player's punch lands as its first claw starts: that claw is lost and the other two follow
+                    (three claws started, never a fourth)
+  shoots_runner     the player backs off as the string's heavy starts and is still walking as the string ends: a shot
+                    follows the string at once
+  hunts_runner      the player walks away while the beast prowls: the prowl is cut for a lunge
+  no_failed_moves   in all of the above, no command of his was skipped and no move of his failed (no path, pinned, no
+                    point to circle to)
+  own_room          the run's second floor ends in his room, and there, left to himself, he notices the player 4 m in
+                    front of him and fights: combos start, he comes down to the player, no move fails
+
+`MYGAME_BOSS2_REACH=1 unreal-agent test --only boss2` measures instead: every move started at a row of distances, and
+whether it hit, which is where the pattern's ranges (mygame_tools/patterns.py, B2) come from.
+"""
+import json
+import math
+import os
+
+import mygame
+from mygame import tool, wait_game, wait_loaded, wait_until
+import ability_regression as ar
+import strict
+from strict import activate, at, enemy, scenario, tap, target_player
+
+PATTERN = "/Game/Blueprints/AI/Patterns/PA_Boss2"
+BLUEPRINT = "/Game/Blueprints/Chars/Boss2/BP_Boss2"
+BEAST_EFFECT = "/Game/Blueprints/Chars/Boss2/GE_Boss2Beast"
+# The boss stands here facing +Y, the player in front of it at a distance between their capsules' edges
+BOSS = (0.0, -600.0)
+RADII = 36.0 + 36.0
+# the start room's inside, where the player is kept (the heavy sends it flying): x0, x1, y0, y1
+ROOM = (-600.0, 600.0, -900.0, 2900.0)
+MOVES = ("Swipe", "Heavy", "Sweep", "Shot", "PowerUp", "Claw", "Lunge")
+REACH_ROWS = (40.0, 80.0, 120.0, 160.0, 200.0, 250.0, 300.0, 400.0, 500.0, 650.0, 800.0, 1000.0)
+HEALTH = 1000.0  # every scenario's boss: strict.run's
+PUNCH_LANDS = 0.4  # the player's punch lands this long after its press
+results = {}
+FAILED = []  # every fight's commands that were skipped or failed: [scenario, seconds, command, why]
+
+
+def facing(gap, **more):
+    """The scenario's places: the boss at BOSS facing the player, who stands `gap` cm from it (edge to edge), facing it."""
+    return dict(enemies=[enemy("boss", "boss2", x=BOSS[0], y=BOSS[1], yaw=90.0, **more)], player_x=BOSS[0], player_y=BOSS[1] + gap + RADII,
+                player_yaw=-90.0)
+
+
+def hits(record):
+    """The player's losses of health in a record: [[time, amount], ...]."""
+    return [[round(e[1], 3), round(e[5] - e[6], 2)] for e in record["events"]
+            if e[2] == "attribute" and e[3] == "player" and e[4] == "Health" and e[6] < e[5]]
+
+
+def started(record, role="boss"):
+    """The moves a role started, in order: [[time, the move's name], ...] (AT_Boss2_Swipe is Swipe)."""
+    return [[round(e[1], 3), e[5].rsplit("/", 1)[-1].replace("AT_Boss2_", "")] for e in record["events"]
+            if e[2] == "ability" and e[3] == role and e[4] == "activated"]
+
+
+def reach(base):
+    """Each damaging move at each distance: the damage it dealt, and how far the boss travelled."""
+    out = {}
+    for move in MOVES:
+        row = {}
+        for gap in REACH_ROWS:
+            record = strict.run(scenario(f"reach_{move}_{gap:.0f}", activate(0.0, "boss", f"boss2_{move.lower()}"), 3.5,
+                                         player={"Defense": 1.0}, setup=[target_player("boss")], **facing(gap)), base)
+            frames = record["frames"]["boss"]
+            row[f"{gap:.0f}"] = dict(damage=round(sum(h[1] for h in hits(record)), 1), first=(hits(record) or [[None]])[0][0],
+                                     travelled=round(max(f[3] for f in frames) - frames[0][3], 1))
+        out[move] = row
+        print(f"  {move}: " + ", ".join(f"{gap} {'%.0f' % r['damage'] if r['damage'] else '-'}" for gap, r in row.items())
+              + f" | travels {max(r['travelled'] for r in row.values()):.0f} cm, first hit at {min((r['first'] for r in row.values() if r['first'] is not None), default=None)} s")
+    return out
+
+
+def wake(t=0.0):
+    return [at(t, "set_ai_enabled", actor_path="@boss", enabled=True)]
+
+
+def health(t, percent):
+    """The boss's health set to a share of its maximum, as a hit would leave it."""
+    return [at(t, "set_character_attribute", actor_path="@boss", attribute="Health", value=HEALTH * percent / 100.0),
+            at(t + 0.02, "refresh_health", actor_path="@boss")]
+
+
+def punch_at(record, t):
+    """The player turned to where the boss stands at t in a record of the same scenario, then its punch pressed at t."""
+    row = lambda role: min(record["frames"][role], key=lambda f: abs(f[1] - t))
+    boss, player = row("boss"), row("player")
+    yaw = math.degrees(math.atan2(boss[3] - player[3], boss[2] - player[2]))
+    return [at(max(0.0, t - 0.03), "set_player_facing", yaw=yaw)] + tap("Punch", t)
+
+
+def walk_away(record, t, until):
+    """The player walking straight away from where the boss stands at t in a record of the same scenario, from t until
+    `until` (the stick's forward is the world's +X, its right +Y)."""
+    row = lambda role: min(record["frames"][role], key=lambda f: abs(f[1] - t))
+    boss, player = row("boss"), row("player")
+    dx, dy = player[2] - boss[2], player[3] - boss[3]
+    d = math.hypot(dx, dy) or 1.0
+    return [at(t, "move_input", forward=dx / d, right=dy / d), at(until, "move_input", forward=0.0, right=0.0)]
+
+
+def fight(name, gap, inputs, duration, base, player=None):
+    """One scenario with the boss's AI on: its record, the moves it started and what its pattern announced, by kind
+    ({"phase": [[seconds, name, why], ...], "tactic": ..., "combo": ..., "command": ...}; why is "" for an entry or a start)."""
+    sc = scenario(name, wake() + inputs, duration, player=player, setup=[target_player("boss")], bounds=ROOM, **facing(gap))
+    record, state = strict.run(sc, base, after=lambda paths: tool("pattern_state", actor_path=paths["boss"]))
+    log = {"phase": [], "tactic": [], "combo": [], "command": []}
+    for line in state["log"]:
+        seconds, kind, rest = line.split(" ", 2)
+        name_, _, why = rest.partition(" [")
+        log[kind.lower()].append([float(seconds), name_, why.rstrip("]")])
+    moves = started(record)
+    frames = record["frames"]
+    gaps = [((b[2] - p[2]) ** 2 + (b[3] - p[3]) ** 2) ** 0.5 - RADII for b, p in zip(frames["boss"], frames["player"])]
+    out = dict(record=record, moves=moves, log=log, phase=state["phase"], where=state["where"], hits=hits(record), gaps=gaps)
+    results[name] = {k: out[k] for k in ("moves", "log", "phase", "where", "hits")}
+    # a command that was skipped or whose move failed (no path, pinned, no point to strafe to): none is expected
+    FAILED.extend([name] + c for c in log["command"] if c[2])
+    print(f"  {name}: phases {[p[1] for p in log['phase']]}, tactics {[t[1] for t in log['tactic']]}")
+    print(f"    combos {[(c[0], c[1] + (' [' + c[2] + ']' if c[2] else '')) for c in log['combo']]}")
+    print(f"    moves {moves}; the player lost {sum(h[1] for h in out['hits']):.0f}")
+    return out
+
+
+def names(rows, cut=False):
+    """The names of a log's starts (or, cut, of what was cut, skipped or failed)."""
+    return [r[1] for r in rows if bool(r[2]) == cut]
+
+
+def effects(record, role, effect):
+    """When an effect went on a role and came off it: ([times on], [times off])."""
+    on = [e[1] for e in record["events"] if e[2] == "effect" and e[3] == role and e[4] == effect]
+    off = [e[1] for e in record["events"] if e[2] == "removed" and e[3] == role and e[4] == effect]
+    return on, off
+
+
+def run_all(base):
+    problems = []
+
+    def check(name, ok, detail):
+        results.setdefault("checks", {})[name] = {"pass": bool(ok), "detail": detail}
+        print(f"  {'PASS' if ok else 'FAIL'} {name}: {str(detail)[:300]}")
+        if not ok:
+            problems.append(f"{name}: {str(detail)[:300]}")
+
+    findings = tool("check_pattern", pattern_path=PATTERN, pawn_blueprint_path=BLUEPRINT)
+    check("pattern_sound", findings == [], findings)
+
+    # the hunter, the player within his reach and idle (its Defense keeps it alive; pushes still move it)
+    f = fight("hunter_close", 60.0, [], 14.0, base)
+    used = {m[1] for m in f["moves"]}
+    strings = names(f["log"]["combo"]).count("String")
+    check("hunter_close", names(f["log"]["phase"]) == ["Hunter"] and strings >= 1 and {"Swipe", "Heavy"} <= used
+          and not used & {"Sweep", "Claw", "Lunge", "PowerUp"},
+          dict(phases=names(f["log"]["phase"]), strings=strings, moves=sorted(used)))
+
+    # the shot that answers an attack: he is circling or walking in from 3 m off (no move of his own yet), the player
+    # punches the air
+    punched = 0.3
+    f = fight("shoots_attacker", 300.0, tap("Punch", punched), 4.0, base, player={"Defense": 1.0})
+    answer = next((c[0] for c in f["log"]["combo"] if c[1] == "Shoot the attacker" and not c[2]), None)
+    cut = [c[1] for c in f["log"]["combo"] if c[2] == "Reaction Cut"]
+    shots = [m[0] for m in f["moves"] if m[1] == "Shot"]
+    check("shoots_attacker", answer is not None and punched <= answer <= punched + 0.5 and cut and shots and f["hits"],
+          dict(punched=punched, answered=answer, cut=cut, shots=shots, hits=f["hits"][:5]))
+
+    # the hunter at range: a shot, then the chase
+    f = fight("hunter_ranged", 900.0, [], 6.0, base)
+    first = f["moves"][0] if f["moves"] else None
+    check("hunter_ranged", "Ranged" in names(f["log"]["tactic"]) and names(f["log"]["combo"])[:1] == ["Shoot and close"]
+          and first and first[1] == "Shot" and f["gaps"][-1] < f["gaps"][0] - 300.0,
+          dict(tactics=names(f["log"]["tactic"]), combos=names(f["log"]["combo"])[:4], first=first,
+               gap=[round(f["gaps"][0]), round(f["gaps"][-1])]))
+
+    # his long reach, at 70% health
+    f = fight("long_reach", 60.0, health(0.5, 70), 14.0, base)
+    used = [m[1] for m in f["moves"]]
+    after = used[used.index("PowerUp") + 1:] if "PowerUp" in used else []
+    check("long_reach", names(f["log"]["phase"]) == ["Hunter", "Long reach"] and used.count("PowerUp") == 1 and "Sweep" in after
+          and "Long string" in names(f["log"]["combo"]) and not set(after) & {"Claw", "Lunge"},
+          dict(phases=names(f["log"]["phase"]), roars=used.count("PowerUp"), after=sorted(set(after))))
+
+    # the beast, from full health to 40% in one go
+    f = fight("beast", 60.0, health(0.5, 40), 16.0, base)
+    used = [m[1] for m in f["moves"]]
+    after = used[used.index("PowerUp") + 1:] if "PowerUp" in used else []
+    on, off = effects(f["record"], "boss", BEAST_EFFECT)
+    speeds = [e[6] for e in f["record"]["events"] if e[2] == "attribute" and e[3] == "boss" and e[4] == "MoveSpeed"]
+    check("beast", names(f["log"]["phase"]) == ["Hunter", "Beast"] and used.count("PowerUp") == 1 and len(on) == 1 and not off
+          and "Claw" in after and set(after) <= {"Claw", "Lunge", "Heavy"} and f["phase"] == 1,
+          dict(phases=names(f["log"]["phase"]), roars=used.count("PowerUp"), effect=[on, off], after=sorted(set(after)),
+               speeds=sorted(set(round(s) for s in speeds))))
+
+    # the beast by way of his long reach
+    f = fight("beast_from_long", 60.0, health(0.5, 70) + health(6.0, 40), 14.0, base)
+    used = [m[1] for m in f["moves"]]
+    on, off = effects(f["record"], "boss", BEAST_EFFECT)
+    check("beast_from_long", names(f["log"]["phase"]) == ["Hunter", "Long reach", "Beast"] and used.count("PowerUp") == 2
+          and len(on) == 1 and not off,
+          dict(phases=names(f["log"]["phase"]), roars=used.count("PowerUp"), effect=[on, off]))
+
+    # the beast, the player 5 m off: it pounces
+    f = fight("beast_pounces", 500.0, health(0.2, 40), 12.0, base)
+    used = [m[1] for m in f["moves"]]
+    after = used[used.index("PowerUp") + 1:] if "PowerUp" in used else []
+    check("beast_pounces", "Lunge" in after and "Shot" not in after and {"Pounce", "Hunt the runner"} & set(names(f["log"]["combo"])),
+          dict(after=after, combos=names(f["log"]["combo"])))
+    # a punch that lands in the middle of a string: the hunter starts the cut swipe again (his string is whole), the
+    # beast loses the cut claw and goes on (a stagger costs it one swipe, not the string). Each scenario runs twice, as
+    # it repeats: once to find when the string starts and where the two stand, then with the player turned to the boss
+    # and punching so that the punch lands just after the string's first move starts
+    for name, combo, move, start, gap in (("hunter_staggered", "String", "Swipe", [], 20.0), ("beast_staggered", "Claws", "Claw", health(0.5, 40), 60.0)):
+        plain = fight(name + "_plain", gap, start, 12.0, base)
+        begins = next((c[0] for c in plain["log"]["combo"] if c[1] == combo and not c[2]), None)
+        if begins is None:
+            check(name, False, f"no {combo} to stagger")
+            continue
+        press = max(0.0, begins - PUNCH_LANDS + 0.1)
+        f = fight(name, gap, start + punch_at(plain["record"], press), 12.0, base)
+        struck = [round(e[1], 3) for e in f["record"]["events"] if e[2] == "attribute" and e[3] == "boss" and e[4] == "Health" and e[6] < e[5]
+                  and e[1] >= begins]
+        stunned = [round(e[1], 3) for e in f["record"]["events"] if e[2] == "tag" and e[3] == "boss" and e[4] == "Ass.Status.HitStun" and e[5] > 0]
+        ends = next((c[0] for c in f["log"]["combo"] if c[0] > begins + 0.01), 1.e9)
+        in_combo = [m for m in f["moves"] if begins - 0.02 <= m[0] < ends]
+        cuts = [c for c in f["log"]["combo"] if c[1] == combo and c[2]]
+        print(f"    {combo} begins {begins}, punched {press:.3f}, struck {struck[:3]}, stunned {stunned[:3]}, its moves {in_combo}, cut {cuts}")
+        whole = [m[1] for m in in_combo] == ([move, move, move, "Heavy"] if combo == "String" else [move, move, move])
+        check(name, struck and stunned and not cuts and whole, dict(begins=begins, struck=struck[:2], stunned=stunned[:2], moves=in_combo, cuts=cuts))
+    # the retreats he punishes. Each runs twice, as it repeats: once to find the moment, then with the player walking
+    # away from it. The hunter: the player backs off as the string's heavy starts (it commits, and misses), still
+    # walking as the string ends: a shot follows it. The beast: the player walks off while it prowls: the prowl is cut
+    # for a lunge
+    plain = fight("shoots_runner_plain", 60.0, [], 6.0, base)
+    heavy = next((m[0] for m in plain["moves"] if m[1] == "Heavy"), None)
+    if heavy is None:
+        check("shoots_runner", False, "no heavy to back away from")
+    else:
+        f = fight("shoots_runner", 60.0, walk_away(plain["record"], heavy + 0.12, heavy + 2.6), 6.0, base)
+        string_ends = next((c[0] for c in f["log"]["combo"] if c[0] > heavy and not c[2]), None)
+        follows = next((c for c in f["log"]["combo"] if c[0] > heavy and not c[2]), [None, None])[1]
+        shots = [m[0] for m in f["moves"] if m[1] == "Shot"]
+        check("shoots_runner", follows == "Shoot the runner" and shots and abs(shots[0] - string_ends) < 0.1,
+              dict(heavy=heavy, string_ends=string_ends, follows=follows, shots=shots,
+                   gap=round(f["gaps"][min(len(f["gaps"]) - 1, int((string_ends or 0) * 60))])))
+    plain = fight("hunts_runner_plain", 60.0, health(0.5, 40), 9.0, base)
+    prowl = next((c[0] for c in plain["log"]["combo"] if c[1] == "Prowl" and not c[2]), None)
+    if prowl is None:
+        check("hunts_runner", False, "no prowl to walk away from")
+    else:
+        f = fight("hunts_runner", 60.0, health(0.5, 40) + walk_away(plain["record"], prowl + 0.1, prowl + 2.5), 9.0, base)
+        hunt = next((c[0] for c in f["log"]["combo"] if c[1] == "Hunt the runner" and not c[2]), None)
+        cut = [c[1] for c in f["log"]["combo"] if c[2] == "Reaction Cut"]
+        lunges = [m[0] for m in f["moves"] if m[1] == "Lunge" and hunt is not None and abs(m[0] - hunt) < 0.1]
+        check("hunts_runner", hunt is not None and prowl < hunt < prowl + 1.5 and "Prowl" in cut and lunges,
+              dict(prowl=prowl, hunt=hunt, cut=cut, lunges=lunges))
+    check("no_failed_moves", not FAILED, FAILED[:8])
+    return problems
+
+
+def own_room(check):
+    """The second floor of the run, as the game builds it: its boss room is the second boss's, and the boss in it,
+    left to itself, notices the player 4 m in front of it and fights: combos start, it closes in, no move fails."""
+    tool("run_action", action="next_floor")
+    wait_until(lambda: (s := tool("run_state"))["floor"] == 2 and s["player"], timeout=60, every=1.0, what="floor 2 with its player")
+    level = wait_loaded()
+    rooms = sorted(t["map"] for t in level["tiles"] if "Boss" in t["map"])
+    bosses = [c for c in tool("list_characters") if "Boss" in c["class"]]
+    if rooms != ["TileBoss02"] or [c["class"] for c in bosses] != ["BP_Boss2_C"]:
+        check("own_room", False, dict(rooms=rooms, bosses=[c["class"] for c in bosses]))
+        return
+    boss = bosses[0]
+    bx, by, bz = boss["location"]
+    tool("set_player_attribute", attribute="Defense", value=1000.0)
+    # in front of it (it faces -Y in its room), 3 m off and 2.5 m to its side (the room's flag stands right before it),
+    # on the room's floor below its step
+    spot = (bx + 250.0, by - 300.0)
+    # entering a doored room, the game puts the player just inside the wall it came through and closes the doors: into
+    # the room first, then to the spot
+    tool("teleport_player", x=spot[0], y=spot[1] - 400.0, z=bz + 10.0)
+    wait_game(0.2)
+    tool("teleport_player", x=spot[0], y=spot[1], z=bz + 10.0)
+    tool("set_player_facing", yaw=90.0)
+    wait_game(1.0)
+    px, py, _ = tool("pie_player_state")["location"]
+    if abs(px - spot[0]) > 50.0 or abs(py - spot[1]) > 50.0:
+        check("own_room", False, f"the player was put at {spot} and stands at {(px, py)}")
+        return
+    wait_game(7.0)
+    state = tool("pattern_state", actor_path=boss["path"])
+    now = next(c for c in tool("list_characters") if c["path"] == boss["path"])
+    combos = [line.split(" ", 2)[2] for line in state["log"] if line.split(" ", 2)[1] == "Combo" and "[" not in line]
+    failed = [line for line in state["log"] if line.split(" ", 2)[1] == "Command" and "[" in line]
+    moved = ((now["location"][0] - bx) ** 2 + (now["location"][1] - by) ** 2) ** 0.5
+    results["own_room"] = dict(log=state["log"], where=state["where"])
+    check("own_room", len(combos) >= 2 and not failed and moved > 150.0,
+          dict(combos=combos[:8], failed=failed[:4], moved=round(moved), where=state["where"][:80]))
+
+
+def suite(ctx):
+    mygame.use(ctx)
+    ctx.reset()
+    player = tool("pie_player_state")
+    ar.PLAYER_PATH[0] = next(c["path"] for c in tool("list_characters") if c["actor"] == player["actor"])
+    base = strict.base_attributes(player)
+    if os.environ.get("MYGAME_BOSS2_REACH"):
+        (ctx.out / "boss2_reach.json").write_text(json.dumps(reach(base), indent=1))
+        return {"ok": True, "checks": 0, "problems": [], "files": {}}
+    results.clear()
+    FAILED.clear()
+    problems = run_all(base)
+    own_room(lambda name, ok, detail: (results["checks"].update({name: {"pass": bool(ok), "detail": detail}}),
+                                       print(f"  {'PASS' if ok else 'FAIL'} {name}: {str(detail)[:400]}"),
+                                       ok or problems.append(f"{name}: {str(detail)[:300]}")))
+    ctx.reset()  # the next suite starts from the known state, not from floor 2
+    (ctx.out / "boss2.json").write_text(json.dumps(results, indent=1))
+    return {"ok": not problems, "checks": len(results["checks"]), "problems": problems, "files": {"boss2.json": None}}

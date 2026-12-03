@@ -142,6 +142,23 @@ bool AMyAIController::IsPatternRunning() const
 	return PatternDriver && PatternDriver->IsRunning() && !bPatternFrozen;
 }
 
+int32 AMyAIController::GetPatternPhase() const
+{
+	return PatternDriver ? PatternDriver->GetPhase() : -1;
+}
+
+#if WITH_EDITOR
+FString AMyAIController::DescribePatternForTest() const
+{
+	return PatternDriver ? PatternDriver->Describe() : FString();
+}
+
+TArray<FString> AMyAIController::GetPatternLogForTest() const
+{
+	return PatternDriver ? PatternDriver->GetLog() : TArray<FString>();
+}
+#endif
+
 void AMyAIController::OnBuffedRangeChanged(const FGameplayTag Tag, int32 Count)
 {
 	AttackRange = Count > 0 ? BuffedAttackRange : UnbuffedAttackRange;

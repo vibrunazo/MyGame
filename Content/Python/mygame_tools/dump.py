@@ -18,9 +18,10 @@ RUNTIME = {"currentActivationInfo", "currentEventData", "currentActorInfo", "cur
 CHARACTERS = ("/Game/Blueprints/Chars/BP_Char", "/Game/Blueprints/Chars/BP_EnemyBase", "/Game/Blueprints/Chars/EMelee1/BP_Enemy1",
               "/Game/Blueprints/Chars/EMelee2/BP_Enemy2", "/Game/Blueprints/Chars/EMelee3/BP_Enemy3",
               "/Game/Blueprints/Chars/EKicker/BP_EnemyKicker", "/Game/Blueprints/Chars/EWizard/BP_EnemyWizard",
-              "/Game/Blueprints/Chars/Boss1/BP_Boss1")
+              "/Game/Blueprints/Chars/Boss1/BP_Boss1", "/Game/Blueprints/Chars/Boss2/BP_Boss2")
 ACTORS = ("/Game/Blueprints/AI/BP_AIController", "/Game/Blueprints/Chars/EKicker/BP_AIContKicker",
           "/Game/Blueprints/Chars/EWizard/BP_AIContWizard", "/Game/Blueprints/Chars/Boss1/BP_AIContBoss",
+          "/Game/Blueprints/Chars/Boss2/BP_AIContBoss2",
           "/Game/Blueprints/Chars/BP_HitBox", "/Game/Blueprints/Chars/BP_Projectile", "/Game/Blueprints/Chars/BP_Projectile1")
 
 

@@ -45,7 +45,8 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   |---|---|---|---|
   | level | `level_regression.py` | seeds 6032, 101 and 2024 build their recorded level; the doored-room flow | `level_seed_<seed>.json` |
   | abilities | `ability_regression.py` | every player move against a frozen dummy, the boss phases, enemy sight, an enemy attack | `abilities_phase3.json` |
-  | loop | `loop_regression.py` | clear a floor, carry over, die, new run, the menu, Game Only input everywhere; Step 0c item 8: a boss's summon holds a doored room's doors until it dies, every HUD icon the same after the floor change, the carried book's move starts there; the boss's chase, its move stopped from outside, moves again within a second (Ass 0.19); the enraged boss punches non-stop as it chases, from beyond 900 cm too | none (asserts) |
+  | loop | `loop_regression.py` | clear a floor, carry over, die, new run, the menu, Game Only input everywhere; Step 0c item 8: a boss's summon holds a doored room's doors until it dies, every HUD icon the same after the floor change, the carried book's move starts there; the boss's chase, its move stopped from outside, moves again within a second (Ass 0.19); the enraged boss punches non-stop as it chases, from beyond 900 cm too; floor 1 ends in the first boss's room and floor 2 in the second's, with that boss in it | none (asserts) |
+  | boss2 | `boss2.py` | the second boss in play, its AI on, judged by what its pattern announced (the `pattern_state` hook) and the strict record: the plugin's checks of its pattern; the hunter's strings; the shot that answers the player's attack; the shot and chase at range; one roar and sweeps at 70% health; straight to the beast from above 75% to 40% (never the long reach), with the beast's effect and no gun; a pounce from 5 m; a punch landing in a string (the hunter starts the swipe again, the beast loses one claw); a retreat punished (a shot follows the string, the beast's prowl is cut for a lunge); no move of his fails; on the run's second floor, left to himself in his own room, he notices the player and fights. `MYGAME_BOSS2_REACH=1` measures each move's reach instead | none (asserts) |
   | camera | `camera_regression.py` | every scenario's camera numbers, played inside the engine; the camera stays still with the player in place; each room's wall cutaway | `camera_room.json` |
   | framerate | `framerate.py` | multi-hit moves land the same hits at 1× and 3× (a 3× frame step); every abilities scenario's whole outcome is the same at 1/60, 1/30 and on a seeded uneven step, whose pattern restarts as each scenario starts (run_timeline's `step_seed`), and a second pass on it repeats exactly | none (compares) |
   | menu | `menu.py` | from the main menu map, with real keys then a gamepad: start a run, Game Only input and a held W (the stick) moves, pause and resume, back to the menu; runs last, in a rendering editor | none (asserts) |
@@ -58,15 +59,28 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   | pattern-exact (manual, `--only pattern-exact`) | `pattern_exact.py` | Ass Step 7 item 6: every ai-measures cell on seed 1, each in a fresh world with its spawns seeded, recorded exactly; group.circling runs twice and must give one record; the rule (events exact; solo frames exact but a 0.01° yaw; group frames reported, not gated, for the crowd's slot order) is in the file's header; about 2 minutes | `pattern_exact.json` |
   | strict-breaks (manual, `--only strict-breaks`) | `strict_breaks.py` | each deliberate break of `Content/Python/mygame_tools/breaks.py` (in memory, never saved) changes its strict scenario, and the scenario repeats after the undo | none (compares) |
   | ai-seed (manual, `--only ai-seed`) | `ai_seed.py` | Step 0c's seeding try: a fresh enemy, both randoms seeded (`seed_random`), repeats frame for frame at 1/60 in three scenarios; another seed differs | none (compares) |
-  | smoke (`--on packaged`) | `package_smoke.py` | the cooked game: the menu loads; seed 6032's run builds every room; no missing package; a clean log; every enemy has its AI | none (asserts) |
+  | smoke (`--on packaged`) | `package_smoke.py` | the cooked game: the menu loads; seed 6032's run builds every room, and its second floor (`-Floor=2 -Room=boss`) ends in the second boss's room, the player starting in it; no missing package; a clean log; every enemy has its AI | none (asserts) |
   | menu-cooked (`--on packaged`) | `menu.py` (`packaged_suite`) | the menu suite's two trips in the cooked game, through its bridge | none (asserts) |
 
+- **Bosses:** the floors take them in turn by their tile template's Boss number (`UTileTemplate::BossNumber`: floor 1
+  the first, floor 2 the second, floor 3 the first again), so a boss added to the catalogue leaves the other floors'
+  layouts as they were (the layout suite's `MyGame.Layout.BossByFloor`). The second boss
+  (`Content/Blueprints/Chars/Boss2`, `TileBoss02`, `PA_Boss2`) is made by `Content/Python/mygame_tools/boss2.py`
+  (`build()` in the editor; its header lists its nine moves and the moves they borrow from) and its pattern by
+  `patterns.boss2()`: a hunter (strings, sidesteps, a shot that answers the player's attacks and retreats), his long
+  reach below 75% health, a beast below 50% (no gun, faster: `GE_Boss2Beast`, a phase effect named in `PA_Boss2`'s
+  Phase effects).
 - **Known state:** `Tests/mygame.py` holds MyGame's own test helpers. `reset(ctx)` (named in `unreal-agent.toml`)
   starts seed 6032; `start_run(seed)` starts a run through `UMyGameInstance::StartNewRun` and fails when the floor
   built isn't the seed's baseline floor.
 - **Hooks:** the `MyGameTools` toolset in `Content/Python/mygame_tools/toolset.py`, called with `mygame.tool()` after
   `mygame.use(ctx)`.
-  `ability_regression.TRACE[0] = True` records every frame of each scenario.
+  `ability_regression.TRACE[0] = True` records every frame of each scenario. `pattern_state` gives where an enemy's
+  pattern is and what it announced (its phases, tactics, combos and commands, with why one was cut or failed);
+  `check_pattern` runs the plugin's checks on a pattern asset. A scenario that walks the player into a doored room
+  places it twice: on entering, the game puts the player just inside the wall it came through and closes the doors.
+  A timeline (`run_timeline`) fails its scenario when a hook it calls raises: inside the editor a hook's exception
+  becomes a script error in the log and an empty answer, which the timeline reads as the failure it is.
 - **Logic tests:** the `layout` suite (`unreal-agent test --only layout`): the `MyGame.Layout.*` automation tests in
   `Source/MyGameEditor/Private/Tests/FloorLayoutTests.cpp`, about 15 s.
 - **Video for the user:** `unreal-agent start --render`, `unreal-agent pie`, then `python Tests/camera_video.py
@@ -83,16 +97,21 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   |---|---|---|---|
   | `MyGame.MenuToRunTest` (console) | `[quit]` | From the main menu, a real Enter starts a run; checks Game Only input and that a held W moves the player. Logs `MenuToRun: PASS\|FAIL`; `quit` exits 0 or 1 | absent (`#if !UE_BUILD_SHIPPING`) |
   | `GoToRoom` (console) | `N` | Moves the player into room N of this floor (the room numbers are in the dev overlay) | compiled in; Shipping has no console |
+  | `GoToBoss` (console) | none | Moves the player into this floor's boss room, whatever its number on the seed | compiled in; Shipping has no console |
+  | `GoToFloor` (console) | `N` | This run's floor N from its start, the player as it is now (health, mana and moves carry over, as the flag does it) | compiled in; Shipping has no console |
   | `-Seed=` (launch) | `N` | The run's seed (a new run from the menu takes it too) | works |
   | `-Floor=` (launch) | `N` (1-255) | Starts on floor N | works |
-  | `-Room=` (launch) | `N` | The first floor starts in room N (once per session) | works |
+  | `-Room=` (launch) | `N` or `boss` | The first floor starts in room N, or in its boss room (once per session) | works |
   | Dev overlay | none | Seed, floor, room, tile and its template, build date, top left | absent |
   | F1 or V (key) | none | Kills every enemy in the room (`BP_MyController`) | no build check found: likely works in Shipping |
   | F5 / F6 (key) | none | Caps the frame rate at 30 / 60 (`BP_MyController`) | no build check found: likely works in Shipping |
   | F3 (key) | none | `stat fps` (`IA_ShowFPS`) | stat commands are compiled out |
-  | Test functions | none | `GetTagsForTest`, `SetAttributeBaseForTest`, `InjectTestInput`, `GetInputModeForTest`, `SetUsingGamepadForTest`, `SeedRandomForTest` (the global random and the AI system's stream), `LiftAIBudgetsForTest` (EQS and sight time budgets), `GetAIRandomSeedForTest`, `ResetHitStunCountForTest`, `SeedEveryTickForTest` (a seeded timeline reseeds at every tick's start from the seed and the tick's number); in MyGameEditor, `StartCombatRecord`/`StopCombatRecord` (the strict recorder), `Get`/`SetPropertyTextForTest` and `SetEffectGrantedTagsForTest` (the deliberate breaks): the C++ behind the editor-Python hooks (`set_player_attribute` is the tests' cheat) | editor only (`WITH_EDITOR`) |
+  | Test functions | none | `GetTagsForTest`, `SetAttributeBaseForTest`, `InjectTestInput`, `GetInputModeForTest`, `SetUsingGamepadForTest`, `SeedRandomForTest` (the global random and the AI system's stream), `LiftAIBudgetsForTest` (EQS and sight time budgets), `GetAIRandomSeedForTest`, `ResetHitStunCountForTest`, `DescribePatternForTest` and `GetPatternLogForTest` (where an enemy's pattern is, and what it announced), `SeedEveryTickForTest` (a seeded timeline reseeds at every tick's start from the seed and the tick's number); in MyGameEditor, `StartCombatRecord`/`StopCombatRecord` (the strict recorder), `Get`/`SetPropertyTextForTest` and `SetEffectGrantedTagsForTest` (the deliberate breaks), `CheckPattern` (the plugin's checks of a pattern asset for the character that runs it): the C++ behind the editor-Python hooks (`set_player_attribute` is the tests' cheat) | editor only (`WITH_EDITOR`) |
 - **Replaying a bug:** dev builds show seed, floor, room, tile and build date top left; `-Seed=N -Floor=N -Room=N`
   start there (`Play.bat` passes them through), and the console command `GoToRoom N` moves the player in game.
+- **Straight to a boss:** `Play.bat -Floor=2 -Room=boss` (the second boss; `-Floor=1` the first), or in play the
+  console's `GoToFloor 2`, then `GoToBoss`. A scripted run's `-Room=` takes the map first: `unreal-agent run "" --until
+  <regex> -- /Game/Maps/LevelPersistent -Seed=6032 -Floor=2 -Room=boss` (from PowerShell: Git Bash rewrites the map's path).
 
 <!-- unreal-agent-tools workflow: begin (same in every game; edit Docs/GameNotes.md in UnrealAgentTools, never here) -->
 ## Build and test: the shared workflow

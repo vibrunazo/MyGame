@@ -134,16 +134,31 @@ FRandomStream UMyGameInstance::MakeFloorStream() const
 
 int32 UMyGameInstance::TakeStartRoom()
 {
-    int32 Room = -1;
+    FString Room;
     if (bStartRoomTaken || !FParse::Value(FCommandLine::Get(), TEXT("Room="), Room)) return -1;
     bStartRoomTaken = true;
-    return Room;
+    if (Room.Equals(TEXT("boss"), ESearchCase::IgnoreCase)) return BossRoom;
+    return Room.IsNumeric() ? FCString::Atoi(*Room) : -1;
 }
 
 void UMyGameInstance::GoToRoom(int32 Room)
 {
     AFloorBuilder* Builder = URunSubsystem::GetFloorBuilder(this);
     if (!Builder || !Builder->MoveToRoom(Room)) UE_LOG(LogTemp, Warning, TEXT("GoToRoom %d: no such room, or no free spot in it"), Room);
+}
+
+void UMyGameInstance::GoToBoss()
+{
+    AFloorBuilder* Builder = URunSubsystem::GetFloorBuilder(this);
+    if (!Builder || !Builder->MoveToRoom(Builder->FindBossRoom())) UE_LOG(LogTemp, Warning, TEXT("GoToBoss: no boss room, or no free spot in it"));
+}
+
+void UMyGameInstance::GoToFloor(int32 Floor)
+{
+    // as the flag does it: the player's health, mana and moves carry over
+    StoreCharStats();
+    FloorNumber = (uint8)(FMath::Clamp(Floor, 1, 255) - 1);
+    NextFloor();
 }
 
 void UMyGameInstance::StoreCharStats()

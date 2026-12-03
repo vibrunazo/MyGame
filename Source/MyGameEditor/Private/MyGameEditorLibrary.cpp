@@ -13,6 +13,9 @@
 #include "Animation/Skeleton.h"
 #include "AssHitBox.h"
 #include "AssTokenArbiterComponent.h"
+#include "AssPatternCheck.h"
+#include "Player/MyCharacter.h"
+#include "Player/MyPatternAsset.h"
 #include "GameFramework/Character.h"
 #include "EngineUtils.h"
 #include "Kismet2/BlueprintEditorUtils.h"
@@ -275,4 +278,37 @@ bool UMyGameEditorLibrary::ClearTokensForTest(AActor* Target)
 		Arbiter->Release(*It, EAssTokenRelease::Stopped);
 	}
 	return true;
+}
+
+TArray<FString> UMyGameEditorLibrary::CheckPattern(const UMyPatternAsset* Pattern, TSubclassOf<AMyCharacter> PawnClass)
+{
+	TArray<FString> Out;
+	if (!Pattern) return { TEXT("error: no pattern") };
+	FAssPatternFacts Facts;
+	if (const AMyCharacter* Pawn = PawnClass ? PawnClass->GetDefaultObject<AMyCharacter>() : nullptr)
+	{
+		// A slot is a grant's slot key (the plugin's combat component presses the grants that carry it)
+		Facts.bSlotsKnown = true;
+		for (const FAssAbilityGrant& Grant : Pawn->Abilities)
+		{
+			if (Grant.SlotKey < 0 || Grant.Template.IsNull()) continue;
+			if (Facts.SlotHolds.Num() <= Grant.SlotKey) Facts.SlotHolds.SetNumZeroed(Grant.SlotKey + 1);
+			Facts.SlotHolds[Grant.SlotKey] = true;
+		}
+	}
+	for (const TPair<FName, TSubclassOf<UGameplayEffect>>& Effect : Pattern->PhaseEffects)
+	{
+		// MyGame has no immune phase: an effect's facts are that it loads and whether it lasts until removed
+		FAssPhaseEffectFacts& Described = Facts.PhaseEffects.Add(Effect.Key);
+		if (const UGameplayEffect* Default = Effect.Value ? Effect.Value->GetDefaultObject<UGameplayEffect>() : nullptr)
+		{
+			Described.bIsEffect = true;
+			Described.bInfinite = Default->DurationPolicy == EGameplayEffectDurationType::Infinite;
+		}
+	}
+	TArray<FString> Errors, Warnings;
+	AssPatternCheck::Check(Pattern->Definition, Facts, Errors, Warnings);
+	for (const FString& Error : Errors) Out.Add(TEXT("error: ") + Error);
+	for (const FString& Warning : Warnings) Out.Add(TEXT("warning: ") + Warning);
+	return Out;
 }

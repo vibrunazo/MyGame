@@ -101,6 +101,7 @@ void AFloorBuilder::PlanTiles()
 	RandomStream = &GI->RandomStream;
 	FFloorLayoutParams Params;
 	Params.NumTiles = NumTiles + GI->FloorNumber;
+	Params.Floor = GI->FloorNumber;
 	Params.InitialChanceOfGoingRight = InitialChanceOfGoingRight;
 	Params.DecWhenChoseRight = DecWhenChoseRight;
 	Params.IncWhenChoseVert = IncWhenChoseVert;
@@ -173,8 +174,9 @@ void AFloorBuilder::OnTilesReady()
 	// -Room=N: start there (next tick, so the player has spawned)
 	if (UMyGameInstance* GI = Cast<UMyGameInstance>(GetGameInstance()))
 	{
-		const int32 StartRoom = GI->TakeStartRoom();
-		if (StartRoom >= 0) GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this, StartRoom]
+		const int32 Asked = GI->TakeStartRoom();
+		const int32 StartRoom = Asked == UMyGameInstance::BossRoom ? FindBossRoom() : Asked;
+		if (Asked >= 0) GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this, StartRoom]
 		{
 			if (!MoveToRoom(StartRoom)) UE_LOG(LogTemp, Error, TEXT("-Room=%d: no such room, or no free spot in it"), StartRoom);
 		}));
@@ -516,6 +518,15 @@ int32 AFloorBuilder::GetRoomOfTile(FIntPoint Tile) const
 {
 	const int32* Room = RoomOfTile.Find(Tile);
 	return Room ? *Room : -1;
+}
+
+int32 AFloorBuilder::FindBossRoom() const
+{
+	for (const TPair<FTileCoord, FTileState>& Tile : Tiles)
+	{
+		if (Tile.Value.Template && Tile.Value.Template->TileType == ETileType::Boss) return GetRoomOfTile(FIntPoint(Tile.Key.X, Tile.Key.Y));
+	}
+	return -1;
 }
 
 bool AFloorBuilder::MoveToRoom(int32 Room)

@@ -108,10 +108,13 @@ class _Builder:
         self.phases.append(dict(Label=_Name(label), TacticIndices=tactics, **values))
         return len(self.phases) - 1
 
+    # the tree's enemies: distances centre to centre, timed follow-ups round and round, each pick fresh
+    settings = dict(Seed=0, bCentreDistances=True, bCapZeroTimeFollowUpsOnly=True, bDrawsCarryOn=True)
+
     def definition(self):
         """FAssAIDefinition as text."""
         return _text(dict(Phases=self.phases, Tactics=self.tactics, ComboSequences=self.combos, Commands=self.commands,
-                          Seed=0, bCentreDistances=True, bCapZeroTimeFollowUpsOnly=True, bDrawsCarryOn=True))
+                          **self.settings))
 
 
 def melee(attack, chase, aggressive, buffed=None, b=None):
@@ -237,6 +240,97 @@ def boss():
     return b
 
 
+# The second boss (mygame_tools/boss2.py: its moves and their slots). Its pattern is the first example fight of Terra
+# Arcana's Docs/BossAIPlan.md, with MyGame's distances: between the capsules' edges, in a 14 m by 20 m room
+BOSS2_SEED = 7
+BEAST_EFFECT = "Beast"  # the beast's phase effect, by its name in PA_Boss2's Phase effects
+# measured with `MYGAME_BOSS2_REACH=1 unreal-agent test --only boss2`: a swipe and a claw land within 80, a heavy within
+# 120, a sweep within 300 (it travels 2.9 m), a shot's five pellets within 120, three within 300, one within 650; the
+# roar's slam within 250; a lunge runs 10 m
+B2 = dict(
+    string=90.0,       # a swipe or a heavy lands from here
+    sweep=230.0,       # the sweep travels as it spins
+    step=140.0,        # a step round the player ends within a swipe's reach from here
+    close=420.0,       # the Close tactic's reach; Ranged takes over beyond `ranged`
+    ranged=600.0,
+    parry=450.0,       # the shot that answers an attack
+    runner=(220.0, 600.0),  # the shot that answers a retreat
+    circle=260.0,      # the slow circle's radius
+    claw=80.0,
+    lunge=(250.0, 900.0),
+    prowl=300.0,
+)
+
+
+def boss2():
+    """The second boss's pattern: a hunter (Close and Ranged), his long reach below 75% health, the beast below 50%.
+
+    - Hunter, Close (Random): a string (swipe, swipe, heavy: the heavy commits, and a shot follows if the player backs
+      off), a sidestep and a swipe from either side, a slow circle, a walk in; and a shot, as a reaction, whenever the
+      player starts an attack in its reach (it cuts the circle and the walk, never a move of his own).
+    - Hunter, Ranged (In order): a shot and a chase, then the chase alone.
+    - Long reach (health 75% and below): he finishes his move, roars and slams, and his string becomes two sweeps.
+    - Beast (health 50% and below, from either): his move is cut, he roars and slams, and the beast's effect makes him
+      faster on his feet and in his swings. No gun: claws, a pounce (also as a reaction when the player runs), a heavy
+      with a long recovery that nothing cuts short (the opening), a prowl round the player, a rush over the last steps.
+    One hit from above 75% to below 50% goes straight to the beast: its phase comes first in the list."""
+    from mygame_tools import boss2 as body
+    b = _Builder()
+    b.settings = dict(Seed=BOSS2_SEED, bCentreDistances=False, bCapZeroTimeFollowUpsOnly=False, bDrawsCarryOn=True)
+    use = lambda move, focus=True: b.command("UseAbility", Index=body.SLOTS[move], bFocusTarget=focus)
+    wait = lambda seconds, focus=True: b.command("Wait", Duration=seconds, bFocusTarget=focus)
+    chase = lambda seconds: b.command("Chase", Duration=seconds, Speed=1.0, bEndsWhenConditionsFail=True, bFocusTarget=True)
+    within = lambda reach, **more: [_trigger(MaxRange=reach, **more)]
+    beyond = lambda reach, **more: [_trigger(MinRange=reach, **more)]
+    attacking = dict(Owner="Target", Tag=dict(TagName=_Name("Ass.State.Attacking")), MinCount=1, MaxCount=-1)
+
+    # the hunter
+    runner = b.combo("Shoot the runner", [use("Shot")],
+                     Conditions=[_trigger(MinRange=B2["runner"][0], MaxRange=B2["runner"][1], TargetMotion="Retreating")])
+    string = b.combo("String", [use("Swipe"), use("Swipe"), use("Heavy", focus=False)], Conditions=within(B2["string"]), Weight=3.0,
+                     FollowUps=[runner])
+    steps = [b.combo(f"Step {side} and cut", [use(f"Step{side.capitalize()}"), use("Swipe")], Conditions=within(B2["step"]), Weight=2.0)
+             for side in ("left", "right")]
+    circle = b.combo("Circle", [b.command("Strafe", Magnitude=B2["circle"], Duration=1.5, Speed=0.5, Side="Alternate", bFocusTarget=True),
+                                wait(0.3)], Weight=1.5)
+    walk_in = b.combo("Walk in", [b.command("MoveToRange", Magnitude=B2["string"] - 40.0, Duration=1.5, Speed=1.0, bFocusTarget=True)],
+                      Conditions=beyond(B2["string"]), Weight=3.0)
+    parry = b.combo("Shoot the attacker", [use("Shot")], Conditions=[_trigger(MaxRange=B2["parry"], Tags=[attacking])],
+                    bReaction=True, Cooldown=6.0)
+    shoot_and_close = b.combo("Shoot and close", [use("Shot"), chase(2.0)], Conditions=beyond(B2["string"]), Cooldown=8.0)
+    pressure = b.combo("Pressure", [chase(3.0)], Conditions=beyond(B2["string"]))
+    ranged = b.tactic("Ranged", [shoot_and_close, pressure], Conditions=beyond(B2["ranged"]), Selection="InOrder")
+    close = b.tactic("Close", [string] + steps + [circle, walk_in, parry], Conditions=within(B2["close"]), FromTactics=[ranged],
+                     Selection="Random")
+    # his long reach: the same stance, its string two sweeps
+    long_string = b.combo("Long string", [use("Sweep"), use("Sweep")], Conditions=within(B2["sweep"]), Weight=3.0, FollowUps=[runner])
+    close_long = b.tactic("Close (long)", [long_string] + steps + [circle, walk_in, parry], Conditions=within(B2["close"]),
+                          FromTactics=[ranged], Selection="Random")
+    # the beast
+    claws = b.combo("Claws", [use("Claw"), use("Claw"), use("Claw"), wait(0.3)], Conditions=within(B2["claw"]), Weight=3.0,
+                    OnInterrupted="Skip")
+    pounce = b.combo("Pounce", [use("Lunge")], Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1])], Weight=2.0)
+    hunt = b.combo("Hunt the runner", [use("Lunge")], Conditions=beyond(B2["lunge"][0], TargetMotion="Retreating"), bReaction=True,
+                   Cooldown=5.0)
+    opening = b.combo("Heavy and recover", [use("Heavy", focus=False), wait(1.2, focus=False)], Conditions=within(B2["string"]),
+                      Weight=1.0, bReactionsMayCut=False)
+    prowl = b.combo("Prowl", [b.command("Strafe", Magnitude=B2["prowl"], Duration=1.5, Speed=1.0, Side="Random", bFocusTarget=True)],
+                    Weight=1.0)
+    # the last stretch on foot; from farther off it pounces (or prowls)
+    rush = b.combo("Rush", [chase(1.5)], Conditions=[_trigger(MinRange=B2["claw"], MaxRange=B2["lunge"][0])], Weight=2.0)
+    frenzy = b.tactic("Frenzy", [claws, pounce, hunt, opening, prowl, rush], Selection="Random")
+
+    # each change of phase: a roar and a slam nothing cuts (a hit reaction casts it again)
+    power_up = b.combo("Power up", [use("PowerUp")], bReactionsMayCut=False)
+    hunter = b.phase("Hunter", [close, ranged])
+    beast = b.phase("Beast", [frenzy], Conditions=[_trigger(MaxHealthPercent=0.5)], FromPhases=[hunter, hunter + 2], EntryCombo=power_up,
+                    bInterruptAbility=True, Effects=[_Name(BEAST_EFFECT)])
+    long_reach = b.phase("Long reach", [close_long, ranged], Conditions=[_trigger(MaxHealthPercent=0.75)], FromPhases=[hunter],
+                         EntryCombo=power_up, bInterruptAbility=False)
+    assert (hunter, beast, long_reach) == (0, 1, 2)
+    return b
+
+
 # Each AI controller Blueprint and the pattern it runs (Ass Step 7 item 4: the switch on for every enemy)
 CONTROLLERS = {
     "/Game/Blueprints/AI/BP_AIController": "PA_Melee",
@@ -278,19 +372,19 @@ def give_boss_slots():
     return [(str(g.get_editor_property("template")), g.get_editor_property("slot_key")) for g in cdo.get_editor_property("abilities")]
 
 
+def write(name, b):
+    """Writes one pattern asset from its builder; returns its path."""
+    path = f"{FOLDER}/{name}"
+    asset = (unreal.load_asset(path) if unreal.EditorAssetLibrary.does_asset_exist(path)
+             else unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, FOLDER, unreal.MyPatternAsset, None))
+    # the plugin's fields are edit-defaults-only, which Python can't set on a struct: imported as the editor's text
+    if not unreal.MyGameEditorLibrary.set_property_text_for_test(asset, "Definition", b.definition()):
+        raise RuntimeError(f"{name}: the definition didn't import")
+    asset.set_editor_property("tree_task_names", b.names)
+    unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False)
+    return path
+
+
 def build():
-    """Writes every pattern asset; returns their paths."""
-    tools = unreal.AssetToolsHelpers.get_asset_tools()
-    out = []
-    for name, make in [(n, (lambda r=r: melee(*r))) for n, r in KINDS.items()] + [("PA_Boss", boss)]:
-        b = make()
-        path = f"{FOLDER}/{name}"
-        asset = (unreal.load_asset(path) if unreal.EditorAssetLibrary.does_asset_exist(path)
-                 else tools.create_asset(name, FOLDER, unreal.MyPatternAsset, None))
-        # the plugin's fields are edit-defaults-only, which Python can't set on a struct: imported as the editor's text
-        if not unreal.MyGameEditorLibrary.set_property_text_for_test(asset, "Definition", b.definition()):
-            raise RuntimeError(f"{name}: the definition didn't import")
-        asset.set_editor_property("tree_task_names", b.names)
-        unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False)
-        out.append(path)
-    return out
+    """Writes the tree's pattern assets (the second boss's is boss2.build_pattern's); returns their paths."""
+    return [write(name, make()) for name, make in [(n, (lambda r=r: melee(*r))) for n, r in KINDS.items()] + [("PA_Boss", boss)]]

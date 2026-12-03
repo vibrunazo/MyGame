@@ -17,7 +17,7 @@ import ability_regression as ar
 import strict
 
 BASE = Path(__file__).resolve().parent / "baselines" / "hits_to_kill.json"
-KINDS = ("enemy1", "enemy2", "enemy3", "kicker", "wizard", "boss")
+KINDS = ("enemy1", "enemy2", "enemy3", "kicker", "wizard", "boss", "boss2")
 SKIP = ar.VARIABLE_DAMAGE | {"dash", "walk_back", "dash_double_tap", "health_75_with_smash"}
 
 

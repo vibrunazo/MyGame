@@ -32,6 +32,10 @@ public:
 	ETileType TileType = ETileType::Empty;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere)
 	int32 Difficulty = 0;
+	// A boss tile: which of the run's bosses it holds, from 1. The floors take the bosses in turn by this number (the
+	// first floor the lowest, the next floor the next, round again after the highest), so a new boss joins by its number
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (ClampMin = "1", EditCondition = "TileType == ETileType::Boss"))
+	int32 BossNumber = 1;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere)
 	bool bIsWalled = false;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere)

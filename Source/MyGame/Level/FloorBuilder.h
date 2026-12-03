@@ -147,6 +147,8 @@ public:
 	int32 NumRooms() const { return Rooms.Num(); }
 	// Dev: puts the player on a free spot of a room's floor (GoToRoom, -Room=N). False when there's no such room or spot
 	bool MoveToRoom(int32 Room);
+	// The room that holds the floor's boss tile, or -1
+	int32 FindBossRoom() const;
 	// Dev: the tile template's map name at a tile
 	FString TemplateNameAt(FIntPoint Tile);
 	// The smallest and largest tile coordinates on this floor

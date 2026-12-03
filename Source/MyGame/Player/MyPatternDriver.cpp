@@ -1,5 +1,8 @@
 #include "MyPatternDriver.h"
 #include "MyCharacter.h"
+#include "MyAIController.h"
+#include "MyPatternAsset.h"
+#include "GameplayEffect.h"
 #include "AIController.h"
 #include "AbilitySystemComponent.h"
 #include "AssAttributeSet.h"
@@ -46,8 +49,25 @@ void UMyPatternDriver::SetPace(ACharacter* Self, float Multiplier)
 	if (AMyCharacter* Char = Mine(Self)) Char->SetWalking(Multiplier < 1.f);
 }
 
+UClass* UMyPatternDriver::LoadPhaseEffect(FName Name) const
+{
+	// The pattern asset's own list: the phases name their effects, the asset says which classes they are
+	const AMyAIController* Controller = Cast<AMyAIController>(GetController());
+	const UMyPatternAsset* Asset = Controller ? Controller->Pattern.Get() : nullptr;
+	const TSubclassOf<UGameplayEffect>* Found = Asset ? Asset->PhaseEffects.Find(Name) : nullptr;
+	return Found ? Found->Get() : nullptr;
+}
+
 void UMyPatternDriver::Announce(const FAssPatternEvent& Event, ACharacter* Self)
 {
+#if WITH_EDITOR
+	// The tests' log of what the pattern decided (AMyAIController::GetPatternLogForTest)
+	// (capitals: the tags dump reads the lowercase word, quoted, as a use of the gameplay tag of that name)
+	static const TCHAR* Kinds[] = { TEXT("Phase"), TEXT("Tactic"), TEXT("Combo"), TEXT("Command") };
+	const FString Why = Event.Reason == EAssPatternReason::None ? FString() : FString::Printf(TEXT(" [%s]"), *UEnum::GetDisplayValueAsText(Event.Reason).ToString());
+	if (Log.Num() >= 512) Log.RemoveAt(0, 64);
+	Log.Add(FString::Printf(TEXT("%.3f %s %s%s"), PatternTime(), Kinds[static_cast<int32>(Event.Kind)], *Event.Name.ToString(), *Why));
+#endif
 	// A command begun (not one skipped or failed: those carry a reason); a combo or a phase cut ends what it was doing
 	if (Event.Kind == EAssPatternEventKind::Command && Event.Reason == EAssPatternReason::None)
 	{

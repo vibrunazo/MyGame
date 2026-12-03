@@ -23,6 +23,12 @@ public:
 	int32 GetLastCommand() const { return LastCommand; }
 	uint64 GetLastCommandFrame() const { return LastCommandFrame; }
 
+	/**
+	 * What the pattern announced since it started, in order, for the tests: one line each, "<seconds since it started>
+	 * <Phase|Tactic|Combo|Command> <name> [<why it was cut, skipped or failed>]". The last 512 are kept; empty outside the editor.
+	 */
+	const TArray<FString>& GetLog() const { return Log; }
+
 protected:
 	void Announce(const FAssPatternEvent& Event, ACharacter* Self) override;
 	float GetHealthFraction(const ACharacter* Character) const override;
@@ -32,8 +38,10 @@ protected:
 	bool IsFightOn() const override;
 	void SetPace(ACharacter* Self, float Multiplier) override;
 	void SetFacing(EAssFacing Facing) override;
+	UClass* LoadPhaseEffect(FName Name) const override;
 
 private:
 	int32 LastCommand = -1;
 	uint64 LastCommandFrame = 0;
+	TArray<FString> Log;
 };
