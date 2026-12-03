@@ -114,9 +114,14 @@ def _tl_tick(delta_seconds):
             _, kind, hook, kwargs = (_tl["pending"].pop(0) + [None, None])[:4]
             if kind == "call":
                 try:
-                    getattr(MyGameTools, hook)(**(kwargs or {}))
+                    answer = getattr(MyGameTools, hook)(**(kwargs or {}))
                 except Exception as e:  # the scenario didn't do what it says: the result carries it
                     rec.setdefault("errors", []).append(f"{now:.3f} {hook}: {e}")
+                else:
+                    # a hook's own exception doesn't reach here: the tool wrapper turns it into a script error (in the
+                    # log) and the call answers an empty string, where every hook answers JSON
+                    if not answer:
+                        rec.setdefault("errors", []).append(f"{now:.3f} {hook}: it raised (the log has its script error)")
         anim = player.get_editor_property("mesh").get_anim_instance()
         montage = anim.get_current_active_montage() if anim else None
         if montage:
@@ -1238,7 +1243,7 @@ class MyGameTools(unreal.ToolsetDefinition):
         asc = char.get_editor_property("ability_system")
         spec = asc.make_outgoing_spec(cls, 1.0, asc.make_effect_context())
         for tag, value in (json.loads(set_by_caller) if set_by_caller else {}).items():
-            spec = unreal.AbilitySystemBlueprintLibrary.assign_tag_set_by_caller_magnitude(spec, _tag(tag), float(value))
+            spec = unreal.AbilitySystemLibrary.assign_tag_set_by_caller_magnitude(spec, _tag(tag), float(value))
         asc.apply_gameplay_effect_spec_to_self(spec)
         return json.dumps({"applied": True})
 

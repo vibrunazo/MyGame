@@ -26,7 +26,8 @@ second, its AI woken with the player as its target (sight is the strict suite's)
   token    the player's attack token is free, already this enemy's, or another enemy's
   control  it has control, or a 0.6 s hitstun starts as it wakes
 The first decision (an ability it starts, or a tree task it starts) is exact in kind and within one frame of the
-reference; everything after it in that second is exact in kind and order, its frames not compared (Plan.md, Step 0c
+reference, two after a stun (the pattern AI acts a frame sooner after a stun than the tree did: the user's call of
+2026-12-03, on the reference's stunned rows re-recorded with stuns that applied); everything after it in that second is exact in kind and order, its frames not compared (Plan.md, Step 0c
 item 4: a start one frame off changes how far a moving enemy walks), but for one decision that falls inside the second
 in one recording and just outside it in the other.
 
@@ -137,10 +138,11 @@ def matrix_entry(record, role="enemy"):
     return {"first": [ds[first][2], ds[first][3], ds[first][0]], "then": [[d[2], d[3]] for d in ds[first + 1:]]}
 
 
-def matrix_difference(a, b):
+def matrix_difference(a, b, frames=1):
+    """The first way b's entry differs from a's, or None; the first decision may be `frames` frames off."""
     if (a["first"] is None) != (b["first"] is None):
         return f"first decision {a['first']} -> {b['first']}"
-    if a["first"] and (a["first"][:2] != b["first"][:2] or abs(a["first"][2] - b["first"][2]) > 1):
+    if a["first"] and (a["first"][:2] != b["first"][:2] or abs(a["first"][2] - b["first"][2]) > frames):
         return f"first decision {a['first']} -> {b['first']}"
     short, long_ = sorted((a["then"], b["then"]), key=len)
     if long_[:len(short)] == short and len(long_) - len(short) <= 1:
@@ -315,7 +317,7 @@ def _run(ctx, kinds, boss):
                 problems.append(f"{name}: {reference.get('tie', {}).get(name)} -> {result['tie'].get(name)}")
         for name in sorted(set(reference["matrix"]) | set(result["matrix"])):
             a, b = reference["matrix"].get(name), result["matrix"].get(name)
-            where = matrix_difference(a, b) if a and b else "missing"
+            where = matrix_difference(a, b, 2 if name.endswith(".stunned") else 1) if a and b else "missing"
             if where:
                 problems.append(f"{name}: {where}")
     for p in problems:
