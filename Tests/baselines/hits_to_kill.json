@@ -322,5 +322,59 @@
     "hits_to_kill": 7
    }
   }
+ },
+ "boss2": {
+  "max_health": 500,
+  "defense": 1.0,
+  "moves": {
+   "punch_tap": {
+    "damage": 15.0,
+    "hits_to_kill": 34
+   },
+   "kick_tap": {
+    "damage": 15.0,
+    "hits_to_kill": 34
+   },
+   "jump_kick": {
+    "damage": 15.0,
+    "hits_to_kill": 34
+   },
+   "jump_punch": {
+    "damage": 15.0,
+    "hits_to_kill": 34
+   },
+   "super_punch_smash": {
+    "damage": 30.0,
+    "hits_to_kill": 17
+   },
+   "super_punch_runpunch": {
+    "damage": 20.0,
+    "hits_to_kill": 25
+   },
+   "super_punch_uppercut": {
+    "damage": 15.0,
+    "hits_to_kill": 34
+   },
+   "super_kick_kkk": {
+    "damage": 10.0,
+    "hits_to_kill": 50
+   },
+   "cast_fireball": {
+    "damage": 20.0,
+    "hits_to_kill": 25
+   },
+   "punch_after_learning": {
+    "damage": 15.0,
+    "hits_to_kill": 34
+   },
+   "punch_vs_defense2": {
+    "damage": 7.5,
+    "hits_to_kill": 67
+   },
+   "fire_hands_punch": {
+    "damage": 60.0,
+    "hits_to_kill": 9
+   }
+  }
  }
 }

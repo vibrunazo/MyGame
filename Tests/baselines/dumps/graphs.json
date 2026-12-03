@@ -228,6 +228,27 @@
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
  },
+ "/Game/Blueprints/Chars/Boss2/BP_AIContBoss2": {
+  "graphs": {
+   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
+   "UserConstructionScript": "(fn ConstructionScript ())\n"
+  },
+  "kind": "Blueprint",
+  "parent": "/Script/MyGame.MyAIController"
+ },
+ "/Game/Blueprints/Chars/Boss2/BP_Boss2": {
+  "graphs": {
+   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
+   "UserConstructionScript": "(fn ConstructionScript ())\n"
+  },
+  "kind": "Blueprint",
+  "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
+ },
+ "/Game/Blueprints/Chars/Boss2/GE_Boss2Beast": {
+  "graphs": {},
+  "kind": "Blueprint",
+  "parent": "/Script/GameplayAbilities.GameplayEffect"
+ },
  "/Game/Blueprints/Chars/EKicker/BP_AIContKicker": {
   "graphs": {
    "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",

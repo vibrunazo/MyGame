@@ -11802,6 +11802,700 @@
   },
   "parent": "/Script/GameplayAbilities.GameplayEffect"
  },
+ "/Game/Blueprints/Chars/Boss2/GE_Boss2Beast": {
+  "asset_class": "Blueprint",
+  "defaults": {
+   "applicationTagRequirements": {
+    "ignoreTags": {
+     "gameplayTags": []
+    },
+    "requireTags": {
+     "gameplayTags": []
+    },
+    "tagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    }
+   },
+   "bClearStackOnOverflow": false,
+   "bDenyOverflowApplication": false,
+   "bExecutePeriodicEffectOnApplication": true,
+   "bFactorInStackCount": true,
+   "bRequireModifierSuccessToTriggerCues": true,
+   "bSuppressStackingCues": false,
+   "conditionalGameplayEffects": [],
+   "durationMagnitude": {
+    "attributeBasedMagnitude": {
+     "attributeCalculationType": "AttributeMagnitude",
+     "attributeCurve": {
+      "curveTable": "None",
+      "rowName": "None"
+     },
+     "backingAttribute": {
+      "attributeSource": "Source",
+      "attributeToCapture": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      },
+      "bSnapshot": false
+     },
+     "coefficient": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 1
+     },
+     "finalChannel": "Channel0",
+     "postMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     },
+     "preMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     },
+     "sourceTagFilter": {
+      "gameplayTags": []
+     },
+     "targetTagFilter": {
+      "gameplayTags": []
+     }
+    },
+    "customMagnitude": {
+     "calculationClassMagnitude": "None",
+     "coefficient": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 1
+     },
+     "finalLookupCurve": {
+      "curveTable": "None",
+      "rowName": "None"
+     },
+     "postMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     },
+     "preMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     }
+    },
+    "magnitudeCalculationType": "ScalableFloat",
+    "scalableFloatMagnitude": {
+     "curve": {
+      "curveTable": "None",
+      "rowName": "None"
+     },
+     "registryType": "None",
+     "value": 3
+    },
+    "setByCallerMagnitude": {
+     "dataName": "None",
+     "dataTag": {
+      "tagName": "None"
+     }
+    }
+   },
+   "durationPolicy": "Infinite",
+   "editorStatusText": "All Ok",
+   "executions": [],
+   "gEComponents": [],
+   "gameplayCues": [
+    {
+     "gameplayCueTags": {
+      "gameplayTags": []
+     },
+     "magnitudeAttribute": {
+      "attribute": "",
+      "attributeName": "",
+      "attributeOwner": "None"
+     },
+     "maxLevel": 0,
+     "minLevel": 0
+    }
+   ],
+   "grantedAbilities": [],
+   "grantedApplicationImmunityQuery": {
+    "customMatchDelegate_BP": "(null).None",
+    "effectDefinition": "None",
+    "effectSource": "None",
+    "effectTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    },
+    "modifyingAttribute": {
+     "attribute": "",
+     "attributeName": "",
+     "attributeOwner": "None"
+    },
+    "owningTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    },
+    "sourceAggregateTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    },
+    "sourceTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    }
+   },
+   "grantedApplicationImmunityTags": {
+    "ignoreTags": {
+     "gameplayTags": []
+    },
+    "requireTags": {
+     "gameplayTags": []
+    },
+    "tagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    }
+   },
+   "inheritableBlockedAbilityTagsContainer": {
+    "added": {
+     "gameplayTags": []
+    },
+    "combinedTags": {
+     "gameplayTags": []
+    },
+    "removed": {
+     "gameplayTags": []
+    }
+   },
+   "inheritableGameplayEffectTags": {
+    "added": {
+     "gameplayTags": []
+    },
+    "combinedTags": {
+     "gameplayTags": []
+    },
+    "removed": {
+     "gameplayTags": []
+    }
+   },
+   "inheritableOwnedTagsContainer": {
+    "added": {
+     "gameplayTags": []
+    },
+    "combinedTags": {
+     "gameplayTags": []
+    },
+    "removed": {
+     "gameplayTags": []
+    }
+   },
+   "maxDurationMagnitude": {
+    "attributeBasedMagnitude": {
+     "attributeCalculationType": "AttributeMagnitude",
+     "attributeCurve": {
+      "curveTable": "None",
+      "rowName": "None"
+     },
+     "backingAttribute": {
+      "attributeSource": "Source",
+      "attributeToCapture": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      },
+      "bSnapshot": false
+     },
+     "coefficient": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 1
+     },
+     "finalChannel": "Channel0",
+     "postMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     },
+     "preMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     },
+     "sourceTagFilter": {
+      "gameplayTags": []
+     },
+     "targetTagFilter": {
+      "gameplayTags": []
+     }
+    },
+    "customMagnitude": {
+     "calculationClassMagnitude": "None",
+     "coefficient": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 1
+     },
+     "finalLookupCurve": {
+      "curveTable": "None",
+      "rowName": "None"
+     },
+     "postMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     },
+     "preMultiplyAdditiveValue": {
+      "curve": {
+       "curveTable": "None",
+       "rowName": "None"
+      },
+      "registryType": "None",
+      "value": 0
+     }
+    },
+    "magnitudeCalculationType": "ScalableFloat",
+    "scalableFloatMagnitude": {
+     "curve": {
+      "curveTable": "None",
+      "rowName": "None"
+     },
+     "registryType": "None",
+     "value": 0
+    },
+    "setByCallerMagnitude": {
+     "dataName": "None",
+     "dataTag": {
+      "tagName": "None"
+     }
+    }
+   },
+   "modifiers": [
+    {
+     "attribute": {
+      "attribute": "/Script/AssAttributes.AssAttributeSet:MoveSpeed",
+      "attributeName": "MoveSpeed",
+      "attributeOwner": "/Script/AssAttributes.AssAttributeSet"
+     },
+     "evaluationChannelSettings": {
+      "channel": "Channel0"
+     },
+     "modifierMagnitude": {
+      "attributeBasedMagnitude": {
+       "attributeCalculationType": "AttributeMagnitude",
+       "attributeCurve": {
+        "curveTable": "None",
+        "rowName": "None"
+       },
+       "backingAttribute": {
+        "attributeSource": "Source",
+        "attributeToCapture": {
+         "attribute": "",
+         "attributeName": "",
+         "attributeOwner": "None"
+        },
+        "bSnapshot": false
+       },
+       "coefficient": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 1
+       },
+       "finalChannel": "Channel0",
+       "postMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       },
+       "preMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       },
+       "sourceTagFilter": {
+        "gameplayTags": []
+       },
+       "targetTagFilter": {
+        "gameplayTags": []
+       }
+      },
+      "customMagnitude": {
+       "calculationClassMagnitude": "None",
+       "coefficient": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 1
+       },
+       "finalLookupCurve": {
+        "curveTable": "None",
+        "rowName": "None"
+       },
+       "postMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       },
+       "preMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       }
+      },
+      "magnitudeCalculationType": "ScalableFloat",
+      "scalableFloatMagnitude": {
+       "curve": {
+        "curveTable": "None",
+        "rowName": "None"
+       },
+       "registryType": "None",
+       "value": 1.350000023841858
+      },
+      "setByCallerMagnitude": {
+       "dataName": "None",
+       "dataTag": {
+        "tagName": "None"
+       }
+      }
+     },
+     "modifierOp": "MultiplyAdditive",
+     "sourceTags": {
+      "ignoreTags": {
+       "gameplayTags": []
+      },
+      "requireTags": {
+       "gameplayTags": []
+      },
+      "tagQuery": {
+       "autoDescription": "",
+       "queryTokenStream": [],
+       "tagDictionary": [],
+       "tokenStreamVersion": 0,
+       "userDescription": ""
+      }
+     },
+     "targetTags": {
+      "ignoreTags": {
+       "gameplayTags": []
+      },
+      "requireTags": {
+       "gameplayTags": []
+      },
+      "tagQuery": {
+       "autoDescription": "",
+       "queryTokenStream": [],
+       "tagDictionary": [],
+       "tokenStreamVersion": 0,
+       "userDescription": ""
+      }
+     }
+    },
+    {
+     "attribute": {
+      "attribute": "/Script/AssAttributes.AssAttributeSet:AttackSpeed",
+      "attributeName": "AttackSpeed",
+      "attributeOwner": "/Script/AssAttributes.AssAttributeSet"
+     },
+     "evaluationChannelSettings": {
+      "channel": "Channel0"
+     },
+     "modifierMagnitude": {
+      "attributeBasedMagnitude": {
+       "attributeCalculationType": "AttributeMagnitude",
+       "attributeCurve": {
+        "curveTable": "None",
+        "rowName": "None"
+       },
+       "backingAttribute": {
+        "attributeSource": "Source",
+        "attributeToCapture": {
+         "attribute": "",
+         "attributeName": "",
+         "attributeOwner": "None"
+        },
+        "bSnapshot": false
+       },
+       "coefficient": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 1
+       },
+       "finalChannel": "Channel0",
+       "postMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       },
+       "preMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       },
+       "sourceTagFilter": {
+        "gameplayTags": []
+       },
+       "targetTagFilter": {
+        "gameplayTags": []
+       }
+      },
+      "customMagnitude": {
+       "calculationClassMagnitude": "None",
+       "coefficient": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 1
+       },
+       "finalLookupCurve": {
+        "curveTable": "None",
+        "rowName": "None"
+       },
+       "postMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       },
+       "preMultiplyAdditiveValue": {
+        "curve": {
+         "curveTable": "None",
+         "rowName": "None"
+        },
+        "registryType": "None",
+        "value": 0
+       }
+      },
+      "magnitudeCalculationType": "ScalableFloat",
+      "scalableFloatMagnitude": {
+       "curve": {
+        "curveTable": "None",
+        "rowName": "None"
+       },
+       "registryType": "None",
+       "value": 1.2999999523162842
+      },
+      "setByCallerMagnitude": {
+       "dataName": "None",
+       "dataTag": {
+        "tagName": "None"
+       }
+      }
+     },
+     "modifierOp": "MultiplyAdditive",
+     "sourceTags": {
+      "ignoreTags": {
+       "gameplayTags": []
+      },
+      "requireTags": {
+       "gameplayTags": []
+      },
+      "tagQuery": {
+       "autoDescription": "",
+       "queryTokenStream": [],
+       "tagDictionary": [],
+       "tokenStreamVersion": 0,
+       "userDescription": ""
+      }
+     },
+     "targetTags": {
+      "ignoreTags": {
+       "gameplayTags": []
+      },
+      "requireTags": {
+       "gameplayTags": []
+      },
+      "tagQuery": {
+       "autoDescription": "",
+       "queryTokenStream": [],
+       "tagDictionary": [],
+       "tokenStreamVersion": 0,
+       "userDescription": ""
+      }
+     }
+    }
+   ],
+   "ongoingTagRequirements": {
+    "ignoreTags": {
+     "gameplayTags": []
+    },
+    "requireTags": {
+     "gameplayTags": []
+    },
+    "tagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    }
+   },
+   "overflowEffects": [],
+   "period": {
+    "curve": {
+     "curveTable": "None",
+     "rowName": "None"
+    },
+    "registryType": "None",
+    "value": 0
+   },
+   "periodicInhibitionPolicy": "NeverReset",
+   "prematureExpirationEffectClasses": [],
+   "removalTagRequirements": {
+    "ignoreTags": {
+     "gameplayTags": []
+    },
+    "requireTags": {
+     "gameplayTags": []
+    },
+    "tagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    }
+   },
+   "removeGameplayEffectQuery": {
+    "customMatchDelegate_BP": "(null).None",
+    "effectDefinition": "None",
+    "effectSource": "None",
+    "effectTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    },
+    "modifyingAttribute": {
+     "attribute": "",
+     "attributeName": "",
+     "attributeOwner": "None"
+    },
+    "owningTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    },
+    "sourceAggregateTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    },
+    "sourceTagQuery": {
+     "autoDescription": "",
+     "queryTokenStream": [],
+     "tagDictionary": [],
+     "tokenStreamVersion": 0,
+     "userDescription": ""
+    }
+   },
+   "removeGameplayEffectsWithTags": {
+    "added": {
+     "gameplayTags": []
+    },
+    "combinedTags": {
+     "gameplayTags": []
+    },
+    "removed": {
+     "gameplayTags": []
+    }
+   },
+   "routineExpirationEffectClasses": [],
+   "stackDurationRefreshPolicy": "RefreshOnSuccessfulApplication",
+   "stackExpirationPolicy": "ClearEntireStack",
+   "stackLimitCount": 0,
+   "stackPeriodResetPolicy": "ResetOnSuccessfulApplication",
+   "stackingType": "None",
+   "uIdata": "None"
+  },
+  "parent": "/Script/GameplayAbilities.GameplayEffect"
+ },
  "/Game/Blueprints/Chars/EKicker/GE_KickerCooldown": {
   "asset_class": "Blueprint",
   "defaults": {

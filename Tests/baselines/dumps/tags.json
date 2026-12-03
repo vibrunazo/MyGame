@@ -234,6 +234,13 @@
    "/Game/Abilities/GE_CamShake",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
@@ -383,7 +390,8 @@
  },
  "Ass.Data.NoPawnBlock": {
   "assets": [
-   "/Game/Abilities/AT_Abilities_Tat"
+   "/Game/Abilities/AT_Abilities_Tat",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
   ],
   "children": [],
   "code": [],
@@ -422,7 +430,8 @@
  "Ass.Data.StunImmune": {
   "assets": [
    "/Game/Abilities/GE_StunImmune",
-   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff"
+   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp"
   ],
   "children": [],
   "code": [],
@@ -519,6 +528,7 @@
  "Ass.Notify.Projectile.Cast": {
   "assets": [
    "/Game/Abilities/AT_Abilities_Cast",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
    "/Game/Blueprints/Chars/EWizard/AT_EWizard_Cast1",
    "/Game/Blueprints/Notifies/ANS_ProjectileCast"
   ],
@@ -553,10 +563,18 @@
    "/Game/Abilities/AT_Abilities_Tat",
    "/Game/Abilities/AT_Abilities_Upper",
    "/Game/Abilities/AT_Abilities_Voadora",
+   "/Game/Blueprints/AI/Patterns/PA_Boss2",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSummon1",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
@@ -625,6 +643,12 @@
    "/Game/Abilities/AT_Abilities_Voadora",
    "/Game/Abilities/GE_StunImmune",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
@@ -662,6 +686,8 @@
   "assets": [
    "/Game/Abilities/AT_Abilities_PunchRun",
    "/Game/Abilities/AT_Abilities_Tat",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick"
   ],
   "children": [],
@@ -1257,7 +1283,8 @@
  },
  "activate": {
   "assets": [
-   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1"
+   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp"
   ],
   "children": [
    "activate.cast",
@@ -1315,6 +1342,12 @@
    "/Game/Abilities/AT_Abilities_Tat",
    "/Game/Abilities/AT_Abilities_Upper",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
@@ -1335,7 +1368,9 @@
   "assets": [
    "/Game/Abilities/AT_Abilities_Kick",
    "/Game/Abilities/AT_Abilities_Kkk",
-   "/Game/Abilities/AT_Abilities_Tat"
+   "/Game/Abilities/AT_Abilities_Tat",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
   ],
   "children": [],
   "code": [],
@@ -1346,7 +1381,9 @@
  },
  "activate.move": {
   "assets": [
-   "/Game/Abilities/AT_Abilities_Dash"
+   "/Game/Abilities/AT_Abilities_Dash",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepLeft",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepRight"
   ],
   "children": [],
   "code": [],
@@ -1365,6 +1402,10 @@
    "/Game/Abilities/GE_FirePunch",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
@@ -1401,6 +1442,12 @@
    "/Game/Abilities/GE_FirePunch",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
@@ -1434,6 +1481,11 @@
    "/Game/Abilities/AT_Abilities_Tat",
    "/Game/Abilities/AT_Abilities_Upper",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
    "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
@@ -1575,7 +1627,8 @@
  "data.immune.proj": {
   "assets": [
    "/Game/Abilities/AT_Abilities_Tat",
-   "/Game/Abilities/GE_ImmuneToProjectile"
+   "/Game/Abilities/GE_ImmuneToProjectile",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
   ],
   "children": [],
   "code": [],
@@ -1621,7 +1674,8 @@
   "assets": [
    "/Game/Abilities/AT_Abilities_Kkk",
    "/Game/Abilities/AT_Abilities_PunchRun",
-   "/Game/Abilities/GE_RotSpeedMultiply"
+   "/Game/Abilities/GE_RotSpeedMultiply",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
   ],
   "children": [
    "data.rotspeed.duration"
@@ -1637,7 +1691,8 @@
    "/Game/Abilities/AT_Abilities_Kkk",
    "/Game/Abilities/AT_Abilities_PunchRun",
    "/Game/Abilities/GE_RotLock",
-   "/Game/Abilities/GE_RotSpeedMultiply"
+   "/Game/Abilities/GE_RotSpeedMultiply",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
   ],
   "children": [],
   "code": [],
@@ -1665,6 +1720,11 @@
    "/Game/Blueprints/Chars/BP_Char",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee3/AT_EMelee3_DamageEnemy2",
@@ -1702,6 +1762,11 @@
    "/Game/Blueprints/Chars/BP_Char",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee3/AT_EMelee3_DamageEnemy2",
@@ -2059,7 +2124,8 @@
  "window.ghost": {
   "assets": [
    "/Game/Abilities/AT_Abilities_Tat",
-   "/Game/Anims/Tat_Montage"
+   "/Game/Anims/Tat_Montage",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
   ],
   "children": [],
   "code": [],
@@ -2071,7 +2137,8 @@
  "window.immune": {
   "assets": [
    "/Game/Abilities/AT_Abilities_Tat",
-   "/Game/Anims/Tat_Montage"
+   "/Game/Anims/Tat_Montage",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
   ],
   "children": [],
   "code": [],
@@ -2109,7 +2176,8 @@
    "/Game/Abilities/AT_Abilities_Smash",
    "/Game/Anims/SmashPlayer_Montage",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
-   "/Game/Blueprints/Chars/Boss1/SmashBoss_Montage"
+   "/Game/Blueprints/Chars/Boss1/SmashBoss_Montage",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp"
   ],
   "children": [],
   "code": [],
@@ -2123,7 +2191,8 @@
    "/Game/Abilities/AT_Abilities_Smash",
    "/Game/Anims/SmashPlayer_Montage",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
-   "/Game/Blueprints/Chars/Boss1/SmashBoss_Montage"
+   "/Game/Blueprints/Chars/Boss1/SmashBoss_Montage",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp"
   ],
   "children": [],
   "code": [],
@@ -2153,6 +2222,11 @@
    "/Game/Anims/kkk_Montage",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
    "/Game/Blueprints/Chars/Boss1/SmashBoss_Montage",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
    "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
    "/Game/Blueprints/Chars/EMelee1/PunchL_MontageEnemy1",
    "/Game/Blueprints/Chars/EMelee1/PunchR_MontageEnemy1",
