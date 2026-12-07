@@ -1,0 +1,16 @@
+{
+ "plugin": "AbilityStrategySystem",
+ "repo": "https://github.com/vibrunazo/Ass.git",
+ "ref": "v0.33",
+ "commit": "cf8db47fbc6dde75ab83be29e838a3c6bef0d33c",
+ "ability": "Ass_GunShot",
+ "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+ "anim": "/Game/Anims/ABP_CharAnim",
+ "assets": {
+  "/AssAbilities/Abilities/Ass_GunShot/Ass_GunShot": "/Game/Abilities/Imported/Ass_GunShot/Ass_GunShot",
+  "/AssAbilities/Abilities/Ass_GunShot/Ass_GunShot_Montage": "/Game/Abilities/Imported/Ass_GunShot/Ass_GunShot_Montage"
+ },
+ "plays": {
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_GunShot": "/Game/Abilities/Imported/Ass_Mixamo/Ass_GunShot"
+ }
+}

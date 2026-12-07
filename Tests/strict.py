@@ -21,7 +21,9 @@ times included.
 Events are compared with each frame's grouped by role (by_role). Checks (the AI-on scenarios of AI_ON are recorded for
 Step 0c item 4 and only noted): every ability a character or an
 item grants starts somewhere and every montage something refers to plays
-somewhere (three montages are referred to by nothing: Smash_Montage, PunchL_MontageEnemy2, PunchR_MontageEnemy2); and when the
+somewhere (three montages are referred to by nothing: Smash_Montage, PunchL_MontageEnemy2, PunchR_MontageEnemy2; and a
+montage only an imported library ability refers to, under IMPORTED, is that ability's own: the second boss's moves are
+made from five such abilities and play their own montages of the same sequences); and when the
 committed baseline exists (BASELINE, recorded on the UE5 mannequin after the move), every scenario equals it exactly;
 before it, the UE4 reference (REFERENCE, kept outside git) as 1.1 allows (TOLERANCE_CM: positions within a stated
 distance, everything else exact).
@@ -293,6 +295,10 @@ def run(sc, base, query=None, after=None):
     return (r["result"]["record"], answer) if after else r["result"]["record"]
 
 
+# Ass's library abilities as imported (ass_import.py): templates nothing grants as they are, the sources of a game's own
+IMPORTED = "/Game/Abilities/Imported/"
+
+
 def granted():
     """Every template a character Blueprint or an item grants (the dumps' actors and references)."""
     actors = json.loads((DUMPS / "actors.json").read_text())
@@ -310,7 +316,8 @@ def coverage(records):
     montages = json.loads((DUMPS / "montages.json").read_text())["montages"]
     refs = json.loads((DUMPS / "references.json").read_text())
     return [f"never started: {a}" for a in granted() if a not in started] + \
-           [f"never played: {m}" for m in sorted(montages) if m not in played and refs.get(m)]
+           [f"never played: {m}" for m in sorted(montages) if m not in played
+            and any(not user.startswith(IMPORTED) for user in refs.get(m) or [])]
 
 
 def main_task(snapshot):

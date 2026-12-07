@@ -72,6 +72,12 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   Phase effects). Each change starts with a charge-up that hits nothing. He also turns beast once the music box has
   played three times on his floor: a floor's facts (`URunSubsystem::AddFact`, counted by tag, gone with the floor) are
   what a pattern's World tag conditions read. No item plays the box yet: the dev command `MusicBox` does.
+- **Mixamo animations:** Ass converts them, not this game (the user's call, 2026-12-05; Ass's `Docs/Mixamo.md`). For
+  a new one, download the FBX on the character Y Bot (FBX Binary, 30 fps, no keyframe reduction, "Without Skin", "In
+  Place" ticked where offered) into `D:/docs/assets/mixamo/ybot`, outside git, and send its path to the Ass repo's
+  session: it retargets once, releases, and every game imports the same result (from PowerShell: `python <pinned
+  plugin>/Tools/ass_import.py --animations <Set> --mesh /Game/Characters/Mannequins/Meshes/SKM_Manny_Simple`). The
+  second boss's eight are in `/Game/Abilities/Imported/Ass_Mixamo` (`MIGRATION.md` has their Mixamo names).
 - **Known state:** `Tests/mygame.py` holds MyGame's own test helpers. `reset(ctx)` (named in `unreal-agent.toml`)
   starts seed 6032; `start_run(seed)` starts a run through `UMyGameInstance::StartNewRun` and fails when the floor
   built isn't the seed's baseline floor.

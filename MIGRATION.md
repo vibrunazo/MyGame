@@ -246,6 +246,37 @@ in 2020; nothing in the assets names Mixamo. Mixamo's terms (Adobe) allow its an
 games, but not redistributing the animation files on their own; to read again before anything ships. The three
 Blender ones and the pose sequence: the user's own work. The user confirmed both readings on 2026-11-17.
 
+### Mixamo animations added for the second boss (2026-12-05, from Ass 0.32 on 2026-12-06)
+
+Eight sequences in `/Game/Abilities/Imported/Ass_Mixamo`, imported from Ass 0.32's library (`AssImport.json` there
+records it): `python <pinned plugin>/Tools/ass_import.py --animations Ass_Mixamo --mesh
+/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple`, from PowerShell. Ass retargets them once for every game
+(its `Docs/Mixamo.md`) from the FBX files downloaded here from mixamo.com on the character Y Bot (FBX Binary, 30 fps,
+no keyframe reduction; the roar "With Skin", the rest "Without Skin"), which are outside git in
+`D:/docs/assets/mixamo/ybot`. Ass 0.33's seven abilities on them are imported beside them (`/Game/Abilities/Imported/
+Ass_<Name>`, the same command with the ability's name in place of `--animations Ass_Mixamo`), and the second boss's
+moves are made from those (`mygame_tools/boss2.py`, 2026-12-06): his own montages cut from the sequences, the game's
+payloads and sounds, and Ass_BeastRun in his own blend space.
+
+| Sequence | Mixamo's name (its description) | Frames | Worst limb error | Notes |
+|---|---|---|---|---|
+| Ass_Roar | Mutant Roaring | 162 | 2.2° | sways up to 38 cm, ends where it starts |
+| Ass_ClawSwipe | Mutant Swiping (attacking with left hand) | 80 | 2.2° | lunges 77 cm forward and comes back |
+| Ass_Pounce | Mutant Jump Attack (to idle) | 111 | 3.5° | leaps 1.7 m up; its 1.8 m forward is on the root, locked |
+| Ass_BeastRun | Mutant Run, "In Place" ticked | 26 | 2.5° | a loop |
+| Ass_SpinSwing | Standing Melee Attack 360 High (left to right spin attack with axe) | 95 | 2.1° | steps 44 cm forward and comes back |
+| Ass_GunShot | Gunplay: the third of that search's results, a standing one-handed shot (by the list's order, "male standing fantasy gunplay with hand cannon") | 76 | 1.5° | right arm |
+| Ass_DodgeRight | Standing Dodge Right (with bow) | 29 | 1.8° | its 2.0 m to the right is on the root, locked |
+| Ass_DodgeLeft | Standing Dodge Left (with bow) | 29 | 2.3° | its 2.0 m to the left is on the root, locked |
+
+"Worst limb error" is the largest angle between an arm or leg segment's direction on Y Bot and on Manny, over every
+frame, measured here on the imported sequences against the Y Bot sources (2026-12-06). The spine is 5 to 11° off
+(Manny's has two more bones). Hands (wrist to middle knuckle) and feet (ankle to ball) are 0.0° off in every frame.
+Lengths and frame counts are unchanged. The same licence note as above applies.
+
+MyGame's own first retarget of the same eight (hands 23.6° and 17.7° off, feet 10.5° and 11.9°), with its Y Bot
+sources, rig, retargeter and script, was never committed and was deleted on 2026-12-06 (the user's OK).
+
 ## The move to the UE5 mannequin (Ass Plan.md 3.13, Step 0c; 2026-11-17)
 
 MyGame's characters are on Epic's UE5 mannequin (`/Game/Characters/Mannequins`, `SKM_Manny_Simple` on `SK_Mannequin`,

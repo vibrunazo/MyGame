@@ -1,0 +1,19 @@
+{
+ "plugin": "AbilityStrategySystem",
+ "repo": "https://github.com/vibrunazo/Ass.git",
+ "ref": "v0.32",
+ "commit": "50df250d51fc9782228a07e33d23e7c116b06a2a",
+ "animations": "Ass_Mixamo",
+ "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+ "anim": null,
+ "assets": {
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_BeastRun": "/Game/Abilities/Imported/Ass_Mixamo/Ass_BeastRun",
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_ClawSwipe": "/Game/Abilities/Imported/Ass_Mixamo/Ass_ClawSwipe",
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_DodgeLeft": "/Game/Abilities/Imported/Ass_Mixamo/Ass_DodgeLeft",
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_DodgeRight": "/Game/Abilities/Imported/Ass_Mixamo/Ass_DodgeRight",
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_GunShot": "/Game/Abilities/Imported/Ass_Mixamo/Ass_GunShot",
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_Pounce": "/Game/Abilities/Imported/Ass_Mixamo/Ass_Pounce",
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_Roar": "/Game/Abilities/Imported/Ass_Mixamo/Ass_Roar",
+  "/AssAbilities/Animations/Ass_Mixamo/Ass_SpinSwing": "/Game/Abilities/Imported/Ass_Mixamo/Ass_SpinSwing"
+ }
+}
