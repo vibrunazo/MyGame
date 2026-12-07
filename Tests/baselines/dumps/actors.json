@@ -11202,7 +11202,7 @@
    "maxPoise": 0,
    "mesh": {
     "animBlueprintGeneratedClass": "None",
-    "animClass": "/Game/Anims/ABP_CharAnim.ABP_CharAnim_C",
+    "animClass": "/Game/Blueprints/Chars/Boss2/ABP_Boss2.ABP_Boss2_C",
     "animationData": {
      "animToPlay": "None",
      "bSavedLooping": true,
@@ -12055,9 +12055,9 @@
     "rayTracingGroupCullingPriority": "CP_4_DEFAULT",
     "rayTracingGroupId": -1,
     "relativeLocation": {
-     "x": 50,
-     "y": 0,
-     "z": 10
+     "x": 71.81210552110325,
+     "y": 21.520084846590365,
+     "z": 84.37979976723736
     },
     "relativeRotation": {
      "pitch": 0,

@@ -62,7 +62,6 @@
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
@@ -90,11 +89,7 @@
   "/Game/Abilities/AT_Abilities_Upper",
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe",
   "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick",
   "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
@@ -107,8 +102,7 @@
   "/Game/Blueprints/Items/DA_ItemFireHands"
  ],
  "/Game/Abilities/GE_ImmuneToProjectile": [
-  "/Game/Abilities/AT_Abilities_Tat",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
+  "/Game/Abilities/AT_Abilities_Tat"
  ],
  "/Game/Abilities/GE_IsInCombat": [
   "/Game/Blueprints/Chars/BP_Char"
@@ -122,13 +116,11 @@
  ],
  "/Game/Abilities/GE_RotLock": [
   "/Game/Abilities/AT_Abilities_Cast",
-  "/Game/Abilities/AT_Abilities_Tat",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
+  "/Game/Abilities/AT_Abilities_Tat"
  ],
  "/Game/Abilities/GE_RotSpeedMultiply": [
   "/Game/Abilities/AT_Abilities_Kkk",
-  "/Game/Abilities/AT_Abilities_PunchRun",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
+  "/Game/Abilities/AT_Abilities_PunchRun"
  ],
  "/Game/Abilities/GE_Running": [
   "/Game/Blueprints/Chars/BP_Char"
@@ -141,8 +133,7 @@
  ],
  "/Game/Abilities/GE_SpeedLock": [
   "/Game/Abilities/AT_Abilities_Cast",
-  "/Game/Abilities/AT_Abilities_Tat",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
+  "/Game/Abilities/AT_Abilities_Tat"
  ],
  "/Game/Abilities/GE_SpeedMultiply": [
   "/Game/Abilities/AT_Abilities_AirPunch",
@@ -154,11 +145,7 @@
   "/Game/Abilities/AT_Abilities_Tat",
   "/Game/Abilities/AT_Abilities_Upper",
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
   "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
   "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
   "/Game/Blueprints/Chars/EMelee3/AT_EMelee3_DamageEnemy2"
@@ -170,49 +157,67 @@
   "/Game/Abilities/DA_CombatRules",
   "/Game/Blueprints/Chars/BP_Char",
   "/Game/Blueprints/Chars/BP_EnemyBase",
-  "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp"
+  "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff"
  ],
  "/Game/Abilities/GE_Walking": [
   "/Game/Blueprints/Chars/BP_Char",
   "/Game/Blueprints/Chars/BP_EnemyBase"
  ],
+ "/Game/Abilities/Imported/Ass_ClawSwipe/Ass_ClawSwipe_Montage": [
+  "/Game/Abilities/Imported/Ass_ClawSwipe/Ass_ClawSwipe"
+ ],
+ "/Game/Abilities/Imported/Ass_DodgeLeft/Ass_DodgeLeft_Montage": [
+  "/Game/Abilities/Imported/Ass_DodgeLeft/Ass_DodgeLeft",
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepLeft"
+ ],
+ "/Game/Abilities/Imported/Ass_DodgeRight/Ass_DodgeRight_Montage": [
+  "/Game/Abilities/Imported/Ass_DodgeRight/Ass_DodgeRight",
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepRight"
+ ],
+ "/Game/Abilities/Imported/Ass_GunShot/Ass_GunShot_Montage": [
+  "/Game/Abilities/Imported/Ass_GunShot/Ass_GunShot"
+ ],
+ "/Game/Abilities/Imported/Ass_Pounce/Ass_Pounce_Montage": [
+  "/Game/Abilities/Imported/Ass_Pounce/Ass_Pounce"
+ ],
+ "/Game/Abilities/Imported/Ass_Roar/Ass_Roar_Montage": [
+  "/Game/Abilities/Imported/Ass_Roar/Ass_Roar"
+ ],
+ "/Game/Abilities/Imported/Ass_SpinSwing/Ass_SpinSwing_Montage": [
+  "/Game/Abilities/Imported/Ass_SpinSwing/Ass_SpinSwing"
+ ],
  "/Game/Anims/AirPunch_Montage": [
   "/Game/Abilities/AT_Abilities_AirPunch"
  ],
  "/Game/Anims/CastForward_Montage": [
-  "/Game/Abilities/AT_Abilities_Cast",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot"
+  "/Game/Abilities/AT_Abilities_Cast"
  ],
  "/Game/Anims/FlyingKick_Montage": [
   "/Game/Abilities/AT_Abilities_Voadora"
  ],
  "/Game/Anims/GetHit_Montage": [
-  "/Game/Anims/ABP_CharAnim"
+  "/Game/Anims/ABP_CharAnim",
+  "/Game/Blueprints/Chars/Boss2/ABP_Boss2"
  ],
  "/Game/Anims/Kick1_Montage": [
   "/Game/Abilities/AT_Abilities_Kick",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy"
  ],
  "/Game/Anims/PunchL_Montage": [
-  "/Game/Abilities/AT_Abilities_BasicPunches",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw"
+  "/Game/Abilities/AT_Abilities_BasicPunches"
  ],
  "/Game/Anims/PunchR_Montage": [
-  "/Game/Abilities/AT_Abilities_BasicPunches",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw"
+  "/Game/Abilities/AT_Abilities_BasicPunches"
  ],
  "/Game/Anims/PunchRunR_Montage": [
-  "/Game/Abilities/AT_Abilities_PunchRun",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
+  "/Game/Abilities/AT_Abilities_PunchRun"
  ],
  "/Game/Anims/SmashPlayer_Montage": [
   "/Game/Abilities/AT_Abilities_Smash"
  ],
  "/Game/Anims/Smash_Montage": [],
  "/Game/Anims/Tat_Montage": [
-  "/Game/Abilities/AT_Abilities_Tat",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
+  "/Game/Abilities/AT_Abilities_Tat"
  ],
  "/Game/Anims/Upper2_Montage": [
   "/Game/Abilities/AT_Abilities_Upper"
@@ -244,8 +249,22 @@
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe"
  ],
  "/Game/Blueprints/Chars/Boss1/SmashBoss_Montage": [
-  "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
+  "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1"
+ ],
+ "/Game/Blueprints/Chars/Boss2/AM_Boss2_Claw": [
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw"
+ ],
+ "/Game/Blueprints/Chars/Boss2/AM_Boss2_Lunge": [
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
+ ],
+ "/Game/Blueprints/Chars/Boss2/AM_Boss2_PowerUp": [
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp"
+ ],
+ "/Game/Blueprints/Chars/Boss2/AM_Boss2_Shot": [
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot"
+ ],
+ "/Game/Blueprints/Chars/Boss2/AM_Boss2_Sweep": [
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw": [
   "/Game/Blueprints/Chars/Boss2/BP_Boss2"

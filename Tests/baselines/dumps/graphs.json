@@ -228,6 +228,14 @@
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
  },
+ "/Game/Blueprints/Chars/Boss2/ABP_Boss2": {
+  "graphs": {
+   "EventGraph": "(event EventBlueprintUpdateAnimation (DeltaTimeX)\n  (bind _returnvalue (Animation|TryGetPawnOwner))\n  (Utilities|IsValid _returnvalue\n    (:\"Is Valid\"\n      (Variables|Default|SetIsinAir? (AI|Components|NavMovement|IsFalling (Pawn|GetMovementComponent _returnvalue)))\n      (Class|ABPCharAnim|SetBlendspaceVariables _returnvalue))))\n",
+   "SetBlendspaceVariables": "(fn SetBlendspaceVariables (ControlledPawn)\n  (Variables|Default|SetSpeed (Math|Vector|VectorLength (Transformation|GetVelocity ControlledPawn)))\n  (Variables|Default|SetForward (Math|Vector|DotProduct (Math|Vector|GetForwardVector (Pawn|GetControlRotation ControlledPawn)) (Math|Vector|Vector_ClampSize2D (Math|Vector|vector/float (Transformation|GetVelocity ControlledPawn) (Variables|Default|GetMaxRunSpeed)) 0.0 1.000000)))\n  (Variables|Default|SetRight (Math|Vector|DotProduct (Math|Vector|GetRightVector (Pawn|GetControlRotation ControlledPawn)) (Math|Vector|Vector_ClampSize2D (Math|Vector|vector/float (Transformation|GetVelocity ControlledPawn) (Variables|Default|GetMaxStrafeSpeed)) 0.0 1.000000))))\n"
+  },
+  "kind": "AnimBlueprint",
+  "parent": "/Script/MyGame.MyAnimInstance"
+ },
  "/Game/Blueprints/Chars/Boss2/BP_AIContBoss2": {
   "graphs": {
    "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
