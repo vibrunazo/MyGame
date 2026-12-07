@@ -39,6 +39,7 @@ protected:
 	void SetPace(ACharacter* Self, float Multiplier) override;
 	void SetFacing(EAssFacing Facing) override;
 	UClass* LoadPhaseEffect(FName Name) const override;
+	int32 CountArenaFact(const FGameplayTag& Tag) const override;
 
 private:
 	int32 LastCommand = -1;

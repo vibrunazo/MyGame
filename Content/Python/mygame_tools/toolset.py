@@ -619,6 +619,28 @@ class MyGameTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def add_fact(tag: str, count: int = 1, clear: bool = False) -> str:
+        """Adds to one of this floor's facts (URunSubsystem: what a pattern's World tag conditions count), as the dev
+        command MusicBox does for fact.musicbox; or forgets every fact first.
+
+        Args:
+            tag: The fact's gameplay tag, e.g. fact.musicbox.
+            count: How many to add (0 to only read).
+            clear: Forget every fact of the floor first.
+
+        Returns:
+            JSON {"tag": tag, "count": the fact's count now}.
+        """
+        world = _pie_world()
+        if not world:
+            raise RuntimeError("PIE is not running")
+        if clear:
+            unreal.RunSubsystem.clear_facts(world)
+        now = unreal.RunSubsystem.add_fact(world, _tag(tag), int(count)) if count else unreal.RunSubsystem.count_fact(world, _tag(tag))
+        return json.dumps({"tag": tag, "count": now})
+
+    @toolset_registry.tool_call
+    @staticmethod
     def set_player_facing(yaw: float) -> str:
         """Turns the PIE player and its control rotation to a world yaw (0 = +X), as stick input would.
 

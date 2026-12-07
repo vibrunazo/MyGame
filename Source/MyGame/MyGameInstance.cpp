@@ -8,6 +8,7 @@
 #include "Level/RoomCamera.h"
 #include "Level/FloorBuilder.h"
 #include "Level/RunSubsystem.h"
+#include "MyGameplayTags.h"
 
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
@@ -159,6 +160,12 @@ void UMyGameInstance::GoToFloor(int32 Floor)
     StoreCharStats();
     FloorNumber = (uint8)(FMath::Clamp(Floor, 1, 255) - 1);
     NextFloor();
+}
+
+void UMyGameInstance::MusicBox()
+{
+    const int32 Count = URunSubsystem::AddFact(this, MyGameplayTags::Fact_MusicBox);
+    UE_LOG(LogTemp, Display, TEXT("MusicBox: played %d time(s) on this floor"), Count);
 }
 
 void UMyGameInstance::StoreCharStats()

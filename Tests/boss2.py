@@ -5,17 +5,25 @@ joined: 40 m along Y), the player in front of it, each scenario recorded by the 
 by what the boss's pattern announced (the `pattern_state` hook: its phases, tactics, combos and commands) and by the
 record's events. No baseline: asserts.
 
-  pattern_sound     the plugin's checks of PA_Boss2 against BP_Boss2's grants and its phase effects find nothing
+  pattern_sound     the plugin's checks of PA_Boss2 against BP_Boss2's grants and its phase effects find nothing but
+                    the note that it has an arena-fact condition (the music box)
   hunter_close      the player in his reach, idle: he stays the hunter in his Close tactic and plays strings (a swipe, a
-                    swipe, a heavy); no sweep, claw, lunge or roar
+                    swipe, a heavy); no sweep, claw, lunge or charge-up
   shoots_attacker   the player punches while he circles or walks in: within half a second his walk is cut for a shot,
                     and its pellets hit
   hunter_ranged     the player far off: the Ranged tactic, a shot first and then the chase, which closes the distance
-  long_reach        at 70% health: one roar, the Long reach phase, and his strings are sweeps; no claw, no lunge
-  beast             from full health to 40% in one go: straight to the Beast phase (never Long reach), one roar, the
-                    beast's effect on him (faster on his feet and in his swings), then claws, lunges and the heavy
+  long_reach        at 70% health: one charge-up, the Long reach phase, and his strings are sweeps; no claw, no lunge
+  beast             from full health to 40% in one go: straight to the Beast phase (never Long reach), one charge-up,
+                    the beast's effect on him (faster on his feet and in his swings), then claws, lunges and the heavy
                     only: no shot, swipe, sweep or step
-  beast_from_long   70% and then 40%: Hunter, Long reach, Beast, a roar each, and the beast's effect
+  beast_from_long   70% and then 40%: Hunter, Long reach, Beast, a charge-up each, and the beast's effect
+  charge_hits_nothing  in those three, the player beside him loses no health while he charges up
+  music_box         at full health the music box plays at 1 s, 2 s and 5 s (this floor's fact.musicbox): he is still the
+                    hunter after the second, and turns beast on the third, with its charge-up and its effect
+  charge_stopped    the player's punch lands a quarter second into his charge-up to the beast: the charge-up ends there
+                    (well before it would have), he is the beast all the same (its effect on him), and he is acting
+                    again within 3 s
+  extend_stopped    the same for the charge-up to his long reach
   beast_pounces     the beast with the player 5 m off: it lunges
   hunter_staggered  the player's punch lands as his first swipe starts: he starts that swipe again once he recovers,
                     and the string goes on to its heavy (three swipes started, one heavy)
@@ -27,7 +35,8 @@ record's events. No baseline: asserts.
   no_failed_moves   in all of the above, no command of his was skipped and no move of his failed (no path, pinned, no
                     point to circle to)
   own_room          the run's second floor ends in his room, and there, left to himself, he notices the player 4 m in
-                    front of him and fights: combos start, he comes down to the player, no move fails
+                    front of him and fights: combos start, he comes down to the player, no move fails; and the first
+                    floor's two plays of the music box didn't come along
 
 `MYGAME_BOSS2_REACH=1 unreal-agent test --only boss2` measures instead: every move started at a row of distances, and
 whether it hit, which is where the pattern's ranges (mygame_tools/patterns.py, B2) come from.
@@ -50,7 +59,10 @@ BOSS = (0.0, -600.0)
 RADII = 36.0 + 36.0
 # the start room's inside, where the player is kept (the heavy sends it flying): x0, x1, y0, y1
 ROOM = (-600.0, 600.0, -900.0, 2900.0)
-MOVES = ("Swipe", "Heavy", "Sweep", "Shot", "PowerUp", "Claw", "Lunge")
+MOVES = ("Swipe", "Heavy", "Sweep", "Shot", "Claw", "Lunge")  # the moves that hit (the charge-up, PowerUp, hits nothing)
+MUSIC_BOX = "fact.musicbox"
+CHARGE = 0.9  # a charge-up lasts at least this long: 1.6 s of animation (mygame_tools/boss2.py, CHARGE_SECONDS) less
+              # its blend out, and the beast's faster swings shorten its own to about a second
 REACH_ROWS = (40.0, 80.0, 120.0, 160.0, 200.0, 250.0, 300.0, 400.0, 500.0, 650.0, 800.0, 1000.0)
 HEALTH = 1000.0  # every scenario's boss: strict.run's
 PUNCH_LANDS = 0.4  # the player's punch lands this long after its press
@@ -124,7 +136,9 @@ def walk_away(record, t, until):
 def fight(name, gap, inputs, duration, base, player=None):
     """One scenario with the boss's AI on: its record, the moves it started and what its pattern announced, by kind
     ({"phase": [[seconds, name, why], ...], "tactic": ..., "combo": ..., "command": ...}; why is "" for an entry or a start)."""
-    sc = scenario(name, wake() + inputs, duration, player=player, setup=[target_player("boss")], bounds=ROOM, **facing(gap))
+    # the floor's facts start empty: an earlier scenario's music box isn't this one's
+    setup = [["add_fact", {"tag": MUSIC_BOX, "count": 0, "clear": True}], target_player("boss")]
+    sc = scenario(name, wake() + inputs, duration, player=player, setup=setup, bounds=ROOM, **facing(gap))
     record, state = strict.run(sc, base, after=lambda paths: tool("pattern_state", actor_path=paths["boss"]))
     log = {"phase": [], "tactic": [], "combo": [], "command": []}
     for line in state["log"]:
@@ -166,7 +180,13 @@ def run_all(base):
             problems.append(f"{name}: {str(detail)[:300]}")
 
     findings = tool("check_pattern", pattern_path=PATTERN, pawn_blueprint_path=BLUEPRINT)
-    check("pattern_sound", findings == [], findings)
+    check("pattern_sound", len(findings) == 1 and findings[0].startswith("warning: it has minion or arena-fact conditions"), findings)
+    charging = {}  # scenario: [each charge-up's seconds, the health the player lost during them]
+
+    def charge_losses(name, f):
+        ends = [e[1] for e in f["record"]["events"] if e[2] == "ability" and e[3] == "boss" and e[4] != "activated" and e[5].endswith("PowerUp")]
+        spans = [(start, min((t for t in ends if t > start), default=start)) for start in (m[0] for m in f["moves"] if m[1] == "PowerUp")]
+        charging[name] = [[round(b - a, 2) for a, b in spans], sum(h[1] for h in f["hits"] if any(a < h[0] <= b for a, b in spans))]
 
     # the hunter, the player within his reach and idle (its Defense keeps it alive; pushes still move it)
     f = fight("hunter_close", 60.0, [], 14.0, base)
@@ -200,7 +220,8 @@ def run_all(base):
     after = used[used.index("PowerUp") + 1:] if "PowerUp" in used else []
     check("long_reach", names(f["log"]["phase"]) == ["Hunter", "Long reach"] and used.count("PowerUp") == 1 and "Sweep" in after
           and "Long string" in names(f["log"]["combo"]) and not set(after) & {"Claw", "Lunge"},
-          dict(phases=names(f["log"]["phase"]), roars=used.count("PowerUp"), after=sorted(set(after))))
+          dict(phases=names(f["log"]["phase"]), charges=used.count("PowerUp"), after=sorted(set(after))))
+    charge_losses("long_reach", f)
 
     # the beast, from full health to 40% in one go
     f = fight("beast", 60.0, health(0.5, 40), 16.0, base)
@@ -210,8 +231,9 @@ def run_all(base):
     speeds = [e[6] for e in f["record"]["events"] if e[2] == "attribute" and e[3] == "boss" and e[4] == "MoveSpeed"]
     check("beast", names(f["log"]["phase"]) == ["Hunter", "Beast"] and used.count("PowerUp") == 1 and len(on) == 1 and not off
           and "Claw" in after and set(after) <= {"Claw", "Lunge", "Heavy"} and f["phase"] == 1,
-          dict(phases=names(f["log"]["phase"]), roars=used.count("PowerUp"), effect=[on, off], after=sorted(set(after)),
+          dict(phases=names(f["log"]["phase"]), charges=used.count("PowerUp"), effect=[on, off], after=sorted(set(after)),
                speeds=sorted(set(round(s) for s in speeds))))
+    charge_losses("beast", f)
 
     # the beast by way of his long reach
     f = fight("beast_from_long", 60.0, health(0.5, 70) + health(6.0, 40), 14.0, base)
@@ -219,8 +241,46 @@ def run_all(base):
     on, off = effects(f["record"], "boss", BEAST_EFFECT)
     check("beast_from_long", names(f["log"]["phase"]) == ["Hunter", "Long reach", "Beast"] and used.count("PowerUp") == 2
           and len(on) == 1 and not off,
-          dict(phases=names(f["log"]["phase"]), roars=used.count("PowerUp"), effect=[on, off]))
+          dict(phases=names(f["log"]["phase"]), charges=used.count("PowerUp"), effect=[on, off]))
+    charge_losses("beast_from_long", f)
+    check("charge_hits_nothing", len(charging) == 3 and all(spans and min(spans) >= CHARGE and not lost for spans, lost in charging.values()),
+          charging)
 
+    # the music box, at full health: twice leaves him the hunter, the third time turns him
+    plays = (1.0, 2.0, 5.0)
+    f = fight("music_box", 60.0, [at(t, "add_fact", tag=MUSIC_BOX, count=1) for t in plays], 9.0, base)
+    turned = next((p[0] for p in f["log"]["phase"] if p[1] == "Beast"), None)
+    charges = [m[0] for m in f["moves"] if m[1] == "PowerUp"]
+    on, off = effects(f["record"], "boss", BEAST_EFFECT)
+    lost = [e for e in f["record"]["events"] if e[2] == "attribute" and e[3] == "boss" and e[4] == "Health" and e[6] < e[5]]
+    check("music_box", names(f["log"]["phase"]) == ["Hunter", "Beast"] and turned is not None and plays[2] <= turned <= plays[2] + 0.1
+          and len(charges) == 1 and charges[0] >= plays[2] and len(on) == 1 and not off and not lost,
+          dict(phases=names(f["log"]["phase"]), turned=turned, charges=charges, effect=[on, off], lost=len(lost)))
+
+    # a punch landing as he charges up, for each change. Twice, as it repeats: once to find when the charge-up starts,
+    # then with the punch pressed so that it lands a quarter second into it
+    for name, percent, phase, entry in (("charge_stopped", 40, 1, "Transform"), ("extend_stopped", 70, 2, "Extend")):
+        plain = fight(name + "_plain", 20.0, health(0.5, percent), 7.0, base)
+        begins = next((m[0] for m in plain["moves"] if m[1] == "PowerUp"), None)
+        if begins is None:
+            check(name, False, "no charge-up to stop")
+            continue
+        press = begins + 0.25 - PUNCH_LANDS
+        f = fight(name, 20.0, health(0.5, percent) + punch_at(plain["record"], press), 9.0, base)
+        events = f["record"]["events"]
+        stunned = [round(e[1], 3) for e in events if e[2] == "tag" and e[3] == "boss" and e[4] == "Ass.Status.HitStun" and e[5] > 0 and e[1] >= begins]
+        ends = [[round(e[1], 3), e[4]] for e in events if e[2] == "ability" and e[3] == "boss" and e[4] != "activated" and e[5].endswith("PowerUp")]
+        plain_ends = [[round(e[1], 3), e[4]] for e in plain["record"]["events"]
+                      if e[2] == "ability" and e[3] == "boss" and e[4] != "activated" and e[5].endswith("PowerUp")]
+        on, off = effects(f["record"], "boss", BEAST_EFFECT)
+        charges = [m[0] for m in f["moves"] if m[1] == "PowerUp"]
+        later = [m for m in f["moves"] if stunned and m[0] > stunned[0]]
+        print(f"    {entry} begins {begins}, punched {press:.3f}, stunned {stunned[:3]}, its ends {ends} (unpunched {plain_ends}), charges {charges}, "
+              f"then {later[:4]}, combos {[c for c in f['log']['combo'] if c[0] >= begins][:4]}")
+        cut = bool(stunned and ends and plain_ends and abs(ends[0][0] - stunned[0]) < 0.05 and ends[0][0] < plain_ends[0][0] - 0.3)
+        check(name, cut and f["phase"] == phase and (len(on) == 1 and not off if phase == 1 else not on)
+              and later and later[0][0] < stunned[0] + 3.0,
+              dict(begins=begins, stunned=stunned[:2], ends=ends, unpunched=plain_ends, charges=charges, effect=[on, off], then=later[:3]))
     # the beast, the player 5 m off: it pounces
     f = fight("beast_pounces", 500.0, health(0.2, 40), 12.0, base)
     used = [m[1] for m in f["moves"]]
@@ -282,9 +342,12 @@ def run_all(base):
 def own_room(check):
     """The second floor of the run, as the game builds it: its boss room is the second boss's, and the boss in it,
     left to itself, notices the player 4 m in front of it and fights: combos start, it closes in, no move fails."""
+    # a floor's facts go with the floor: two plays of the music box here, none on the next floor
+    played = tool("add_fact", tag=MUSIC_BOX, count=2, clear=True)["count"]
     tool("run_action", action="next_floor")
     wait_until(lambda: (s := tool("run_state"))["floor"] == 2 and s["player"], timeout=60, every=1.0, what="floor 2 with its player")
     level = wait_loaded()
+    carried = tool("add_fact", tag=MUSIC_BOX, count=0)["count"]
     rooms = sorted(t["map"] for t in level["tiles"] if "Boss" in t["map"])
     bosses = [c for c in tool("list_characters") if "Boss" in c["class"]]
     if rooms != ["TileBoss02"] or [c["class"] for c in bosses] != ["BP_Boss2_C"]:
@@ -314,8 +377,8 @@ def own_room(check):
     failed = [line for line in state["log"] if line.split(" ", 2)[1] == "Command" and "[" in line]
     moved = ((now["location"][0] - bx) ** 2 + (now["location"][1] - by) ** 2) ** 0.5
     results["own_room"] = dict(log=state["log"], where=state["where"])
-    check("own_room", len(combos) >= 2 and not failed and moved > 150.0,
-          dict(combos=combos[:8], failed=failed[:4], moved=round(moved), where=state["where"][:80]))
+    check("own_room", len(combos) >= 2 and not failed and moved > 150.0 and played == 2 and carried == 0,
+          dict(combos=combos[:8], failed=failed[:4], moved=round(moved), music_box=[played, carried], where=state["where"][:80]))
 
 
 def suite(ctx):

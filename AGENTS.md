@@ -46,7 +46,7 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   | level | `level_regression.py` | seeds 6032, 101 and 2024 build their recorded level; the doored-room flow | `level_seed_<seed>.json` |
   | abilities | `ability_regression.py` | every player move against a frozen dummy, the boss phases, enemy sight, an enemy attack | `abilities_phase3.json` |
   | loop | `loop_regression.py` | clear a floor, carry over, die, new run, the menu, Game Only input everywhere; Step 0c item 8: a boss's summon holds a doored room's doors until it dies, every HUD icon the same after the floor change, the carried book's move starts there; the boss's chase, its move stopped from outside, moves again within a second (Ass 0.19); the enraged boss punches non-stop as it chases, from beyond 900 cm too; floor 1 ends in the first boss's room and floor 2 in the second's, with that boss in it | none (asserts) |
-  | boss2 | `boss2.py` | the second boss in play, its AI on, judged by what its pattern announced (the `pattern_state` hook) and the strict record: the plugin's checks of its pattern; the hunter's strings; the shot that answers the player's attack; the shot and chase at range; one roar and sweeps at 70% health; straight to the beast from above 75% to 40% (never the long reach), with the beast's effect and no gun; a pounce from 5 m; a punch landing in a string (the hunter starts the swipe again, the beast loses one claw); a retreat punished (a shot follows the string, the beast's prowl is cut for a lunge); no move of his fails; on the run's second floor, left to himself in his own room, he notices the player and fights. `MYGAME_BOSS2_REACH=1` measures each move's reach instead | none (asserts) |
+  | boss2 | `boss2.py` | the second boss in play, its AI on, judged by what its pattern announced (the `pattern_state` hook) and the strict record: the plugin's checks of its pattern; the hunter's strings; the shot that answers the player's attack; the shot and chase at range; one charge-up and sweeps at 70% health; straight to the beast from above 75% to 40% (never the long reach), with the beast's effect and no gun; the charge-ups hit nothing; the music box's third play turns him beast at full health; a punch stops his charge-up and he is the beast all the same; a pounce from 5 m; a punch landing in a string (the hunter starts the swipe again, the beast loses one claw); a retreat punished (a shot follows the string, the beast's prowl is cut for a lunge); no move of his fails; on the run's second floor, left to himself in his own room, he notices the player and fights. `MYGAME_BOSS2_REACH=1` measures each move's reach instead | none (asserts) |
   | camera | `camera_regression.py` | every scenario's camera numbers, played inside the engine; the camera stays still with the player in place; each room's wall cutaway | `camera_room.json` |
   | framerate | `framerate.py` | multi-hit moves land the same hits at 1× and 3× (a 3× frame step); every abilities scenario's whole outcome is the same at 1/60, 1/30 and on a seeded uneven step, whose pattern restarts as each scenario starts (run_timeline's `step_seed`), and a second pass on it repeats exactly | none (compares) |
   | menu | `menu.py` | from the main menu map, with real keys then a gamepad: start a run, Game Only input and a held W (the stick) moves, pause and resume, back to the menu; runs last, in a rendering editor | none (asserts) |
@@ -69,7 +69,9 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   (`build()` in the editor; its header lists its nine moves and the moves they borrow from) and its pattern by
   `patterns.boss2()`: a hunter (strings, sidesteps, a shot that answers the player's attacks and retreats), his long
   reach below 75% health, a beast below 50% (no gun, faster: `GE_Boss2Beast`, a phase effect named in `PA_Boss2`'s
-  Phase effects).
+  Phase effects). Each change starts with a charge-up that hits nothing. He also turns beast once the music box has
+  played three times on his floor: a floor's facts (`URunSubsystem::AddFact`, counted by tag, gone with the floor) are
+  what a pattern's World tag conditions read. No item plays the box yet: the dev command `MusicBox` does.
 - **Known state:** `Tests/mygame.py` holds MyGame's own test helpers. `reset(ctx)` (named in `unreal-agent.toml`)
   starts seed 6032; `start_run(seed)` starts a run through `UMyGameInstance::StartNewRun` and fails when the floor
   built isn't the seed's baseline floor.
@@ -77,7 +79,7 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   `mygame.use(ctx)`.
   `ability_regression.TRACE[0] = True` records every frame of each scenario. `pattern_state` gives where an enemy's
   pattern is and what it announced (its phases, tactics, combos and commands, with why one was cut or failed);
-  `check_pattern` runs the plugin's checks on a pattern asset. A scenario that walks the player into a doored room
+  `check_pattern` runs the plugin's checks on a pattern asset; `add_fact` adds to one of the floor's facts, or clears them. A scenario that walks the player into a doored room
   places it twice: on entering, the game puts the player just inside the wall it came through and closes the doors.
   A timeline (`run_timeline`) fails its scenario when a hook it calls raises: inside the editor a hook's exception
   becomes a script error in the log and an empty answer, which the timeline reads as the failure it is.
@@ -98,6 +100,7 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   | `MyGame.MenuToRunTest` (console) | `[quit]` | From the main menu, a real Enter starts a run; checks Game Only input and that a held W moves the player. Logs `MenuToRun: PASS\|FAIL`; `quit` exits 0 or 1 | absent (`#if !UE_BUILD_SHIPPING`) |
   | `GoToRoom` (console) | `N` | Moves the player into room N of this floor (the room numbers are in the dev overlay) | compiled in; Shipping has no console |
   | `GoToBoss` (console) | none | Moves the player into this floor's boss room, whatever its number on the seed | compiled in; Shipping has no console |
+  | `MusicBox` (console) | none | The music box plays once: this floor's `fact.musicbox` goes up by one (the second boss turns beast at three) | compiled in; Shipping has no console |
   | `GoToFloor` (console) | `N` | This run's floor N from its start, the player as it is now (health, mana and moves carry over, as the flag does it) | compiled in; Shipping has no console |
   | `-Seed=` (launch) | `N` | The run's seed (a new run from the menu takes it too) | works |
   | `-Floor=` (launch) | `N` (1-255) | Starts on floor N | works |

@@ -2,6 +2,7 @@
 #include "MyCharacter.h"
 #include "MyAIController.h"
 #include "MyPatternAsset.h"
+#include "Level/RunSubsystem.h"
 #include "GameplayEffect.h"
 #include "AIController.h"
 #include "AbilitySystemComponent.h"
@@ -47,6 +48,12 @@ void UMyPatternDriver::SetPace(ACharacter* Self, float Multiplier)
 {
 	// The tree's Walk (the passive branch's walk to its spot) and NoWalk (the attack branch): a walk is any pace under 1
 	if (AMyCharacter* Char = Mine(Self)) Char->SetWalking(Multiplier < 1.f);
+}
+
+int32 UMyPatternDriver::CountArenaFact(const FGameplayTag& Tag) const
+{
+	// The plugin's arena facts are this floor's facts (URunSubsystem)
+	return URunSubsystem::CountFact(GetController(), Tag);
 }
 
 UClass* UMyPatternDriver::LoadPhaseEffect(FName Name) const

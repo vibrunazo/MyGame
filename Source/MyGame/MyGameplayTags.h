@@ -33,4 +33,7 @@ namespace MyGameplayTags
 	MYGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Damage);
 	// A speed change's set-by-caller amount: a share of the walk speed (UMySpeedAddMagnitude)
 	MYGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Data_Speed);
+
+	// A fact a floor counts (URunSubsystem's facts): how often the music box played there. A boss's pattern reads it
+	MYGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Fact_MusicBox);
 }

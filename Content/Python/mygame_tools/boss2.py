@@ -3,8 +3,9 @@ assets again; the assets are committed, this script is how they were made.
 
 The fight is the first example of Terra Arcana's Docs/BossAIPlan.md ("Example fights"), written for MyGame's bodies,
 moves and room: a hunter who mixes strings with quick sidesteps and shoots the player out of their attacks and their
-retreats; below 75% health his strings turn into wide sweeps; below 50% he turns into a beast, with no gun, faster on
-his feet and in his swings, all claws and lunges. Its pattern is `patterns.boss2()`.
+retreats; below 75% health his strings turn into wide sweeps; below 50% (or once the music box has played three times
+on his floor) he turns into a beast, with no gun, faster on his feet and in his swings, all claws and lunges. Each
+change starts with a charge-up that hits nothing and that a hit can stop. Its pattern is `patterns.boss2()`.
 
 Its nine moves stand on the game's own animations, each made from the template of the move it borrows (BASES) with the
 changes listed in MOVES, so a fix to the borrowed move's definition can be carried over by building again:
@@ -15,7 +16,7 @@ changes listed in MOVES, so a fix to the borrowed move's definition can be carri
   42    Sweep      the player's spin kick      the wide swing of the second phase, travelling as it spins
   43    Shot       the player's cast           a spread of five short-lived pellets that stagger
   44/45 Step       the player's dash           a quick step round its target: 1.5 m, half sideways, to its left or right
-  46    PowerUp    Boss1's smash               the roar and slam of a phase change; no stun stops it
+  46    PowerUp    the wizard's long cast      the charge-up of a phase change: it hits nothing, and a stun stops it
   47    Claw       the player's punches        the beast's fast swipes
   48    Lunge      the player's running punch  the beast's pounce: it runs its target down, one hit
 """
@@ -25,6 +26,7 @@ import unreal
 
 FOLDER = "/Game/Blueprints/Chars/Boss2"
 BOSS1 = "/Game/Blueprints/Chars/Boss1"
+WIZARD = "/Game/Blueprints/Chars/EWizard"
 ABILITIES = "/Game/Abilities"
 # BP_Boss2's body: its mesh's scale (a little leaner than Boss1's 1.1, 1.1, 1.3), which its moves are made on
 MESH_SCALE = (1.05, 1.05, 1.2)
@@ -33,12 +35,13 @@ MAX_HEALTH = 500.0
 WALK_SPEED = 330.0
 # the beast's phase effect: its move speed and its attack speed, times these
 BEAST_SPEED, BEAST_ATTACK_SPEED = 1.35, 1.3
+# how long a change of phase's charge-up takes
+CHARGE_SECONDS = 1.6
 
 SLOTS = dict(Swipe=40, Heavy=41, Sweep=42, Shot=43, StepLeft=44, StepRight=45, PowerUp=46, Claw=47, Lunge=48)
 BASES = dict(Swipe=f"{BOSS1}/AT_Boss1_BossPunches", Heavy=f"{ABILITIES}/AT_Abilities_Kick", Sweep=f"{ABILITIES}/AT_Abilities_Tat",
              Shot=f"{ABILITIES}/AT_Abilities_Cast", StepLeft=f"{ABILITIES}/AT_Abilities_Dash", StepRight=f"{ABILITIES}/AT_Abilities_Dash",
-             PowerUp=f"{BOSS1}/AT_Boss1_BossSmash1", Claw=f"{ABILITIES}/AT_Abilities_BasicPunches", Lunge=f"{ABILITIES}/AT_Abilities_PunchRun")
-STUN_IMMUNE = f"{ABILITIES}/GE_StunImmune.GE_StunImmune_C"
+             PowerUp=f"{WIZARD}/AT_EWizard_Cast1", Claw=f"{ABILITIES}/AT_Abilities_BasicPunches", Lunge=f"{ABILITIES}/AT_Abilities_PunchRun")
 PELLET = "/Game/Blueprints/Chars/BP_Projectile.BP_Projectile_C"
 # the shot: its pellets' yaw from the facing, how fast they fly and for how long (9 m)
 PELLET_ANGLES = (-20.0, -10.0, 0.0, 10.0, 20.0)
@@ -103,10 +106,11 @@ def _step(angle):
 
 
 def _power_up(d):
-    _speed(d, 1.0)
-    _hit(d, 18.0, 0.35, 1000.0, launch=(300.0, 400.0))
-    d["selfEffects"].insert(0, dict(effect=dict(effectClass=STUN_IMMUNE, magnitudes=[dict(gameplayTag=dict(tagName="Ass.Data.StunImmune"), magnitude=3.0)]),
-                                    step=0, startEvent=dict(tagName="None"), startOffset=0.0, end="OwnDuration"))
+    # the wizard's long cast with nothing to cast: 2.85 s of it, played in CHARGE_SECONDS, facing his target
+    _speed(d, 2.85 / CHARGE_SECONDS)
+    d["hits"] = []
+    d["payloads"] = []
+    d["chain"]["bCanCombo"] = False
 
 
 def _claw(d):

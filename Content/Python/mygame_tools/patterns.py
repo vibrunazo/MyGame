@@ -244,9 +244,11 @@ def boss():
 # Arcana's Docs/BossAIPlan.md, with MyGame's distances: between the capsules' edges, in a 14 m by 20 m room
 BOSS2_SEED = 7
 BEAST_EFFECT = "Beast"  # the beast's phase effect, by its name in PA_Boss2's Phase effects
+# the music box: the floor's fact that counts its plays, and how many turn him into the beast
+MUSIC_BOX, MUSIC_BOX_TURNS = "fact.musicbox", 3
 # measured with `MYGAME_BOSS2_REACH=1 unreal-agent test --only boss2`: a swipe and a claw land within 80, a heavy within
-# 120, a sweep within 300 (it travels 2.9 m), a shot's five pellets within 120, three within 300, one within 650; the
-# roar's slam within 250; a lunge runs 10 m
+# 120, a sweep within 300 (it travels 2.9 m), a shot's five pellets within 120, three within 300, one within 650; a
+# lunge runs 10 m
 B2 = dict(
     string=90.0,       # a swipe or a heavy lands from here
     sweep=230.0,       # the sweep travels as it spins
@@ -269,10 +271,12 @@ def boss2():
       off), a sidestep and a swipe from either side, a slow circle, a walk in; and a shot, as a reaction, whenever the
       player starts an attack in its reach (it cuts the circle and the walk, never a move of his own).
     - Hunter, Ranged (In order): a shot and a chase, then the chase alone.
-    - Long reach (health 75% and below): he finishes his move, roars and slams, and his string becomes two sweeps.
-    - Beast (health 50% and below, from either): his move is cut, he roars and slams, and the beast's effect makes him
-      faster on his feet and in his swings. No gun: claws, a pounce (also as a reaction when the player runs), a heavy
-      with a long recovery that nothing cuts short (the opening), a prowl round the player, a rush over the last steps.
+    - Long reach (health 75% and below): he finishes his move, charges up (Extend: it hits nothing), and his string
+      becomes two sweeps.
+    - Beast (health 50% and below, or the music box played three times on this floor, whatever his health; from
+      either): his move is cut, he charges up (Transform: it hits nothing), and the beast's effect makes him faster on
+      his feet and in his swings. No gun: claws, a pounce (also as a reaction when the player runs), a heavy with a long
+      recovery that nothing cuts short (the opening), a prowl round the player, a rush over the last steps.
     One hit from above 75% to below 50% goes straight to the beast: its phase comes first in the list."""
     from mygame_tools import boss2 as body
     b = _Builder()
@@ -320,13 +324,16 @@ def boss2():
     rush = b.combo("Rush", [chase(1.5)], Conditions=[_trigger(MinRange=B2["claw"], MaxRange=B2["lunge"][0])], Weight=2.0)
     frenzy = b.tactic("Frenzy", [claws, pounce, hunt, opening, prowl, rush], Selection="Random")
 
-    # each change of phase: a roar and a slam nothing cuts (a hit reaction casts it again)
-    power_up = b.combo("Power up", [use("PowerUp")], bReactionsMayCut=False)
+    # each change of phase: a charge-up that hits nothing, which no reaction of his cuts
+    extend = b.combo("Extend", [use("PowerUp")], bReactionsMayCut=False)
+    transform = b.combo("Transform", [use("PowerUp")], bReactionsMayCut=False)
+    # the music box: this floor's fact (URunSubsystem), a second way into the beast
+    music_box = dict(Owner="World", Tag=dict(TagName=_Name(MUSIC_BOX)), MinCount=MUSIC_BOX_TURNS, MaxCount=-1)
     hunter = b.phase("Hunter", [close, ranged])
-    beast = b.phase("Beast", [frenzy], Conditions=[_trigger(MaxHealthPercent=0.5)], FromPhases=[hunter, hunter + 2], EntryCombo=power_up,
-                    bInterruptAbility=True, Effects=[_Name(BEAST_EFFECT)])
+    beast = b.phase("Beast", [frenzy], Conditions=[_trigger(MaxHealthPercent=0.5), _trigger(Tags=[music_box])],
+                    FromPhases=[hunter, hunter + 2], EntryCombo=transform, bInterruptAbility=True, Effects=[_Name(BEAST_EFFECT)])
     long_reach = b.phase("Long reach", [close_long, ranged], Conditions=[_trigger(MaxHealthPercent=0.75)], FromPhases=[hunter],
-                         EntryCombo=power_up, bInterruptAbility=False)
+                         EntryCombo=extend, bInterruptAbility=False)
     assert (hunter, beast, long_reach) == (0, 1, 2)
     return b
 

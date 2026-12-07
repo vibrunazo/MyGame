@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Subsystems/WorldSubsystem.h"
+#include "GameplayTagContainer.h"
 #include "RunSubsystem.generated.h"
 
 class AFloorBuilder;
@@ -18,8 +19,24 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Run", meta = (WorldContext = "WorldContextObject"))
 	static AFloorBuilder* GetFloorBuilder(const UObject* WorldContextObject);
 
-	void SetFloorBuilder(AFloorBuilder* Builder) { FloorBuilder = Builder; }
+	void SetFloorBuilder(AFloorBuilder* Builder);
+
+	// This floor's facts: how often something happened on it, by tag (the music box played). An enemy's pattern reads
+	// them in its conditions (a tag condition owned by the World), so a fight can turn on what the player did
+	UFUNCTION(BlueprintPure, Category = "Run", meta = (WorldContext = "WorldContextObject"))
+	static int32 CountFact(const UObject* WorldContextObject, FGameplayTag Fact);
+
+	// Adds to a fact's count; returns the new count
+	UFUNCTION(BlueprintCallable, Category = "Run", meta = (WorldContext = "WorldContextObject"))
+	static int32 AddFact(const UObject* WorldContextObject, FGameplayTag Fact, int32 Count = 1);
+
+	// Forgets every fact, as a new floor starts with none
+	UFUNCTION(BlueprintCallable, Category = "Run", meta = (WorldContext = "WorldContextObject"))
+	static void ClearFacts(const UObject* WorldContextObject);
 
 private:
+	static URunSubsystem* Get(const UObject* WorldContextObject);
+
 	TWeakObjectPtr<AFloorBuilder> FloorBuilder;
+	TMap<FGameplayTag, int32> Facts;
 };

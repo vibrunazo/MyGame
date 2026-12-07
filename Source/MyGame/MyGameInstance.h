@@ -48,6 +48,10 @@ public:
 	// Dev: this run's floor N from its start, the player as it is now (console: GoToFloor 2)
 	UFUNCTION(Exec, BlueprintCallable, Category = "MyGI|Dev")
 	void GoToFloor(int32 Floor);
+	// Dev: the music box plays once (console: MusicBox): this floor's count of it goes up by one, and the second boss
+	// turns beast at three, whatever his health
+	UFUNCTION(Exec, BlueprintCallable, Category = "MyGI|Dev")
+	void MusicBox();
 	// What carries over to the next floor, taken from the player when the floor is cleared
 	void StoreCharStats();
 	void SetCharRef(class AMyCharacter* NewRef);
