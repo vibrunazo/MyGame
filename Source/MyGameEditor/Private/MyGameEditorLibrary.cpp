@@ -6,6 +6,7 @@
 #include "Animation/AnimMontage.h"
 #include "Animation/AnimSequence.h"
 #include "Animation/AnimBlueprint.h"
+#include "Animation/BlendSpace.h"
 #include "Animation/AnimData/IAnimationDataModel.h"
 #include "Animation/AnimData/IAnimationDataController.h"
 #include "Engine/SkeletalMesh.h"
@@ -147,6 +148,15 @@ bool UMyGameEditorLibrary::SetPropertyTextForTest(UObject* Object, FName Propert
 	const FProperty* Prop = Object ? Object->GetClass()->FindPropertyByName(Property) : nullptr;
 	if (!Prop) return false;
 	return Prop->ImportText_Direct(*Text, Prop->ContainerPtrToValuePtr<void>(Object), Object, PPF_None) != nullptr;
+}
+
+bool UMyGameEditorLibrary::ResampleBlendSpace(UBlendSpace* BlendSpace)
+{
+	if (!BlendSpace) return false;
+	BlendSpace->Modify();
+	BlendSpace->ResampleData();
+	BlendSpace->MarkPackageDirty();
+	return true;
 }
 
 void UMyGameEditorLibrary::QueryCombatRecordRoles(const TArray<FString>& Roles)

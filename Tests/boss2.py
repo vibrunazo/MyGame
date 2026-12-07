@@ -32,6 +32,8 @@ record's events. No baseline: asserts.
   shoots_runner     the player backs off as the string's heavy starts and is still walking as the string ends: a shot
                     follows the string at once
   hunts_runner      the player walks away while the beast prowls: the prowl is cut for a lunge
+  steps_sideways    every step of his in all of the above, his AI moving him: about 1.5 m, 50 degrees off his facing, to
+                    the side its name says (a dash follows movement input when there is any: this one must not)
   no_failed_moves   in all of the above, no command of his was skipped and no move of his failed (no path, pinned, no
                     point to circle to)
   own_room          the run's second floor ends in his room, and there, left to himself, he notices the player 4 m in
@@ -68,6 +70,8 @@ HEALTH = 1000.0  # every scenario's boss: strict.run's
 PUNCH_LANDS = 0.4  # the player's punch lands this long after its press
 results = {}
 FAILED = []  # every fight's commands that were skipped or failed: [scenario, seconds, command, why]
+STEPS = []  # every step he took in a fight: [scenario, seconds, move, cm travelled, degrees from his facing (right is +)]
+STEP = (150.0, 50.0)  # a step's dash (mygame_tools/boss2.py: STEP_DISTANCE, STEP_ANGLE)
 
 
 def facing(gap, **more):
@@ -149,6 +153,14 @@ def fight(name, gap, inputs, duration, base, player=None):
     frames = record["frames"]
     gaps = [((b[2] - p[2]) ** 2 + (b[3] - p[3]) ** 2) ** 0.5 - RADII for b, p in zip(frames["boss"], frames["player"])]
     out = dict(record=record, moves=moves, log=log, phase=state["phase"], where=state["where"], hits=hits(record), gaps=gaps)
+    for seconds, move in moves:
+        if move.startswith("Step"):
+            # from where he stood as it started to where he is 0.6 s on (the dash takes 0.67 s of the step's 0.74)
+            rows = [r for r in frames["boss"] if seconds <= r[1] <= seconds + 0.6]
+            if rows and rows[-1][1] - rows[0][1] > 0.55:  # a step the scenario's end cut short isn't judged
+                dx, dy = rows[-1][2] - rows[0][2], rows[-1][3] - rows[0][3]
+                off = (math.degrees(math.atan2(dy, dx)) - rows[0][6] + 180.0) % 360.0 - 180.0
+                STEPS.append([name, seconds, move, round(math.hypot(dx, dy)), round(off)])
     results[name] = {k: out[k] for k in ("moves", "log", "phase", "where", "hits")}
     # a command that was skipped or whose move failed (no path, pinned, no point to strafe to): none is expected
     FAILED.extend([name] + c for c in log["command"] if c[2])
@@ -335,6 +347,9 @@ def run_all(base):
         lunges = [m[0] for m in f["moves"] if m[1] == "Lunge" and hunt is not None and abs(m[0] - hunt) < 0.1]
         check("hunts_runner", hunt is not None and prowl < hunt < prowl + 1.5 and "Prowl" in cut and lunges,
               dict(prowl=prowl, hunt=hunt, cut=cut, lunges=lunges))
+    wrong = [s for s in STEPS if not (0.6 * STEP[0] <= s[3] <= 1.2 * STEP[0])
+             or abs(s[4] - (STEP[1] if s[2] == "StepRight" else -STEP[1])) > 20.0]
+    check("steps_sideways", STEPS and not wrong, dict(steps=len(STEPS), wrong=wrong[:6], first=STEPS[:4]))
     check("no_failed_moves", not FAILED, FAILED[:8])
     return problems
 
@@ -392,6 +407,7 @@ def suite(ctx):
         return {"ok": True, "checks": 0, "problems": [], "files": {}}
     results.clear()
     FAILED.clear()
+    STEPS.clear()
     problems = run_all(base)
     own_room(lambda name, ok, detail: (results["checks"].update({name: {"pass": bool(ok), "detail": detail}}),
                                        print(f"  {'PASS' if ok else 'FAIL'} {name}: {str(detail)[:400]}"),

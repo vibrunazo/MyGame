@@ -13,6 +13,7 @@ class UGameplayEffect;
 class UAnimationAsset;
 class UAnimSequence;
 class UAnimBlueprint;
+class UBlendSpace;
 class USkeletalMesh;
 class USkeleton;
 
@@ -65,6 +66,11 @@ public:
 	/** Test only: sets a property from the editor's text, in memory, on a default or an instance alike. Never saved. */
 	UFUNCTION(BlueprintCallable, Category = "MyGame|Testing")
 	static bool SetPropertyTextForTest(UObject* Object, FName Property, const FString& Text);
+
+	/** A blend space's grid and triangles made again from its samples and axes, as its editor does after an edit (the
+	 *  engine does it nowhere else): for a script that writes a blend space's samples (mygame_tools/boss2.py). */
+	UFUNCTION(BlueprintCallable, Category = "MyGame|Editor")
+	static bool ResampleBlendSpace(UBlendSpace* BlendSpace);
 
 	/** The cancel matrix's query: these roles of the running recording add, per frame, the abilities they could start. */
 	UFUNCTION(BlueprintCallable, Category = "MyGame|Testing")

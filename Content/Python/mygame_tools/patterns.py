@@ -246,9 +246,9 @@ BOSS2_SEED = 7
 BEAST_EFFECT = "Beast"  # the beast's phase effect, by its name in PA_Boss2's Phase effects
 # the music box: the floor's fact that counts its plays, and how many turn him into the beast
 MUSIC_BOX, MUSIC_BOX_TURNS = "fact.musicbox", 3
-# measured with `MYGAME_BOSS2_REACH=1 unreal-agent test --only boss2`: a swipe and a claw land within 80, a heavy within
-# 120, a sweep within 300 (it travels 2.9 m), a shot's five pellets within 120, three within 300, one within 650; a
-# lunge runs 10 m
+# measured with `MYGAME_BOSS2_REACH=1 unreal-agent test --only boss2`: a swipe lands within 80, a heavy within 120, a
+# claw within 160, a sweep within 250 (it steps 1.6 m in), a shot's five pellets within 80, three within 200, two within 400, one
+# within 800; a lunge leaps 4.2 m and lands on a player up to 500 off
 B2 = dict(
     string=90.0,       # a swipe or a heavy lands from here
     sweep=230.0,       # the sweep travels as it spins
@@ -258,8 +258,8 @@ B2 = dict(
     parry=450.0,       # the shot that answers an attack
     runner=(220.0, 600.0),  # the shot that answers a retreat
     circle=260.0,      # the slow circle's radius
-    claw=80.0,
-    lunge=(250.0, 900.0),
+    claw=140.0,
+    lunge=(220.0, 520.0),
     prowl=300.0,
 )
 
@@ -314,7 +314,8 @@ def boss2():
     claws = b.combo("Claws", [use("Claw"), use("Claw"), use("Claw"), wait(0.3)], Conditions=within(B2["claw"]), Weight=3.0,
                     OnInterrupted="Skip")
     pounce = b.combo("Pounce", [use("Lunge")], Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1])], Weight=2.0)
-    hunt = b.combo("Hunt the runner", [use("Lunge")], Conditions=beyond(B2["lunge"][0], TargetMotion="Retreating"), bReaction=True,
+    hunt = b.combo("Hunt the runner", [use("Lunge")],
+                   Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1], TargetMotion="Retreating")], bReaction=True,
                    Cooldown=5.0)
     opening = b.combo("Heavy and recover", [use("Heavy", focus=False), wait(1.2, focus=False)], Conditions=within(B2["string"]),
                       Weight=1.0, bReactionsMayCut=False)
