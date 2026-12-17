@@ -1032,6 +1032,63 @@
   "source": "DefaultGameplayTags.ini",
   "step": null
  },
+ "Input.Gamepad": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
+ "Input.MouseAndKeyboard": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
+ "Input.Touch": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
+ "InputMode": {
+  "assets": [],
+  "children": [
+   "InputMode.Game",
+   "InputMode.Menu"
+  ],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
+ "InputMode.Game": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
+ "InputMode.Menu": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
  "InputUserSettings": {
   "assets": [],
   "children": [
@@ -1187,6 +1244,37 @@
   "source": "Niagara",
   "step": null
  },
+ "Platform": {
+  "assets": [],
+  "children": [
+   "Platform.Trait"
+  ],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
+ "Platform.Trait": {
+  "assets": [],
+  "children": [
+   "Platform.Trait.PlayInEditor"
+  ],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
+ "Platform.Trait.PlayInEditor": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "CommonUI",
+  "step": null
+ },
  "Test": {
   "assets": [],
   "children": [
@@ -1307,6 +1395,70 @@
   "owner": null,
   "plugin_name": null,
   "source": "GameplayAbilities",
+  "step": null
+ },
+ "UI": {
+  "assets": [],
+  "children": [
+   "UI.Action"
+  ],
+  "code": [
+   "Source/MyGame/MyBlueprintFunctionLibrary.h: UFUNCTION(BlueprintPure, Category = \"UI\")",
+   "Source/MyGame/MyBlueprintFunctionLibrary.h: UFUNCTION(BlueprintPure, Category = \"UI\")"
+  ],
+  "owner": null,
+  "plugin_name": null,
+  "source": "Native",
+  "step": null
+ },
+ "UI.Action": {
+  "assets": [],
+  "children": [
+   "UI.Action.Cancel",
+   "UI.Action.Confirm",
+   "UI.Action.NextTab",
+   "UI.Action.PreviousTab"
+  ],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "Native",
+  "step": null
+ },
+ "UI.Action.Cancel": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "Native",
+  "step": null
+ },
+ "UI.Action.Confirm": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "Native",
+  "step": null
+ },
+ "UI.Action.NextTab": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "Native",
+  "step": null
+ },
+ "UI.Action.PreviousTab": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "Native",
   "step": null
  },
  "activate": {
@@ -1843,6 +1995,9 @@
  "input": {
   "assets": [],
   "children": [
+   "Input.Gamepad",
+   "Input.MouseAndKeyboard",
+   "Input.Touch",
    "input.release"
   ],
   "code": [],

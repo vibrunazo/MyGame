@@ -4,12 +4,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -55,20 +55,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 45
@@ -111,12 +111,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -176,12 +176,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -241,12 +241,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -305,12 +305,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -377,20 +377,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 45
@@ -433,12 +433,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -477,12 +477,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -528,20 +528,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 45
@@ -584,12 +584,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -723,20 +723,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 7.77,
-          "y": 0.6,
-          "z": -1.99
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 7.77,
+          "y": 0.6,
+          "z": -1.99
          }
         },
         "sphereRadius": 60
@@ -769,12 +769,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -880,12 +880,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -978,20 +978,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 60
@@ -1047,12 +1047,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.05000000074505806,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -1145,12 +1145,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -1302,20 +1302,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 40
@@ -1353,12 +1353,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -1510,20 +1510,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0.89,
-          "y": 4.59,
-          "z": 7.13
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0.89,
+          "y": 4.59,
+          "z": 7.13
          }
         },
         "sphereRadius": 45
@@ -1539,20 +1539,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 3.05,
-          "y": -9.73,
-          "z": 3.05
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 3.05,
+          "y": -9.73,
+          "z": 3.05
          }
         },
         "sphereRadius": 45
@@ -1590,12 +1590,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -0.10000000149011612,
    "RateScale": 1,
@@ -1747,20 +1747,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 5.95,
-          "y": -2.11,
-          "z": -6.28
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 5.95,
+          "y": -2.11,
+          "z": -6.28
          }
         },
         "sphereRadius": 45
@@ -1776,20 +1776,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 5.29,
-          "y": 7.76,
-          "z": -3.55
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 5.29,
+          "y": 7.76,
+          "z": -3.55
          }
         },
         "sphereRadius": 45
@@ -1827,12 +1827,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -0.10000000149011612,
    "RateScale": 1,
@@ -2012,20 +2012,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 1.38,
-          "y": -2.81,
-          "z": -6.94
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 1.38,
+          "y": -2.81,
+          "z": -6.94
          }
         },
         "sphereRadius": 45
@@ -2041,20 +2041,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0.47,
-          "y": 8.44,
-          "z": -3.93
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0.47,
+          "y": 8.44,
+          "z": -3.93
          }
         },
         "sphereRadius": 45
@@ -2102,12 +2102,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -2394,20 +2394,20 @@
          "z": 10
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 44.99999827040028
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 300
@@ -2480,12 +2480,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -2598,20 +2598,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 60
@@ -2644,12 +2644,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.05000000074505806,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -0.10000000149011612,
    "RateScale": 1,
@@ -2918,20 +2918,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": -3.37,
-          "y": 0.61,
-          "z": 0.44
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": -3.37,
+          "y": 0.61,
+          "z": 0.44
          }
         },
         "sphereRadius": 70
@@ -2947,20 +2947,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0.12,
-          "y": -1.91,
-          "z": 0.33
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0.12,
+          "y": -1.91,
+          "z": 0.33
          }
         },
         "sphereRadius": 70
@@ -3085,12 +3085,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -3233,20 +3233,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": -1.98,
-          "y": -8.01,
-          "z": 4.53
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": -1.98,
+          "y": -8.01,
+          "z": 4.53
          }
         },
         "sphereRadius": 60
@@ -3262,20 +3262,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": -3.37,
-          "y": 1.86,
-          "z": -6.83
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": -3.37,
+          "y": 1.86,
+          "z": -6.83
          }
         },
         "sphereRadius": 60
@@ -3313,12 +3313,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -3424,20 +3424,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 25
@@ -3480,12 +3480,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -3624,20 +3624,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0.94,
-          "y": 5.44,
-          "z": 6
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0.94,
+          "y": 5.44,
+          "z": 6
          }
         },
         "sphereRadius": 45
@@ -3653,20 +3653,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 3.37,
-          "y": -9.86,
-          "z": 3.15
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 3.37,
+          "y": -9.86,
+          "z": 3.15
          }
         },
         "sphereRadius": 45
@@ -3699,12 +3699,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -3843,20 +3843,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 2.2,
-          "y": -3.13,
-          "z": -6.37
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 2.2,
+          "y": -3.13,
+          "z": -6.37
          }
         },
         "sphereRadius": 50
@@ -3872,20 +3872,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 2.18,
-          "y": 8.51,
-          "z": -4.31
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 2.18,
+          "y": 8.51,
+          "z": -4.31
          }
         },
         "sphereRadius": 50
@@ -3918,12 +3918,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -4210,20 +4210,20 @@
          "z": 10
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 44.99999827040028
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 300
@@ -4296,12 +4296,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -4365,20 +4365,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 45
@@ -4421,12 +4421,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -4511,20 +4511,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 45
@@ -4567,12 +4567,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -4629,12 +4629,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -4711,12 +4711,12 @@
    "BlendIn": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "HermiteCubic",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -4780,20 +4780,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 45
@@ -4836,12 +4836,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.05000000074505806,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -4962,20 +4962,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 40
@@ -5028,12 +5028,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -5147,20 +5147,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0.51,
-          "y": 3.41,
-          "z": 6.57
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0.51,
+          "y": 3.41,
+          "z": 6.57
          }
         },
         "sphereRadius": 40
@@ -5176,20 +5176,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 1.86,
-          "y": -8.68,
-          "z": 2.97
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 1.86,
+          "y": -8.68,
+          "z": 2.97
          }
         },
         "sphereRadius": 40
@@ -5222,12 +5222,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -5341,20 +5341,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": -0.51,
-          "y": -2.97,
-          "z": -6.83
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": -0.51,
+          "y": -2.97,
+          "z": -6.83
          }
         },
         "sphereRadius": 40
@@ -5370,20 +5370,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": -0.37,
-          "y": 7.9,
-          "z": -4.51
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": -0.37,
+          "y": 7.9,
+          "z": -4.51
          }
         },
         "sphereRadius": 40
@@ -5416,12 +5416,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -5535,20 +5535,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0.47,
-          "y": 3.53,
-          "z": 6.48
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0.47,
+          "y": 3.53,
+          "z": 6.48
          }
         },
         "sphereRadius": 40
@@ -5564,20 +5564,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 1.88,
-          "y": -8.67,
-          "z": 2.98
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 1.88,
+          "y": -8.67,
+          "z": 2.98
          }
         },
         "sphereRadius": 40
@@ -5610,12 +5610,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -5729,20 +5729,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": -0.47,
-          "y": -3.1,
-          "z": -6.77
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": -0.47,
+          "y": -3.1,
+          "z": -6.77
          }
         },
         "sphereRadius": 40
@@ -5758,20 +5758,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": -0.37,
-          "y": 7.9,
-          "z": -4.51
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": -0.37,
+          "y": 7.9,
+          "z": -4.51
          }
         },
         "sphereRadius": 40
@@ -5804,12 +5804,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -5904,20 +5904,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 40
@@ -5950,12 +5950,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,
@@ -6050,20 +6050,20 @@
          "z": 30
         },
         "hitboxTransform": {
-         "location": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-         },
          "rotation": {
           "pitch": 0,
           "roll": 0,
           "yaw": 0
          },
-         "scale": {
+         "scale3D": {
           "x": 1,
           "y": 1,
           "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
          }
         },
         "sphereRadius": 40
@@ -6096,12 +6096,12 @@
    "BlendIn": {
     "blendOption": "Linear",
     "blendTime": 0.10000000149011612,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOut": {
     "blendOption": "Linear",
     "blendTime": 0.25,
-    "customCurve": "None"
+    "customCurve": null
    },
    "BlendOutTriggerTime": -1,
    "RateScale": 1,

@@ -111,143 +111,136 @@
  },
  "/Game/Anims/ABP_CharAnim": {
   "graphs": {
-   "EventGraph": "(event EventBlueprintUpdateAnimation (DeltaTimeX)\n  (bind _returnvalue (Animation|TryGetPawnOwner))\n  (Utilities|IsValid _returnvalue\n    (:\"Is Valid\"\n      (Variables|Default|SetIsinAir? (AI|Components|NavMovement|IsFalling (Pawn|GetMovementComponent _returnvalue)))\n      (CallFunction|SetBlendspaceVariables _returnvalue))))\n",
-   "SetBlendspaceVariables": "(fn SetBlendspaceVariables (ControlledPawn)\n  (Variables|Default|SetSpeed (Math|Vector|VectorLength (Transformation|GetVelocity ControlledPawn)))\n  (Variables|Default|SetForward (Math|Vector|DotProduct (Math|Vector|GetForwardVector (Pawn|GetControlRotation ControlledPawn)) (Math|Vector|Vector_ClampSize2D (Math|Vector|vector/float (Transformation|GetVelocity ControlledPawn) (Variables|Default|GetMaxRunSpeed)) 0.0 1.000000)))\n  (Variables|Default|SetRight (Math|Vector|DotProduct (Math|Vector|GetRightVector (Pawn|GetControlRotation ControlledPawn)) (Math|Vector|Vector_ClampSize2D (Math|Vector|vector/float (Transformation|GetVelocity ControlledPawn) (Variables|Default|GetMaxStrafeSpeed)) 0.0 1.000000))))\n"
+   "EventGraph": "(event `self.BlueprintUpdateAnimation`\n  (params (DeltaTimeX :type \"Float (single-precision)\"))\n  (bind _returnvalue (`self.TryGetPawnOwner`))\n  ;[1 1 1] See if PawnOwner is valid (will not be in Persona)\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _returnvalue\n    (:`Is Valid`\n      ;[1 1 1] Set 'IsInAir' (used in state machine)\n      (set `self.IsInAir?` (`NavMovementComponent.IsFalling` (`Pawn.GetMovementComponent` _returnvalue)))\n      (`self.SetBlendspaceVariables` _returnvalue))))\n",
+   "SetBlendspaceVariables": "(fn `SetBlendspaceVariables`\n  (params (ControlledPawn :type \"Pawn Object Reference\"))\n  (`|ExecutionSequence`\n    (:`then_0`\n      ;[1 1 1] Setting 'Speed' (use in 1D blend space)\n      (set `self.Speed` (`KismetMathLibrary.VSize` (`Actor.GetVelocity` ControlledPawn))))\n    (:`then_1`\n      ;[1 1 1] Set Forward\n      (set `self.Forward` (`KismetMathLibrary.Dot_VectorVector` (`KismetMathLibrary.GetForwardVector` (`Pawn.GetControlRotation` ControlledPawn)) (`KismetMathLibrary.Vector_ClampSize2D` (/ (`Actor.GetVelocity` ControlledPawn) (`self.MaxRunSpeed`)) 0.0 1.0))))\n    (:`then_2`\n      ;[1 1 1] Set Right\n      (set `self.Right` (`KismetMathLibrary.Dot_VectorVector` (`KismetMathLibrary.GetRightVector` (`Pawn.GetControlRotation` ControlledPawn)) (`KismetMathLibrary.Vector_ClampSize2D` (/ (`Actor.GetVelocity` ControlledPawn) (`self.MaxStrafeSpeed`)) 0.0 1.0))))))\n"
   },
   "kind": "AnimBlueprint",
   "parent": "/Script/MyGame.MyAnimInstance"
  },
  "/Game/Blueprints/AI/BP_AIController": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyAIController"
  },
  "/Game/Blueprints/BP_DefaultPawn": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyDefaultPawn"
  },
  "/Game/Blueprints/BP_GameMode": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyGameMode"
  },
  "/Game/Blueprints/BP_MyGI": {
   "graphs": {
-   "EventGraph": "(event EventInit\n  (Development|ExecuteConsoleCommand \"t.maxfps 60\"))\n"
+   "EventGraph": "(event `self.ReceiveInit`\n  (`KismetSystemLibrary.ExecuteConsoleCommand` \"t.maxfps 60\"))\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyGameInstance"
  },
  "/Game/Blueprints/BP_RoomCamera": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n\n(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.RoomCamera"
  },
  "/Game/Blueprints/Chars/BP_Char": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay\n  (if (Pawn|IsPlayerControlled)\n    (bind _returnvalue (Actor|GetActorOfClass \"/Game/Blueprints/BP_RoomCamera.BP_RoomCamera_C\"))\n    (bind _asmy_player_controller (Utilities|Casting|CastToMyPlayerController (Pawn|GetController)))\n    (Game|Player|SetViewTargetWithBlend _asmy_player_controller _returnvalue)\n    (RoomCamera|SetPlayerRef _returnvalue self)\n    (Variables|Abilities|SetCamPawnRef _returnvalue))\n  (bind _asplayer_controller (Utilities|Casting|CastToPlayerController (Pawn|GetController)))\n  (Game|Audio|SetAudioListenerAttenuationOverride _asplayer_controller (Variables|Character|GetCapsuleComponent)))\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n",
-   "testfunction": "(fn testfunction ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`\n  (`|ExecutionSequence`\n    (:`then_0`\n      ;[1 1 1] TODO remove this crap from here\n      (if (`self.IsPlayerControlled`)\n        (bind _returnvalue (`GameplayStatics.GetActorOfClass` \"/Game/Blueprints/BP_RoomCamera.BP_RoomCamera_C\"))\n        (bind _asmy_player_controller (cast `MyPlayerController` (`self.GetController`)))\n        (`PlayerController.SetViewTargetWithBlend` _asmy_player_controller _returnvalue 0.0 \"VTBlend_Linear\" 0.0 false)\n        (`RoomCamera.SetPlayerRef` _returnvalue self)\n        (set `self.CamPawnRef` _returnvalue)))\n    (:`then_1`\n      (bind _asplayer_controller (cast `PlayerController` (`self.GetController`)))\n      (`PlayerController.SetAudioListenerAttenuationOverride` _asplayer_controller (`self.CapsuleComponent`) (0.0 0.0 0.0)))))\n\n(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n",
+   "testfunction": "(fn `testfunction`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyCharacter"
  },
  "/Game/Blueprints/Chars/BP_CheatManager": {
   "graphs": {
-   "EventGraph": "(event Custom|KillRoom\n  (bind _playercharref (Class|MyGameInstance|GetPlayerCharRef (Utilities|Casting|CastToBP_MyGI (Game|GetGameInstance))))\n  (bind _asbp_my_gi (Utilities|Casting|CastToBP_MyGI (Game|GetGameInstance)))\n  (Utilities|IsValid _playercharref\n    (:\"Is Valid\"\n      (bind _outactors (Collision|BoxOverlapActors (Transformation|GetActorLocation _playercharref) \"1000.000000,1000.000000,1000.000000\" (Utilities|Array|MakeArray \"ObjectTypeQuery3\") \"/Script/MyGame.MyCharacter\" (Utilities|Array|MakeArray _playercharref)))\n      (for _array_element _outactors\n        (bind _asmy_character (Utilities|Casting|CastToMyCharacter _array_element))\n        (bind _returnvalue (Abilities|IsAlive _asmy_character))\n        (if _returnvalue\n          (Abilities|OnDie _asmy_character))))))\n"
+   "EventGraph": "(event `KillRoom`\n  (bind _asbp_my_gi (cast `/Game/Blueprints/BP_MyGI` (`GameplayStatics.GetGameInstance`)))\n  (bind _playercharref (`MyGameInstance.PlayerCharRef` _asbp_my_gi))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _playercharref\n    (:`Is Valid`\n      (bind _outactors (`KismetSystemLibrary.BoxOverlapActors` (`Actor.K2_GetActorLocation` _playercharref) (1000.0 1000.0 1000.0) (`|MakeArray` \"ObjectTypeQuery3\" :!type \"EObjectTypeQuery Enum\") \"/Script/MyGame.MyCharacter\" (`|MakeArray` _playercharref :!type \"Actor Object Reference\")))\n      (for _array_element _outactors\n        (bind _asmy_character (cast `MyCharacter` _array_element))\n        (bind _returnvalue (`MyCharacter.IsAlive` _asmy_character))\n        (if _returnvalue\n          (`MyCharacter.OnDie` _asmy_character))))))\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/Engine.CheatManager"
  },
  "/Game/Blueprints/Chars/BP_EnemyBase": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.EnemyCharBase"
  },
  "/Game/Blueprints/Chars/BP_HitBox": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveActorBeginOverlap`\n  (params (OtherActor :type \"Actor Object Reference\")))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/AssCombat.AssHitBox"
  },
  "/Game/Blueprints/Chars/BP_MyController": {
   "graphs": {
-   "EventGraph": "(event F1 (Key))\n\n(event V (Key))\n\n(event F5 (Key))\n\n(event F6 (Key))\n\n(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `Key|F1`\n  (params (Key :type \"Key Structure\"))\n  (:`Pressed`\n    (bind _asbp_cheat_manager (cast `/Game/Blueprints/Chars/BP_CheatManager` (`self.CheatManager`) :!label _label))\n    (`/Game/Blueprints/Chars/BP_CheatManager.KillRoom` _asbp_cheat_manager)))\n\n(event `Key|V`\n  (params (Key :type \"Key Structure\"))\n  (:`Pressed`\n    (goto _label)))\n\n(event `Key|F5`\n  (params (Key :type \"Key Structure\"))\n  (:`Pressed`\n    (`KismetSystemLibrary.ExecuteConsoleCommand` \"t.maxfps 30\")))\n\n(event `Key|F6`\n  (params (Key :type \"Key Structure\"))\n  (:`Pressed`\n    (`KismetSystemLibrary.ExecuteConsoleCommand` \"t.maxfps 60\")))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyPlayerController"
  },
  "/Game/Blueprints/Chars/BP_Projectile": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyProjectile"
  },
  "/Game/Blueprints/Chars/BP_Projectile1": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyProjectile"
  },
  "/Game/Blueprints/Chars/Boss1/BP_AIContBoss": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyAIController"
  },
  "/Game/Blueprints/Chars/Boss1/BP_Boss1": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
  },
  "/Game/Blueprints/Chars/Boss2/ABP_Boss2": {
   "graphs": {
-   "EventGraph": "(event EventBlueprintUpdateAnimation (DeltaTimeX)\n  (bind _returnvalue (Animation|TryGetPawnOwner))\n  (Utilities|IsValid _returnvalue\n    (:\"Is Valid\"\n      (Variables|Default|SetIsinAir? (AI|Components|NavMovement|IsFalling (Pawn|GetMovementComponent _returnvalue)))\n      (Class|ABPCharAnim|SetBlendspaceVariables _returnvalue))))\n",
-   "SetBlendspaceVariables": "(fn SetBlendspaceVariables (ControlledPawn)\n  (Variables|Default|SetSpeed (Math|Vector|VectorLength (Transformation|GetVelocity ControlledPawn)))\n  (Variables|Default|SetForward (Math|Vector|DotProduct (Math|Vector|GetForwardVector (Pawn|GetControlRotation ControlledPawn)) (Math|Vector|Vector_ClampSize2D (Math|Vector|vector/float (Transformation|GetVelocity ControlledPawn) (Variables|Default|GetMaxRunSpeed)) 0.0 1.000000)))\n  (Variables|Default|SetRight (Math|Vector|DotProduct (Math|Vector|GetRightVector (Pawn|GetControlRotation ControlledPawn)) (Math|Vector|Vector_ClampSize2D (Math|Vector|vector/float (Transformation|GetVelocity ControlledPawn) (Variables|Default|GetMaxStrafeSpeed)) 0.0 1.000000))))\n"
+   "EventGraph": "(event `self.BlueprintUpdateAnimation`\n  (params (DeltaTimeX :type \"Float (single-precision)\"))\n  (bind _returnvalue (`self.TryGetPawnOwner`))\n  ;[1 1 1] See if PawnOwner is valid (will not be in Persona)\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _returnvalue\n    (:`Is Valid`\n      ;[1 1 1] Set 'IsInAir' (used in state machine)\n      (set `self.IsInAir?` (`NavMovementComponent.IsFalling` (`Pawn.GetMovementComponent` _returnvalue)))\n      (`self.SetBlendspaceVariables` _returnvalue))))\n",
+   "SetBlendspaceVariables": "(fn `SetBlendspaceVariables`\n  (params (ControlledPawn :type \"Pawn Object Reference\"))\n  (`|ExecutionSequence`\n    (:`then_0`\n      ;[1 1 1] Setting 'Speed' (use in 1D blend space)\n      (set `self.Speed` (`KismetMathLibrary.VSize` (`Actor.GetVelocity` ControlledPawn))))\n    (:`then_1`\n      ;[1 1 1] Set Forward\n      (set `self.Forward` (`KismetMathLibrary.Dot_VectorVector` (`KismetMathLibrary.GetForwardVector` (`Pawn.GetControlRotation` ControlledPawn)) (`KismetMathLibrary.Vector_ClampSize2D` (/ (`Actor.GetVelocity` ControlledPawn) (`self.MaxRunSpeed`)) 0.0 1.0))))\n    (:`then_2`\n      ;[1 1 1] Set Right\n      (set `self.Right` (`KismetMathLibrary.Dot_VectorVector` (`KismetMathLibrary.GetRightVector` (`Pawn.GetControlRotation` ControlledPawn)) (`KismetMathLibrary.Vector_ClampSize2D` (/ (`Actor.GetVelocity` ControlledPawn) (`self.MaxStrafeSpeed`)) 0.0 1.0))))))\n"
   },
   "kind": "AnimBlueprint",
   "parent": "/Script/MyGame.MyAnimInstance"
  },
  "/Game/Blueprints/Chars/Boss2/BP_AIContBoss2": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyAIController"
  },
  "/Game/Blueprints/Chars/Boss2/BP_Boss2": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
@@ -259,16 +252,15 @@
  },
  "/Game/Blueprints/Chars/EKicker/BP_AIContKicker": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyAIController"
  },
  "/Game/Blueprints/Chars/EKicker/BP_EnemyKicker": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
@@ -280,48 +272,43 @@
  },
  "/Game/Blueprints/Chars/EMelee1/BP_Enemy1": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
  },
  "/Game/Blueprints/Chars/EMelee2/BP_Enemy2": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
  },
  "/Game/Blueprints/Chars/EMelee3/BP_Enemy3": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay\n  (|Parent:BeginPlay))\n\n(event Collision|EventActorBeginOverlap (OtherActor)\n  (Collision|Parent:ActorBeginOverlap OtherActor))\n\n(event EventTick (DeltaSeconds)\n  (|Parent:Tick DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ()\n  (|Parent:ConstructionScript))\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`\n  (`parent.UserConstructionScript`))\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/EMelee1/BP_Enemy1.BP_Enemy1_C"
  },
  "/Game/Blueprints/Chars/EWizard/BP_AIContWizard": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MyAIController"
  },
  "/Game/Blueprints/Chars/EWizard/BP_EnemyWizard": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Chars/BP_EnemyBase.BP_EnemyBase_C"
  },
  "/Game/Blueprints/ChildActorTest": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/Engine.Actor"
@@ -333,142 +320,133 @@
  },
  "/Game/Blueprints/Items/BP_Pickup": {
   "graphs": {
-   "BP_GetChildActorRef": "(fn BP_GetChildActorRef ()\n  (bind _aspickup_mesh_actor (Utilities|Casting|CastToPickupMeshActor (Class|ChildActorComponent|GetChildActor (Variables|Default|GetSecondSon)))\n    (:then\n      (return _aspickup_mesh_actor))\n    (:CastFailed)))\n",
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n\n(event ItemPickup|EventBP_UpdateChildActor (NewMeshActorClass)\n  (ChildActorComponent|SetChildActorClass (Variables|Default|GetSecondSon) NewMeshActorClass))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "BP_GetChildActorRef": "(fn `BP_GetChildActorRef`\n  (returns (ReturnValue :type \"PickupMeshActor Object Reference\"))\n  (bind _aspickup_mesh_actor (cast `PickupMeshActor` (`ChildActorComponent.ChildActor` (`self.SecondSon`)))\n    (:`then`\n      _)\n    (:`CastFailed`\n      _))\n  (return _aspickup_mesh_actor))\n",
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n\n(event `self.BP_UpdateChildActor`\n  (params (NewMeshActorClass :type \"PickupMeshActor Class Reference\"))\n  (`ChildActorComponent.SetChildActorClass` (`self.SecondSon`) NewMeshActorClass))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`\n  (locals (Dynamat :type \"MaterialInstanceDynamic Object Reference\")))\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.Pickup"
  },
  "/Game/Blueprints/Items/BP_PickupMeshActor": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.PickupMeshActor"
  },
  "/Game/Blueprints/Items/BP_PickupMeshActorHeart": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.PickupMeshActor"
  },
  "/Game/Blueprints/Items/BP_PickupMeshActor_Book": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay\n  (|Parent:BeginPlay)\n  (CallFunction|InitialSetup))\n\n(event Collision|EventActorBeginOverlap (OtherActor)\n  (Collision|Parent:ActorBeginOverlap OtherActor))\n\n(event EventTick (DeltaSeconds)\n  (|Parent:Tick DeltaSeconds))\n\n(event Custom|SetBookWidget (Tex NewName)\n  (bind _aswbp_book_cover (Utilities|Casting|CastToWBP_BookCover (UserInterface|GetUserWidgetObject (Variables|Default|GetWidget))))\n  (Class|WBPBookCover|SetSkillIcon _aswbp_book_cover Tex)\n  (Class|WBPBookCover|SetSkillNameText _aswbp_book_cover NewName)\n  (Class|WBPBookCover|SetBookTexture _aswbp_book_cover self))\n\n(event Custom|DelayedSetMatTex\n  (Rendering|Material|SetTextureParameterValue (Variables|Default|GetDynamat) \"Tex\" (CallFunction|GetWidgetRenderTarget)))\n",
-   "GetWidgetRenderTarget": "(fn GetWidgetRenderTarget ()\n  (return (UserInterface|GetRenderTarget (Variables|Default|GetWidget))))\n",
-   "InitialSetup": "(fn InitialSetup ()\n  (bind _returnvalue (Rendering|Material|CreateDynamicMaterialInstance (Variables|Default|GetBookMesh) 2))\n  (Variables|Default|SetDynamat _returnvalue)\n  (CallFunction|SetupParentAbilityClass)\n  (bind (_astexture_2d _skillname) (Utilities|TryGetDatafromAbility))\n  (CallFunction|SetBookWidget _astexture_2d _skillname))\n",
-   "SetupParentAbilityClass": "(fn SetupParentAbilityClass ()\n  (bind _abilitiestolearn (Class|LearnItemDataAsset|GetAbilitiestoLearn (Utilities|Casting|CastToLearnItemDataAsset (Class|Pickup|GetItemData (Utilities|Casting|CastToBP_Pickup (Actor|GetParentActor))))))\n  (bind _asbp_pickup (Utilities|Casting|CastToBP_Pickup (Actor|GetParentActor)))\n  (bind _aslearn_item_data_asset (Utilities|Casting|CastToLearnItemDataAsset (Class|Pickup|GetItemData _asbp_pickup)))\n  (if (> (Utilities|Array|Length _abilitiestolearn) 0)\n    (Variables|Default|SetParentTemplate (Abilities|GetGrantTemplate (Utilities|Array|Get(aref) _abilitiestolearn)))))\n",
-   "TryGetDataFromAbility": "(fn Inputs ()\n  (bind _parenttemplate (Variables|Default|GetParentTemplate))\n  (bind _returnvalue (UI|GetAbilityUI _parenttemplate)))\n",
-   "UserConstructionScript": "(fn ConstructionScript ()\n  (|Parent:ConstructionScript)\n  (CallFunction|InitialSetup))\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`\n  (`parent.ReceiveBeginPlay`)\n  (`self.InitialSetup`))\n\n(event `SetBookWidget`\n  (params (Tex :type \"Texture2D Object Reference\") (NewName :type Text))\n  (bind _aswbp_book_cover (cast `/Game/UI/WBP_BookCover` (`WidgetComponent.GetUserWidgetObject` (`self.Widget`))))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (`/Game/UI/WBP_BookCover.SetSkillIcon` _aswbp_book_cover Tex))\n    (:`then_1`\n      (`/Game/UI/WBP_BookCover.SetSkillNameText` _aswbp_book_cover NewName))\n    (:`then_2`\n      (`/Game/UI/WBP_BookCover.SetBookTexture` _aswbp_book_cover self))))\n\n(event `DelayedSetMatTex`\n  (`MaterialInstanceDynamic.SetTextureParameterValue` (`self.Dynamat`) \"Tex\" (`self.GetWidgetRenderTarget`)))\n",
+   "GetWidgetRenderTarget": "(fn `GetWidgetRenderTarget`\n  (returns (ReturnValue :type \"TextureRenderTarget2D Object Reference\"))\n  (return (`WidgetComponent.GetRenderTarget` (`self.Widget`))))\n",
+   "InitialSetup": "(fn `InitialSetup`\n  (bind _returnvalue (`PrimitiveComponent.CreateDynamicMaterialInstance` (`self.BookMesh`) 2 null \"None\"))\n  (set `self.Dynamat` _returnvalue)\n  (`self.SetupParentAbilityClass`)\n  (bind (_astexture_2d _skillname) (`self.TryGetDataFromAbility`))\n  (`self.SetBookWidget` _astexture_2d _skillname))\n",
+   "SetupParentAbilityClass": "(fn `SetupParentAbilityClass`\n  (bind _asbp_pickup (cast `/Game/Blueprints/Items/BP_Pickup` (`self.GetParentActor`)))\n  (bind _aslearn_item_data_asset (cast `LearnItemDataAsset` (`Pickup.ItemData` _asbp_pickup)))\n  (bind _abilitiestolearn (`LearnItemDataAsset.AbilitiesToLearn` _aslearn_item_data_asset))\n  (if (> (`KismetArrayLibrary.Array_Length` _abilitiestolearn) 0)\n    (set `self.ParentTemplate` (`MyBlueprintFunctionLibrary.GetGrantTemplate` (`|GetArrayItem` _abilitiestolearn)))))\n",
+   "TryGetDataFromAbility": "(macro `TryGetDataFromAbility`\n  (bind _parenttemplate (`self.ParentTemplate`))\n  (bind ((`Name` _name) (`Icon` _icon)) (break `BuffUI` (`MyBlueprintFunctionLibrary.GetAbilityUI` _parenttemplate)))\n  (:`execute`\n    (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _parenttemplate\n      (:`Is Valid`\n        _)\n      (:`Is Not Valid`\n        (exit `CastFailed` :`AsTexture 2D` (stale _astexture_2d) :`SkillName` (`KismetTextLibrary.Conv_NameToText` _name))))\n    (bind _astexture_2d (cast `Texture2D` (`.ResourceObject` (break `SlateBrush` _icon)))\n      (:`then`\n        _)\n      (:`CastFailed`\n        (exit `CastFailed` :`AsTexture 2D` _astexture_2d :`SkillName` (`KismetTextLibrary.Conv_NameToText` _name))))\n    (exit `then` :`AsTexture 2D` _astexture_2d :`SkillName` (`KismetTextLibrary.Conv_NameToText` _name))))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`\n  (`parent.UserConstructionScript`)\n  (`self.InitialSetup`))\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Items/BP_PickupMeshActor.BP_PickupMeshActor_C"
  },
  "/Game/Blueprints/Items/BP_PickupMeshActor_FireHands": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay\n  (|Parent:BeginPlay))\n\n(event Collision|EventActorBeginOverlap (OtherActor)\n  (Collision|Parent:ActorBeginOverlap OtherActor))\n\n(event EventTick (DeltaSeconds)\n  (|Parent:Tick DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ()\n  (|Parent:ConstructionScript))\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`\n  (`parent.UserConstructionScript`))\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Items/BP_PickupMeshActor.BP_PickupMeshActor_C"
  },
  "/Game/Blueprints/Items/BP_PickupMeshActor_Horns": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay\n  (|Parent:BeginPlay))\n\n(event Collision|EventActorBeginOverlap (OtherActor)\n  (Collision|Parent:ActorBeginOverlap OtherActor))\n\n(event EventTick (DeltaSeconds)\n  (|Parent:Tick DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ()\n  (|Parent:ConstructionScript))\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`\n  (`parent.UserConstructionScript`))\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Items/BP_PickupMeshActor.BP_PickupMeshActor_C"
  },
  "/Game/Blueprints/Items/BP_PickupMeshActor_RedEyes": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay\n  (|Parent:BeginPlay))\n\n(event Collision|EventActorBeginOverlap (OtherActor)\n  (Collision|Parent:ActorBeginOverlap OtherActor))\n\n(event EventTick (DeltaSeconds)\n  (|Parent:Tick DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ()\n  (|Parent:ConstructionScript))\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`\n  (`parent.UserConstructionScript`))\n"
   },
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Items/BP_PickupMeshActor.BP_PickupMeshActor_C"
  },
  "/Game/Blueprints/Level/BP_Door": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.Door"
  },
  "/Game/Blueprints/Level/BP_FloorBuilder": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.FloorBuilder"
  },
  "/Game/Blueprints/Level/BP_Goal": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n\n(event `self.ReceiveActorBeginOverlap`\n  (params (OtherActor :type \"Actor Object Reference\")))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.Goal"
  },
  "/Game/Blueprints/Level/BP_Spawner": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.Spawner"
  },
  "/Game/Blueprints/Level/BP_TileMaster": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.TileMaster"
  },
  "/Game/Blueprints/Level/BP_WAll": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.Wall"
  },
  "/Game/Blueprints/MyFuncLib": {
   "graphs": {
-   "GetLevelBuilder": "(fn GetLevelBuilder ()\n  (bind _asbp_floor_builder (Utilities|Casting|CastToBP_FloorBuilder (Run|GetFloorBuilder 0)))\n  (return _asbp_floor_builder))\n",
-   "GetMyGI": "(fn GetMyGI ()\n  (bind _asbp_my_gi (Utilities|Casting|CastToBP_MyGI (Game|GetGameInstance 0)))\n  (return _asbp_my_gi))\n",
-   "GetRoomCenter": "(fn GetRoomCenter (CurrentLocation)\n  (return (FloorBuilder|GetTileCenter (Run|GetFloorBuilder 0) CurrentLocation)))\n",
-   "GetRoomSize": "(fn GetRoomSize ()\n  (return (Math|Vector|MakeVector (Class|FloorBuilder|GetTileSizeX (Run|GetFloorBuilder 0)) (Class|FloorBuilder|GetTileSizeY (Run|GetFloorBuilder 0)) 1000.0)))\n"
+   "GetLevelBuilder": "(fn `GetLevelBuilder`\n  (returns (LevelBuilder :type \"/Game/Blueprints/Level/BP_FloorBuilder Object Reference\"))\n  (bind _asbp_floor_builder (cast `/Game/Blueprints/Level/BP_FloorBuilder` (`RunSubsystem.GetFloorBuilder`)))\n  (return _asbp_floor_builder))\n",
+   "GetMyGI": "(fn `GetMyGI`\n  (returns (MyGI :type \"/Game/Blueprints/BP_MyGI Object Reference\"))\n  (bind _asbp_my_gi (cast `/Game/Blueprints/BP_MyGI` (`GameplayStatics.GetGameInstance`)))\n  (return _asbp_my_gi))\n",
+   "GetRoomCenter": "(fn `GetRoomCenter`\n  (params (CurrentLocation :type \"Vector Structure\"))\n  (returns (RoomCenter :type \"Vector Structure\"))\n  (return (`FloorBuilder.GetTileCenter` (`RunSubsystem.GetFloorBuilder`) CurrentLocation)))\n",
+   "GetRoomSize": "(fn `GetRoomSize`\n  (returns (RoomSize :type \"Vector Structure\"))\n  (bind _returnvalue (`RunSubsystem.GetFloorBuilder`))\n  (return (`KismetMathLibrary.MakeVector` (`FloorBuilder.TileSizeX` _returnvalue) (`FloorBuilder.TileSizeY` _returnvalue) 1000.0)))\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/Engine.BlueprintFunctionLibrary"
  },
  "/Game/Blueprints/Notifies/ANS_HitboxBP": {
   "graphs": {
-   "Received_NotifyBegin": "(fn Received_NotifyBegin (MeshComp Animation TotalDuration EventReference))\n",
-   "Received_NotifyEnd": "(fn Received_NotifyEnd (MeshComp Animation EventReference)\n  (Ability|SendGameplayEventToActor (Components|GetOwner MeshComp) \"(TagName=\\\"Ass.Notify.Hit.End\\\")\")\n  (return false))\n"
+   "Received_NotifyBegin": "(fn `Received_NotifyBegin`\n  (params (MeshComp :type \"SkeletalMeshComponent Object Reference\") (Animation :type \"AnimSequenceBase Object Reference\") (TotalDuration :type \"Float (single-precision)\") (EventReference :type \"AnimNotifyEventReference Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean)))\n",
+   "Received_NotifyEnd": "(fn `Received_NotifyEnd`\n  (params (MeshComp :type \"SkeletalMeshComponent Object Reference\") (Animation :type \"AnimSequenceBase Object Reference\") (EventReference :type \"AnimNotifyEventReference Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (`AbilitySystemBlueprintLibrary.SendGameplayEventToActor` (`ActorComponent.GetOwner` MeshComp) (struct :`TagName` Ass.Notify.Hit.End))\n  (return false))\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/AssCombat.AssHitboxNotifyState"
  },
  "/Game/Blueprints/Notifies/ANS_ProjectileCast": {
   "graphs": {
-   "Received_NotifyBegin": "(fn Received_NotifyBegin (MeshComp Animation TotalDuration EventReference)\n  (Ability|SendGameplayEventToActor (Components|GetOwner MeshComp) \"(TagName=\\\"Ass.Notify.Projectile.Cast\\\")\")\n  (return false))\n"
+   "Received_NotifyBegin": "(fn `Received_NotifyBegin`\n  (params (MeshComp :type \"SkeletalMeshComponent Object Reference\") (Animation :type \"AnimSequenceBase Object Reference\") (TotalDuration :type \"Float (single-precision)\") (EventReference :type \"AnimNotifyEventReference Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (`AbilitySystemBlueprintLibrary.SendGameplayEventToActor` (`ActorComponent.GetOwner` MeshComp) (struct :`TagName` Ass.Notify.Projectile.Cast))\n  (return false))\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/Engine.AnimNotifyState"
  },
  "/Game/Blueprints/ParentActorTest": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ()\n  (Development|PrintString (Utilities|GetDisplayName (Variables|Default|GetChildActor (Variables|Default|GetChildActor)))))\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`\n  (`KismetSystemLibrary.PrintString` (`KismetSystemLibrary.GetDisplayName` (`ChildActorComponent.ChildActor` (`self.ChildActor`)))))\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/Engine.Actor"
@@ -485,101 +463,99 @@
  },
  "/Game/FX/GC_Boots": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "OnActive": "(fn OnBurst (MyTarget Parameters)\n  (bind _mesh (Class|Character|GetMesh (Utilities|Casting|CastToMyCharacter MyTarget)))\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (bind _returnvalue (AddComponent|Common|AddStaticMeshComponent _asmy_character true))\n  (Transformation|AttachComponentToComponent _returnvalue _mesh \"foot_lSocket\" \"SnapToTarget\" \"SnapToTarget\")\n  (Components|StaticMesh|SetStaticMesh _returnvalue \"/Game/Mesh/boots_boot_l.boots_boot_l\")\n  (bind _returnvalue_1 (AddComponent|Common|AddStaticMeshComponent true))\n  (Transformation|AttachComponentToComponent _returnvalue_1 _mesh \"foot_rSocket\" \"SnapToTarget\" \"SnapToTarget\")\n  (Components|StaticMesh|SetStaticMesh _returnvalue_1 \"/Game/Mesh/boots_boot_r.boots_boot_r\")\n  (return true))\n",
-   "OnRemove": "(fn OnCeaseRelevant (MyTarget Parameters))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (bind _returnvalue (`AddComponent|NODE_AddStaticMeshComponent-0` :`self` _asmy_character :`bManualAttachment` true))\n  (bind _mesh (`Character.Mesh` _asmy_character))\n  (`SceneComponent.K2_AttachToComponent` _returnvalue _mesh \"foot_lSocket\" \"SnapToTarget\" \"SnapToTarget\" \"KeepRelative\" true)\n  (`StaticMeshComponent.SetStaticMesh` _returnvalue \"/Game/Mesh/boots_boot_l.boots_boot_l\")\n  (bind _returnvalue_2 (`AddComponent|NODE_AddStaticMeshComponent-1` :`bManualAttachment` true))\n  (`SceneComponent.K2_AttachToComponent` _returnvalue_2 _mesh \"foot_rSocket\" \"SnapToTarget\" \"SnapToTarget\" \"KeepRelative\" true)\n  (`StaticMeshComponent.SetStaticMesh` _returnvalue_2 \"/Game/Mesh/boots_boot_r.boots_boot_r\")\n  (return true))\n",
+   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean)))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
  },
  "/Game/FX/GC_FireHands": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "OnActive": "(fn OnBurst (MyTarget Parameters)\n  (bind _mesh (Class|Character|GetMesh (Utilities|Casting|CastToMyCharacter MyTarget)))\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (bind _returnvalue (Niagara|SpawnSystemAttached \"/Game/FX/FX_FireHands.FX_FireHands\" _mesh \"middle_01_r\" \"0, 0, 0\" \"0, 0, 0\" \"SnapToTarget\" true))\n  (|SetPart_rRef _returnvalue)\n  (bind _returnvalue_1 (Niagara|SpawnSystemAttached \"/Game/FX/FX_FireHands.FX_FireHands\" _mesh \"middle_01_l\" \"0, 0, 0\" \"0, 0, 0\" \"SnapToTarget\" true))\n  (|SetPart_lRef _returnvalue_1)\n  (Class|MyCharacter|SetPunchSlash \"/Game/FX/FX_TrailFire.FX_TrailFire\" _asmy_character)\n  (Class|MyCharacter|SetPunchWeakWoosh \"/Game/Audio/FireWhoosh_Cue.FireWhoosh_Cue\" _asmy_character)\n  (return true))\n",
-   "OnRemove": "(fn OnCeaseRelevant (MyTarget Parameters)\n  (bind _part_rref (|GetPart_rRef))\n  (bind _part_lref (|GetPart_lRef))\n  (Utilities|IsValid _part_rref\n    (:\"Is Valid\"\n      (Components|Activation|Deactivate _part_rref)))\n  (Utilities|IsValid _part_lref\n    (:\"Is Valid\"\n      (Components|Activation|Deactivate _part_lref)))\n  (return true))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (bind _mesh (`Character.Mesh` _asmy_character))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (bind _returnvalue (`NiagaraFunctionLibrary.SpawnSystemAttached` \"/Game/FX/FX_FireHands.FX_FireHands\" _mesh \"middle_01_r\" (0.0 0.0 0.0) (struct) \"SnapToTarget\" true))\n      (set `self.Part_rRef` _returnvalue)\n      (bind _returnvalue_2 (`NiagaraFunctionLibrary.SpawnSystemAttached` \"/Game/FX/FX_FireHands.FX_FireHands\" _mesh \"middle_01_l\" (0.0 0.0 0.0) (struct) \"SnapToTarget\" true))\n      (set `self.Part_lRef` _returnvalue_2))\n    (:`then_1`\n      (set `MyCharacter.PunchSlash` _asmy_character \"/Game/FX/FX_TrailFire.FX_TrailFire\"))\n    (:`then_2`\n      (set `MyCharacter.PunchWeakWoosh` _asmy_character \"/Game/Audio/FireWhoosh_Cue.FireWhoosh_Cue\"))\n    (:`then_3`\n      (return true))))\n",
+   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _part_rref (`self.Part_rRef`))\n  (bind _part_lref (`self.Part_lRef`))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _part_rref\n        (:`Is Valid`\n          (`ActorComponent.Deactivate` _part_rref))))\n    (:`then_1`\n      (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _part_lref\n        (:`Is Valid`\n          (`ActorComponent.Deactivate` _part_lref))))\n    (:`then_2`\n      (return true))))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
  },
  "/Game/FX/GC_Horns": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "OnActive": "(fn OnBurst (MyTarget Parameters)\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (bind _returnvalue (AddComponent|Common|AddStaticMeshComponent _asmy_character true))\n  (Transformation|AttachComponentToComponent _returnvalue (Class|Character|GetMesh _asmy_character) \"headSocket\" \"SnapToTarget\" \"SnapToTarget\")\n  (Components|StaticMesh|SetStaticMesh _returnvalue \"/Game/Mesh/SM_Horn.SM_Horn\")\n  (return true))\n",
-   "OnRemove": "(fn OnCeaseRelevant (MyTarget Parameters))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (bind _returnvalue (`AddComponent|NODE_AddStaticMeshComponent-0` :`self` _asmy_character :`bManualAttachment` true))\n  (`SceneComponent.K2_AttachToComponent` _returnvalue (`Character.Mesh` _asmy_character) \"headSocket\" \"SnapToTarget\" \"SnapToTarget\" \"KeepRelative\" true)\n  (`StaticMeshComponent.SetStaticMesh` _returnvalue \"/Game/Mesh/SM_Horn.SM_Horn\")\n  (return true))\n",
+   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean)))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
  },
  "/Game/FX/GC_OnFire": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "OnActive": "(fn OnBurst (MyTarget Parameters)\n  (bind _mesh (Class|Character|GetMesh (Utilities|Casting|CastToMyCharacter MyTarget)))\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (bind _returnvalue (Niagara|SpawnSystemAttached \"/Game/FX/FX_EmitterFire_System.FX_EmitterFire_System\" _mesh \"spine_03\" (Transformation|GetSocketLocation _mesh \"spine_03\") \"0, 0, 0\" \"KeepWorldPosition\" true))\n  (|SetPart_rRef _returnvalue)\n  (Audio|PlaySoundAtLocation 0 \"/Game/Audio/Fire01Once_Cue.Fire01Once_Cue\" (Transformation|GetActorLocation MyTarget))\n  (bind _returnvalue_1 (Audio|SpawnSoundAttached \"/Game/Audio/Fire01Loop_Cue.Fire01Loop_Cue\" _mesh))\n  (Variables|Default|SetSoundRef _returnvalue_1)\n  (return true))\n",
-   "OnRemove": "(fn OnCeaseRelevant (MyTarget Parameters)\n  (bind _part_rref (|GetPart_rRef))\n  (bind _part_lref (|GetPart_lRef))\n  (Utilities|IsValid _part_rref\n    (:\"Is Valid\"\n      (Components|Activation|Deactivate _part_rref)))\n  (Utilities|IsValid _part_lref\n    (:\"Is Valid\"\n      (Components|Activation|Deactivate _part_lref)))\n  (Audio|Components|Audio|Stop (Variables|Default|GetSoundRef))\n  (return true))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (bind _asmy_character (cast `MyCharacter` MyTarget))\n      (bind _mesh (`Character.Mesh` _asmy_character))\n      (bind _returnvalue (`NiagaraFunctionLibrary.SpawnSystemAttached` \"/Game/FX/FX_EmitterFire_System.FX_EmitterFire_System\" _mesh \"spine_03\" (`SceneComponent.GetSocketLocation` _mesh \"spine_03\") (struct) \"KeepWorldPosition\" true))\n      (set `self.Part_rRef` _returnvalue))\n    (:`then_1`\n      (`GameplayStatics.PlaySoundAtLocation` \"/Game/Audio/Fire01Once_Cue.Fire01Once_Cue\" (`self.K2_GetActorLocation` MyTarget)))\n    (:`then_2`\n      (bind _returnvalue_2 (`GameplayStatics.SpawnSoundAttached` \"/Game/Audio/Fire01Loop_Cue.Fire01Loop_Cue\" _mesh))\n      (set `self.SoundRef` _returnvalue_2))\n    (:`then_3`\n      (return true))))\n",
+   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _part_rref (`self.Part_rRef`))\n  (bind _part_lref (`self.Part_lRef`))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _part_rref\n        (:`Is Valid`\n          (`ActorComponent.Deactivate` _part_rref))))\n    (:`then_1`\n      (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _part_lref\n        (:`Is Valid`\n          (`ActorComponent.Deactivate` _part_lref))))\n    (:`then_2`\n      (`AudioComponent.Stop` (`self.SoundRef`)))\n    (:`then_3`\n      (return true))))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
  },
  "/Game/FX/GC_RedEyes": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "OnActive": "(fn OnBurst (MyTarget Parameters)\n  (bind _mesh (Class|Character|GetMesh (Utilities|Casting|CastToMyCharacter MyTarget)))\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (bind _returnvalue (Niagara|SpawnSystemAttached \"/Game/FX/FX_RedEye.FX_RedEye\" _mesh \"eye_r\" (Transformation|GetSocketLocation _mesh \"eye_r\") \"0, 0, 0\" \"KeepWorldPosition\" true))\n  (|SetPart_rRef _returnvalue)\n  (bind _returnvalue_1 (Niagara|SpawnSystemAttached \"/Game/FX/FX_RedEye.FX_RedEye\" _mesh \"eye_l\" (Transformation|GetSocketLocation _mesh \"eye_l\") \"0, 0, 0\" \"KeepWorldPosition\" true))\n  (|SetPart_lRef _returnvalue_1)\n  (return true))\n",
-   "OnRemove": "(fn OnCeaseRelevant (MyTarget Parameters)\n  (Components|Activation|Deactivate (|GetPart_rRef))\n  (Components|Activation|Deactivate (|GetPart_lRef))\n  (return true))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (bind _mesh (`Character.Mesh` _asmy_character))\n  (bind _returnvalue (`NiagaraFunctionLibrary.SpawnSystemAttached` \"/Game/FX/FX_RedEye.FX_RedEye\" _mesh \"eye_r\" (`SceneComponent.GetSocketLocation` _mesh \"eye_r\") (struct) \"KeepWorldPosition\" true))\n  (set `self.Part_rRef` _returnvalue)\n  (bind _returnvalue_2 (`NiagaraFunctionLibrary.SpawnSystemAttached` \"/Game/FX/FX_RedEye.FX_RedEye\" _mesh \"eye_l\" (`SceneComponent.GetSocketLocation` _mesh \"eye_l\") (struct) \"KeepWorldPosition\" true))\n  (set `self.Part_lRef` _returnvalue_2)\n  (return true))\n",
+   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (`ActorComponent.Deactivate` (`self.Part_rRef`))\n  (`ActorComponent.Deactivate` (`self.Part_lRef`))\n  (return true))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
  },
  "/Game/FX/GC_StunImmune": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "OnActive": "(fn OnBurst (MyTarget Parameters)\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (Abilities|SetBodyColor _asmy_character \"(R=0.291667,G=0.012153,B=0.012153,A=1.000000)\")\n  (Abilities|SetGlow _asmy_character 1.000000)\n  (return true))\n",
-   "OnRemove": "(fn OnCeaseRelevant (MyTarget Parameters)\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (Abilities|ResetBodyColor _asmy_character)\n  (Abilities|ResetGlow _asmy_character)\n  (return true))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (`MyCharacter.SetBodyColor` _asmy_character (struct :`R` 0.291667 :`G` 0.012153 :`B` 0.012153 :`A` 1.0))\n  (`MyCharacter.SetGlow` _asmy_character 1.0)\n  (return true))\n",
+   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (`MyCharacter.ResetBodyColor` _asmy_character)\n  (`MyCharacter.ResetGlow` _asmy_character)\n  (return true))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
  },
  "/Game/FX/GC_Turtle": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "OnActive": "(fn OnBurst (MyTarget Parameters)\n  (bind _asmy_character (Utilities|Casting|CastToMyCharacter MyTarget))\n  (bind _returnvalue (AddComponent|Common|AddStaticMeshComponent _asmy_character true))\n  (Transformation|AttachComponentToComponent _returnvalue (Class|Character|GetMesh _asmy_character) \"spine_03Socket\" \"SnapToTarget\" \"SnapToTarget\")\n  (Components|StaticMesh|SetStaticMesh _returnvalue \"/Game/Mesh/turtle.turtle\")\n  (Rendering|SetCustomDepthStencilValue _returnvalue 2)\n  (Rendering|SetRenderCustomDepth _returnvalue true)\n  (return true))\n",
-   "OnRemove": "(fn OnCeaseRelevant (MyTarget Parameters))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
+   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (bind _returnvalue (`AddComponent|NODE_AddStaticMeshComponent-0` :`self` _asmy_character :`bManualAttachment` true))\n  (`SceneComponent.K2_AttachToComponent` _returnvalue (`Character.Mesh` _asmy_character) \"spine_03Socket\" \"SnapToTarget\" \"SnapToTarget\" \"KeepRelative\" true)\n  (`StaticMeshComponent.SetStaticMesh` _returnvalue \"/Game/Mesh/turtle.turtle\")\n  (`PrimitiveComponent.SetCustomDepthStencilValue` _returnvalue 2)\n  (`PrimitiveComponent.SetRenderCustomDepth` _returnvalue true)\n  (return true))\n",
+   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean)))\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
  },
  "/Game/Mannequin/Animations/ThirdPerson_AnimBP": {
   "graphs": {
-   "EventGraph": "(event EventBlueprintUpdateAnimation (DeltaTimeX)\n  (bind _returnvalue (Animation|TryGetPawnOwner))\n  (Utilities|IsValid _returnvalue\n    (:\"Is Valid\"\n      (Variables|Default|SetIsinAir? (AI|Components|NavMovement|IsFalling (Pawn|GetMovementComponent _returnvalue)))\n      (Variables|Default|SetSpeed (Math|Vector|VectorLength (Transformation|GetVelocity _returnvalue))))))\n"
+   "EventGraph": "(event `self.BlueprintUpdateAnimation`\n  (params (DeltaTimeX :type \"Float (single-precision)\"))\n  (bind _returnvalue (`self.TryGetPawnOwner`))\n  ;[1 1 1] See if PawnOwner is valid (will not be in Persona)\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _returnvalue\n    (:`Is Valid`\n      ;[1 1 1] Set 'IsInAir' (used in state machine)\n      (set `self.IsInAir?` (`NavMovementComponent.IsFalling` (`Pawn.GetMovementComponent` _returnvalue)))\n      ;[1 1 1] Setting 'Speed' (use in 1D blend space)\n      (set `self.Speed` (`KismetMathLibrary.VSize` (`Actor.GetVelocity` _returnvalue))))))\n"
   },
   "kind": "AnimBlueprint",
   "parent": "/Script/Engine.AnimInstance"
  },
  "/Game/UI/BP_MenuController": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MenuController"
  },
  "/Game/UI/BP_MenuGameMode": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "EventGraph": "(event `self.ReceiveBeginPlay`)\n",
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.MenuGameMode"
  },
  "/Game/UI/BP_UMGActor": {
   "graphs": {
-   "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n",
-   "UserConstructionScript": "(fn ConstructionScript ())\n"
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
   "parent": "/Script/MyGame.WidgetActor"
@@ -595,108 +571,104 @@
   "parent": "/Script/UMG.TextBlock"
  },
  "/Game/UI/WBP_ActionBar": {
-  "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n"
-  },
+  "graphs": {},
   "kind": "WidgetBlueprint",
   "parent": "/Script/UMG.UserWidget"
  },
  "/Game/UI/WBP_ActionButton": {
   "graphs": {
-   "ActionPressed": "(fn ActionPressed (IsPressed Duration)\n  (bind _actioncheckbox (Variables|WBP_ActionButton|GetActionCheckBox))\n  (if IsPressed\n    (Widget|SetCheckedState _actioncheckbox \"Checked\")\n    (if (not (Variables|Default|GetCurrentState))\n      (UserInterface|Animation|PlayAnimation (Variables|Animations|GetClick) 0.000000 1 \"Forward\" 2.000000)\n      (Variables|Default|SetCurrentState true)\n      (if (> Duration 0.0)\n        (CallFunction|SetTimertoCancelPress Duration)))\n    (else\n      (Widget|SetCheckedState _actioncheckbox)\n      (Variables|Default|SetCurrentState false))))\n",
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime)\n  (Widget|SetText(Text) (Variables|WBP_ActionButton|GetButtonTextWidget) (Variables|Default|GetButtonText))\n  (Widget|SetText(Text) (Variables|ActionButton|GetCommandTextWidget) (Variables|Default|GetKeyText))\n  (Appearance|SetBrushFromTexture (Variables|WBP_ActionButton|GetIcon) (Variables|Default|GetIconTex) false)\n  (Layout|CanvasSlot|SetSize (Slot|SlotAsCanvasSlot (Variables|WBP_ActionButton|GetButtonSize-Canvas)) (Variables|Default|GetButtonSize))\n  (CallFunction|SetHotkeyImages))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event Custom|StartCooldown (Duration)\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetCooldown) 0.000000 1 \"Forward\" (/ 1.000000 (* Duration 1.150000))))\n\n(event Custom|SetTimerToCancelPress (Duration)\n  (Utilities|Time|SetTimerbyEvent (AddEvent|Custom|CancelPressTimedOut) Duration))\n\n(event Custom|CancelPressTimedOut\n  (CallFunction|ActionPressed false))\n",
-   "IsSuperMod": "(fn IsSuperMod ()\n  (return (and (Math|Byte|Byte>=Byte (Variables|Default|GetButtonInput) (Utilities|Enum|LiteralenumEInput \"SuperPunch\")) (Math|Byte|Byte<=Byte (Variables|Default|GetButtonInput) (Utilities|Enum|LiteralenumEInput \"SuperJump\")))))\n",
-   "SetHotkeyImages": "(fn SetHotkeyImages ()\n  (bind _listofcontrols (Variables|Default|GetListOfControls))\n  (bind _modimage (Variables|WBP_ActionButton|GetModIMage))\n  (bind _modlessinput (Variables|Default|GetModlessInput))\n  (Appearance|SetBrushFromTexture (Variables|WBP_ActionButton|GetContImage) (Utilities|Map|Find (Variables|Default|GetListOfControls) \"Punch\") false)\n  (Variables|Default|SetModlessInput (Variables|Default|GetButtonInput))\n  (if (CallFunction|IsSuperMod)\n    (Appearance|SetBrushFromTexture _modimage (Variables|Default|GetSuperModImage) false)\n    (Widget|SetVisibility _modimage)\n    (Variables|Default|SetModlessInput (Utilities|Enum|BytetoEnumEInput (Math|Byte|Byte-Byte (Variables|Default|GetButtonInput) 10))))\n  (if (Utilities|Map|Find _listofcontrols _modlessinput)\n    (Appearance|SetBrushFromTexture (Variables|WBP_ActionButton|GetContImage) (Utilities|Map|Find _listofcontrols _modlessinput) false)))\n"
+   "ActionPressed": "(fn `ActionPressed`\n  (params (IsPressed :type Boolean) (Duration :type \"Float (double-precision)\"))\n  (bind _actioncheckbox (`self.ActionCheckBox`))\n  (if IsPressed\n    (`CheckBox.SetCheckedState` _actioncheckbox \"Checked\")\n    (if (not (`self.CurrentState`))\n      (`self.PlayAnimation` (`self.Click`) 0.0 1 \"Forward\" 2.0)\n      (set `self.CurrentState` true)\n      (if (> Duration 0.0)\n        (`self.SetTimerToCancelPress` Duration)))\n    (else\n      (`CheckBox.SetCheckedState` _actioncheckbox \"Unchecked\")\n      (set `self.CurrentState` false))))\n",
+   "EventGraph": "(event `self.PreConstruct`\n  (params (IsDesignTime :type Boolean))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (`TextBlock.SetText` (`self.ButtonTextWidget`) (`self.ButtonText`)))\n    (:`then_1`\n      (`TextBlock.SetText` (`self.CommandTextWidget`) (`self.KeyText`)))\n    (:`then_3`\n      (`Image.SetBrushFromTexture` (`self.Icon`) (`self.IconTex`) false))\n    (:`then_4`\n      (`CanvasPanelSlot.SetSize` (`WidgetLayoutLibrary.SlotAsCanvasSlot` (`self.ButtonSize-Canvas`)) (`self.ButtonSize`)))\n    (:`then_5`\n      (`self.SetHotkeyImages`))))\n\n(event `self.Tick`\n  (params (MyGeometry :type \"Geometry Structure\") (InDeltaTime :type \"Float (single-precision)\")))\n\n(event `StartCooldown`\n  (params (Duration :type \"Float (double-precision)\"))\n  (`self.PlayAnimation` (`self.Cooldown`) 0.0 1 \"Forward\" (/ 1.0 (* Duration 1.15))))\n\n(event `SetTimerToCancelPress`\n  (params (Duration :type \"Float (double-precision)\"))\n  (`KismetSystemLibrary.K2_SetTimerDelegate` (delegate `CancelPressTimedOut`) Duration))\n\n(event `CancelPressTimedOut`\n  (`self.ActionPressed` false))\n",
+   "IsSuperMod": "(fn `IsSuperMod`\n  (returns (ReturnValue :type Boolean))\n  (bind _buttoninput (`self.ButtonInput`))\n  (return (and (>= _buttoninput (enumliteral `EInput` \"SuperPunch\")) (<= _buttoninput (enumliteral `EInput` \"SuperJump\")))))\n",
+   "SetHotkeyImages": "(fn `SetHotkeyImages`\n  (locals (ModlessInput :type \"EInput Enum\" :default \"Punch\"))\n  (bind (_value _returnvalue) (`BlueprintMapLibrary.Map_Find` (`self.ListOfControls`) (`local.ModlessInput`)))\n  (bind _modimage (`self.ModIMage`))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (`Image.SetBrushFromTexture` (`self.ContImage`) (`BlueprintMapLibrary.Map_Find` (`self.ListOfControls`) \"Punch\") false)\n      (set `local.ModlessInput` (`self.ButtonInput`)))\n    (:`then_1`\n      (if (`self.IsSuperMod`)\n        (`Image.SetBrushFromTexture` _modimage (`self.SuperModImage`) false)\n        (`self.SetVisibility` _modimage \"Visible\")\n        (set `local.ModlessInput` (cast `EInput` (- (`self.ButtonInput`) 10)))))\n    (:`then_2`\n      (if _returnvalue\n        (`Image.SetBrushFromTexture` (`self.ContImage`) _value false)))))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.ActionButtonWidget"
  },
  "/Game/UI/WBP_AttrListItem": {
-  "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n"
-  },
+  "graphs": {},
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MyUserWidget"
  },
  "/Game/UI/WBP_BookCover": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event Custom|SetSkillIcon (Tex)\n  (Appearance|SetBrushFromTexture (Variables|WBP_BookCover|GetSkillIcon) Tex false))\n\n(event Custom|SetSkillNameText (NewName)\n  (Widget|SetText(Text) (Variables|WBP_BookCover|GetSkillName) NewName))\n\n(event Custom|SetBookTexture (Parent)\n  (Utilities|FlowControl|Delay 0.100000)\n  (Utilities|IsValid Parent\n    (:\"Is Valid\"\n      (Class|BPPickupMeshActorBook|DelayedSetMatTex Parent)))\n  (Utilities|FlowControl|Delay 3.000000))\n"
+   "EventGraph": "(event `self.Construct`)\n\n(event `SetSkillIcon`\n  (params (Tex :type \"Texture2D Object Reference\"))\n  (`Image.SetBrushFromTexture` (`self.SkillIcon`) Tex false))\n\n(event `SetSkillNameText`\n  (params (NewName :type Text))\n  (`TextBlock.SetText` (`self.SkillName`) NewName))\n\n(event `SetBookTexture`\n  (params (Parent :type \"/Game/Blueprints/Items/BP_PickupMeshActor_Book Object Reference\"))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (`KismetSystemLibrary.Delay` 0.1))\n    (:`then_1`\n      (`KismetSystemLibrary.Delay` 3.0)))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` Parent\n    (:`Is Valid`\n      (`/Game/Blueprints/Items/BP_PickupMeshActor_Book.DelayedSetMatTex` Parent))))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/UMG.UserWidget"
  },
  "/Game/UI/WBP_DurationBar": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct\n  (ToolMenus|SetIcon)\n  (CallFunction|ResetDuration (Variables|DurationBar|GetEffectDuration))\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetIconIni) 0.000000 0))\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event Custom|ResetDuration (NewDuration)\n  (UserInterface|Animation|PlayAnimationwithFinishedevent(legacy) self (Variables|Animations|GetBarDrain) 0.000000 1 \"Forward\" (/ 1.000000 NewDuration)\n    (:Finished\n      (Widget|RemoveFromParent))))\n",
-   "SetIcon": "(fn SetIcon ()\n  (bind _buffui (Variables|Default|GetBuffUI))\n  (bind _returnvalue (BuffUI|GetBuffUI _buffui))\n  (bind _color (Utilities|Struct|BreakBuffUI _returnvalue))\n  (bind _bufficon (Variables|WBP_DurationBar|GetBuffIcon))\n  (Utilities|IsValid _buffui\n    (:\"Is Valid\"\n      (Appearance|SetBrush _bufficon (Utilities|Struct|BreakBuffUI _returnvalue))\n      (Appearance|SetColorAndOpacity _bufficon _color)\n      (Progress|SetFillColorAndOpacity (Variables|WBP_DurationBar|GetBar) _color))))\n"
+   "EventGraph": "(event `self.Construct`\n  (`self.SetIcon`)\n  (`self.ResetDuration` (`self.EffectDuration`))\n  (`self.PlayAnimation` (`self.IconIni`) 0.0 0))\n\n(event `ResetDuration`\n  (params (NewDuration :type \"Float (double-precision)\"))\n  (`|PlayAnimation` self (`self.BarDrain`) 0.0 1 \"Forward\" (/ 1.0 NewDuration)\n    (:`Finished`\n      (`self.RemoveFromParent`))))\n",
+   "SetIcon": "(fn `SetIcon`\n  (bind _buffui (`self.BuffUI`))\n  (bind (_name _description _color _icon) (break `BuffUI` (`MyGameplayEffectUIData.GetBuffUI` _buffui)))\n  (bind _bufficon (`self.BuffIcon`))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _buffui\n    (:`Is Valid`\n      (`Image.SetBrush` _bufficon _icon)\n      (`Image.SetColorAndOpacity` _bufficon _color)\n      (`ProgressBar.SetFillColorAndOpacity` (`self.Bar`) _color))))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/UMG.UserWidget"
  },
  "/Game/UI/WBP_GameOver": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event OnClicked(NewGameButton)\n  (MyGI|StartNewRun (MyUserWidget|GetMyGameInstance)))\n\n(event OnClicked(ExitButton)\n  (MyGI|QuitToMainMenu (MyUserWidget|GetMyGameInstance)))\n"
+   "EventGraph": "(event `self.NewGameButton.OnClicked`\n  (`MyGameInstance.StartNewRun` (`self.GetMyGameInstance`)))\n\n(event `self.ExitButton.OnClicked`\n  (`MyGameInstance.QuitToMainMenu` (`self.GetMyGameInstance`)))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MyUserWidget"
  },
  "/Game/UI/WBP_HUD": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event MyHUD|EventBPUpdateHealth (NewHealth)\n  (bind _output_get (Variables|MyHUD|SetHealth NewHealth))\n  (Widget|SetText(Text) (Variables|WBP_HUD|GetHealthText) (Utilities|Text|ToText(Integer) (Math|Float|Round _output_get))))\n\n(event MyHUD|EventBPUpdateMana (NewMana)\n  (Widget|SetText(Text) (Variables|WBP_HUD|GetManaText) (Utilities|Text|ToText(Integer) (Math|Float|Round NewMana))))\n\n(event MyHUD|EventBPUpdateAbilityKey (Index IsKeyDown Duration)\n  (bind _buttonref (CallFunction|GetButtonReffromIndex Index))\n  (Utilities|IsValid _buttonref\n    (:\"Is Valid\"\n      (Class|WBPActionButton|ActionPressed _buttonref IsKeyDown Duration))))\n\n(event MyHUD|EventBPUpdateCooldown (Index Cooldown)\n  (bind _buttonref (CallFunction|GetButtonReffromIndex Index))\n  (Utilities|IsValid _buttonref\n    (:\"Is Valid\"\n      (Class|WBPActionButton|StartCooldown _buttonref Cooldown))))\n\n(event MyHUD|EventBPUpdateActionSlot (Index NewState)\n  (bind _buttonref (CallFunction|GetButtonReffromIndex Index))\n  (Utilities|IsValid _buttonref\n    (:\"Is Valid\"\n      (Widget|SetVisibility _buttonref (select NewState \"Visible\" \"Hidden\")))))\n\n(event MyHUD|EventBPSetupAbility (Index UI)\n  (ActionButton|SetupAbilityUI (CallFunction|GetButtonReffromIndex Index) UI))\n",
-   "GetButtonRefFromIndex": "(fn GetButtonRefFromIndex (Index)\n  (bind _wbp_actionbar (Variables|WBP_HUD|GetWBP_ActionBar))\n  (switch Utilities|FlowControl|Switch|SwitchonEInput (Utilities|Enum|BytetoEnumEInput Index)\n    (:Punch\n      (return (Class|WidgetNavigation|GetLeft _wbp_actionbar)))\n    (:Kick\n      (return (Class|WBPActionBar|GetTop _wbp_actionbar)))\n    (:Cast\n      (return (Class|WidgetNavigation|GetRight _wbp_actionbar)))\n    (:Jump\n      (return (Class|WBPActionBar|GetBot _wbp_actionbar)))\n    (:SuperPunch\n      (return (Class|WBPActionBar|GetSuperLeft _wbp_actionbar)))\n    (:SuperKick\n      (return (Class|WBPActionBar|GetSuperTop _wbp_actionbar)))\n    (:SuperCast\n      (return (Class|WBPActionBar|GetSuperRight _wbp_actionbar)))\n    (:SuperJump\n      (return (Class|WBPActionBar|GetSuperBot _wbp_actionbar)))\n    (:Run\n      (return (Class|WBPActionBar|GetRun _wbp_actionbar)))\n    (:Dash\n      (return (Class|WBPActionBar|GetDash _wbp_actionbar)))))\n"
+   "EventGraph": "(event `self.BPUpdateHealth`\n  (params (NewHealth :type \"Float (single-precision)\"))\n  (bind _output_get (set `self.Health` NewHealth))\n  (`TextBlock.SetText` (`self.HealthText`) (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` _output_get))))\n\n(event `self.BPUpdateMana`\n  (params (NewMana :type \"Float (single-precision)\"))\n  (`TextBlock.SetText` (`self.ManaText`) (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` NewMana))))\n\n(event `self.BPUpdateAbilityKey`\n  (params (Index :type Byte) (IsKeyDown :type Boolean) (Duration :type \"Float (single-precision)\"))\n  (bind _buttonref (`self.GetButtonRefFromIndex` Index))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _buttonref\n    (:`Is Valid`\n      (`/Game/UI/WBP_ActionButton.ActionPressed` _buttonref IsKeyDown Duration))))\n\n(event `self.BPUpdateCooldown`\n  (params (Index :type Byte) (Cooldown :type \"Float (single-precision)\"))\n  (bind _buttonref (`self.GetButtonRefFromIndex` Index))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _buttonref\n    (:`Is Valid`\n      (`/Game/UI/WBP_ActionButton.StartCooldown` _buttonref Cooldown))))\n\n(event `self.BPUpdateActionSlot`\n  (params (Index :type \"EInput Enum\" :default \"Punch\") (NewState :type Boolean))\n  (bind _buttonref (`self.GetButtonRefFromIndex` Index))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _buttonref\n    (:`Is Valid`\n      (`self.SetVisibility` _buttonref (select `bool` NewState :`false` \"Hidden\" :!type \"ESlateVisibility Enum\")))))\n\n(event `self.BPSetupAbility`\n  (params (Index :type Byte) (UI :type \"BuffUI Structure (by ref)\"))\n  (`ActionButtonWidget.SetupAbilityUI` (`self.GetButtonRefFromIndex` Index) UI))\n",
+   "GetButtonRefFromIndex": "(fn `GetButtonRefFromIndex`\n  (params (Index :type Byte))\n  (returns (ButtonRef :type \"/Game/UI/WBP_ActionButton Object Reference\"))\n  (bind _wbp_actionbar (`self.WBP_ActionBar`))\n  (switch `EInput` (cast `EInput` Index)\n    (:`Punch`\n      (return (`/Game/UI/WBP_ActionBar.Left` _wbp_actionbar)))\n    (:`Kick`\n      (return (`/Game/UI/WBP_ActionBar.Top` _wbp_actionbar)))\n    (:`Cast`\n      (return (`/Game/UI/WBP_ActionBar.Right` _wbp_actionbar)))\n    (:`Jump`\n      (return (`/Game/UI/WBP_ActionBar.Bot` _wbp_actionbar)))\n    (:`SuperPunch`\n      (return (`/Game/UI/WBP_ActionBar.SuperLeft` _wbp_actionbar)))\n    (:`SuperKick`\n      (return (`/Game/UI/WBP_ActionBar.SuperTop` _wbp_actionbar)))\n    (:`SuperCast`\n      (return (`/Game/UI/WBP_ActionBar.SuperRight` _wbp_actionbar)))\n    (:`SuperJump`\n      (return (`/Game/UI/WBP_ActionBar.SuperBot` _wbp_actionbar)))\n    (:`Run`\n      (return (`/Game/UI/WBP_ActionBar.Run` _wbp_actionbar)))\n    (:`Dash`\n      (return (`/Game/UI/WBP_ActionBar.Dash` _wbp_actionbar)))))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MyHUDWidget"
  },
  "/Game/UI/WBP_Healthbar": {
   "graphs": {
-   "BP_AddNewDurationBar": "(fn BP_AddNewDurationBar (Duration UIData)\n  (Utilities|IsValid UIData\n    (:\"Is Valid\"\n      (bind _returnvalue (UserInterface|CreateWidget \"/Game/UI/WBP_DurationBar.WBP_DurationBar_C\" 0 Duration UIData))\n      (Panel|AddChildToVerticalBox (Variables|WBP_Healthbar|GetPanelOfDurations) _returnvalue)\n      (return _returnvalue))))\n",
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event EventSetHealth (NewHealth)\n  (bind _thebar (Variables|WBP_Healthbar|GetTheBar))\n  (bind _output_get (Variables|HealthBar|SetHealth NewHealth))\n  (CallFunction|SetHealthText _output_get)\n  (CallFunction|SetBarSizefromHealth)\n  (Progress|SetPercent _thebar (Class|PCGRandomChoiceSettings|GetRatio))\n  (CallFunction|ScaleBar)\n  (Progress|SetFillColorAndOpacity _thebar (CallFunction|GetCurrentColor))\n  (CallFunction|SetBarBgColor))\n\n(event EventSetMaxHealth (NewMaxHealth)\n  (Variables|Default|SetPlayerMaxHealth NewMaxHealth))\n\n(event EventBP_ResetDurationBar (Duration BarRef)\n  (bind _aswbp_duration_bar (Utilities|Casting|CastToWBP_DurationBar BarRef))\n  (Class|WBPDurationBar|ResetDuration _aswbp_duration_bar Duration))\n",
-   "GetColorFromLevel": "(fn GetColorFromLevel (Level)\n  (return (Utilities|Array|Get(aref) (Variables|Default|GetColors) (Math|Integer|Clamp(Integer) Level 0 (- (Utilities|Array|Length (Variables|Default|GetColors)) 1)))))\n",
-   "GetCurrentColor": "(fn GetCurrentColor ()\n  (return (CallFunction|GetColorfromLevel (+ (Level|GetLevel) 1))))\n",
-   "GetLevel": "(fn GetLevel ()\n  (return (Math|Float|Floor (/ (Math|Float|Max(Float) (- (Variables|HealthBar|GetHealth) 1.000000)) (Variables|Default|GetBarSize)))))\n",
-   "GetRatio": "(fn GetRatio ()\n  (return (Math|Float|SelectFloat 1.000000 (/ (Math|Float|%(Float) (Variables|HealthBar|GetHealth) (Variables|Default|GetBarSize)) (Variables|Default|GetBarSize)) (and (> (Variables|HealthBar|GetHealth) 0.0) (== (Math|Float|%(Float) (Variables|HealthBar|GetHealth) (Variables|Default|GetBarSize)) 0.0)))))\n",
-   "ScaleBar": "(fn ScaleBar ()\n  (bind _returnvalue (Level|GetLevel))\n  (bind _returnvalue_1 (Math|Conversions|ToFloat(Integer) _returnvalue))\n  (bind _returnvalue_2 (* _returnvalue_1 0.500000))\n  (bind _returnvalue_3 (+ 1.000000 _returnvalue_2))\n  (Widget|Transform|SetRenderScale (Variables|WBP_Healthbar|GetTheBar) (/ (Variables|Default|GetBarSize) 100.000000) _returnvalue_3)\n  (Widget|Transform|SetRenderScale (Variables|WBP_Healthbar|GetGridOverlay) 1.000000 _returnvalue_3))\n",
-   "SetBarBgColor": "(fn SetBarBgColor ()\n  (Utilities|Struct|SetmembersinSlateColor (Utilities|Struct|BreakSlateBrush (Utilities|Struct|BreakProgressBarStyle (Class|EditableText(Multi-Line)|GetWidgetStyle (Variables|WBP_Healthbar|GetTheBar)))) (CallFunction|GetColorfromLevel (Level|GetLevel)) \"UseColor_Specified\"))\n",
-   "SetBarSizeFromHealth": "(fn SetBarSizeFromHealth ()\n  (Variables|Default|SetBarSize (Math|Float|Min(Float) (Variables|Default|GetPlayerMaxHealth) 200.000000)))\n",
-   "SetHealthText": "(fn SetHealthText (NewHealth)\n  (Widget|SetText(Text) (Variables|WBP_Healthbar|GetHealthTextBlock) (Utilities|Text|ToText(Float) NewHealth \"HalfToEven\" false true 1 324 0 0)))\n"
+   "BP_AddNewDurationBar": "(fn `BP_AddNewDurationBar`\n  (params (Duration :type \"Float (single-precision)\") (UIData :type \"MyGameplayEffectUIData Object Reference\"))\n  (returns (ReturnValue :type \"UserWidget Object Reference\"))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` UIData\n    (:`Is Valid`\n      (bind _returnvalue (`|CreateWidget` \"/Game/UI/WBP_DurationBar.WBP_DurationBar_C\" null Duration UIData))\n      (`VerticalBox.AddChildToVerticalBox` (`self.PanelOfDurations`) _returnvalue)\n      (return _returnvalue))))\n",
+   "EventGraph": "(event `self.PreConstruct`\n  (params (IsDesignTime :type Boolean)))\n\n(event `self.Construct`)\n\n(event `self.SetHealth`\n  (params (NewHealth :type \"Float (single-precision)\"))\n  (bind _thebar (`self.TheBar`))\n  (bind _output_get (set `self.Health` NewHealth))\n  (`self.SetHealthText` _output_get)\n  (`self.SetBarSizeFromHealth`)\n  (`ProgressBar.SetPercent` _thebar (`self.GetRatio`))\n  (`self.ScaleBar`)\n  (`ProgressBar.SetFillColorAndOpacity` _thebar (`self.GetCurrentColor`))\n  (`self.SetBarBgColor`))\n\n(event `self.SetMaxHealth`\n  (params (NewMaxHealth :type \"Float (single-precision)\"))\n  (set `self.PlayerMaxHealth` NewMaxHealth))\n\n(event `self.BP_ResetDurationBar`\n  (params (Duration :type \"Float (single-precision)\") (BarRef :type \"UserWidget Object Reference\"))\n  (bind _aswbp_duration_bar (cast `/Game/UI/WBP_DurationBar` BarRef))\n  (`/Game/UI/WBP_DurationBar.ResetDuration` _aswbp_duration_bar Duration))\n",
+   "GetColorFromLevel": "(fn `GetColorFromLevel`\n  (params (Level :type Integer))\n  (returns (Output :type \"LinearColor Structure (by ref)\"))\n  (bind _colors (`self.Colors`))\n  (return (`|GetArrayItem` _colors (`KismetMathLibrary.Clamp` Level 0 (- (`KismetArrayLibrary.Array_Length` _colors) 1)))))\n",
+   "GetCurrentColor": "(fn `GetCurrentColor`\n  (returns (Colors :type \"LinearColor Structure\"))\n  (return (`self.GetColorFromLevel` (+ (`self.GetLevel`) 1))))\n",
+   "GetLevel": "(fn `GetLevel`\n  (returns (ReturnValue :type Integer))\n  (return (`KismetMathLibrary.FFloor` (/ (`KismetMathLibrary.FMax` (- (`self.Health`) 1.0)) (`self.BarSize`)))))\n",
+   "GetRatio": "(fn `GetRatio`\n  (returns (Ratio :type \"Float (double-precision)\"))\n  (bind _health (`self.Health`))\n  (bind _returnvalue (mod _health (`self.BarSize`)))\n  (return (`KismetMathLibrary.SelectFloat` 1.0 (/ _returnvalue (`self.BarSize`)) (and (> _health 0.0) (== _returnvalue 0.0)))))\n",
+   "ScaleBar": "(fn `ScaleBar`\n  (bind _returnvalue (+ 1.0 (* (`KismetMathLibrary.Conv_IntToDouble` (`self.GetLevel`)) 0.5)))\n  (`self.SetRenderScale` (`self.TheBar`) (`KismetMathLibrary.MakeVector2D` (/ (`self.BarSize`) 100.0) _returnvalue))\n  (`self.SetRenderScale` (`self.GridOverlay`) (`KismetMathLibrary.MakeVector2D` 1.0 _returnvalue)))\n",
+   "SetBarBgColor": "(fn `SetBarBgColor`\n  (setmembers `SlateColor` :`StructRef` (break `SlateBrush` (break `ProgressBarStyle` (`ProgressBar.WidgetStyle` (`self.TheBar`)))) :`SpecifiedColor` (`self.GetColorFromLevel` (`self.GetLevel`)) :`ColorUseRule` \"UseColor_Specified\"))\n",
+   "SetBarSizeFromHealth": "(fn `SetBarSizeFromHealth`\n  (set `self.BarSize` (`KismetMathLibrary.FMin` (`self.PlayerMaxHealth`) 200.0)))\n",
+   "SetHealthText": "(fn `SetHealthText`\n  (params (NewHealth :type \"Float (double-precision)\"))\n  (`TextBlock.SetText` (`self.HealthTextBlock`) (`KismetTextLibrary.Conv_DoubleToText` NewHealth \"HalfToEven\" false true 1 324 0 0)))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MyHealthBar"
  },
  "/Game/UI/WBP_LevelClear": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct\n  (bind _asbp_my_gi (Utilities|Casting|CastToBP_MyGI (Game|GetGameInstance)))\n  (CallFunction|SetLevel (Class|MyGameInstance|GetFloorNumber _asbp_my_gi))\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetIntro))\n  (Utilities|FlowControl|Delay 2.000000)\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetOutro)))\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n",
-   "SetLevel": "(fn SetLevel (LevelDifficulty)\n  (Widget|SetText(Text) (Variables|WBP_LevelClear|GetLevelText) (Utilities|Text|ToText(String) (Utilities|String|Append \"Level \" (Utilities|String|ToString(Byte) LevelDifficulty) \" Cleared!\"))))\n"
+   "EventGraph": "(event `self.Construct`\n  (bind _asbp_my_gi (cast `/Game/Blueprints/BP_MyGI` (`GameplayStatics.GetGameInstance`)))\n  (`self.SetLevel` (`MyGameInstance.FloorNumber` _asbp_my_gi))\n  (`self.PlayAnimation` (`self.Intro`))\n  (`KismetSystemLibrary.Delay` 2.0)\n  (`self.PlayAnimation` (`self.Outro`)))\n",
+   "SetLevel": "(fn `SetLevel`\n  (params (LevelDifficulty :type Byte))\n  (`TextBlock.SetText` (`self.LevelText`) (`KismetTextLibrary.Conv_StringToText` (`KismetStringLibrary.Concat_StrStr` \"Level \" (`KismetStringLibrary.Conv_ByteToString` LevelDifficulty) \" Cleared!\"))))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MyUserWidget"
  },
  "/Game/UI/WBP_LevelIntro": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct\n  (bind _asbp_my_gi (Utilities|Casting|CastToBP_MyGI (Game|GetGameInstance)))\n  (Class|WBPLevelClear|SetLevel (Class|MyGameInstance|GetFloorNumber _asbp_my_gi))\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetIntro))\n  (Utilities|FlowControl|Delay 2.000000)\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetOutro)))\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n",
-   "SetLevel": "(fn SetLevel (LevelDifficulty)\n  (Widget|SetText(Text) (Variables|WBP_LevelIntro|GetLevelText) (Utilities|Text|ToText(String) (Utilities|String|Append \"Level \" (Utilities|String|ToString(Byte) LevelDifficulty)))))\n"
+   "EventGraph": "(event `self.Construct`\n  (bind _asbp_my_gi (cast `/Game/Blueprints/BP_MyGI` (`GameplayStatics.GetGameInstance`)))\n  (`self.SetLevel` (`MyGameInstance.FloorNumber` _asbp_my_gi))\n  (`self.PlayAnimation` (`self.Intro`))\n  (`KismetSystemLibrary.Delay` 2.0)\n  (`self.PlayAnimation` (`self.Outro`)))\n",
+   "SetLevel": "(fn `SetLevel`\n  (params (LevelDifficulty :type Byte))\n  (`TextBlock.SetText` (`self.LevelText`) (`KismetTextLibrary.Conv_StringToText` (`KismetStringLibrary.Concat_StrStr` \"Level \" (`KismetStringLibrary.Conv_ByteToString` LevelDifficulty)))))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MyUserWidget"
  },
  "/Game/UI/WBP_MainMenu": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event OnClicked(NewGameButton)\n  (bind _asbp_my_gi (Utilities|Casting|CastToBP_MyGI (Game|GetGameInstance)))\n  (MyGI|StartNewRun _asbp_my_gi))\n\n(event OnClicked(ExitButton)\n  (Game|QuitGame 0))\n"
+   "EventGraph": "(event `self.NewGameButton.OnClicked`\n  (bind _asbp_my_gi (cast `/Game/Blueprints/BP_MyGI` (`GameplayStatics.GetGameInstance`)))\n  (`MyGameInstance.StartNewRun` _asbp_my_gi))\n\n(event `self.ExitButton.OnClicked`\n  (`KismetSystemLibrary.QuitGame` null))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MainMenu"
  },
  "/Game/UI/WBP_PauseMenu": {
   "graphs": {
-   "EventGraph": "(event Custom|AddInvItem (Name Description)\n  (bind _returnvalue (UserInterface|CreateWidget \"/Game/UI/WBP_AttrListItem.WBP_AttrListItem_C\"))\n  (Widget|Panel|AddChild (Variables|WBP_PauseMenu|GetInvList) _returnvalue)\n  (Widget|SetText(Text) (Class|WBPAttrListItem|GetAttrName _returnvalue) Name)\n  (Widget|SetText(Text) (Class|WBPAttrListItem|GetAttrValue _returnvalue) Description))\n\n(event Custom|InitItems\n  (for _array_element (MyUserWidget|GetInventory)\n    (CallFunction|AddInvItem (Class|ItemDataAsset|GetItemName _array_element) (Class|FunctionalTest|GetDescription _array_element))))\n\n(event Custom|AddStatItem (Name Value)\n  (bind _returnvalue (UserInterface|CreateWidget \"/Game/UI/WBP_AttrListItem.WBP_AttrListItem_C\"))\n  (Widget|Panel|AddChild (Variables|WBP_PauseMenu|GetStatsList) _returnvalue)\n  (Widget|SetText(Text) (Class|WBPAttrListItem|GetAttrName _returnvalue) Name)\n  (Widget|SetText(Text) (Class|WBPAttrListItem|GetAttrValue _returnvalue) (Utilities|Text|ToText(Float) Value)))\n\n(event Custom|InitStats\n  (CallFunction|AddStatItem \"NSLOCTEXT(\\\"[BFD37237469247C22D9E97BFD19DD2E1]\\\", \\\"26C13EFD4726A2BD33D4E2B4398239BD\\\", \\\"Health\\\")\" (MyUserWidget|GetMaxHealthAttr))\n  (CallFunction|AddStatItem \"NSLOCTEXT(\\\"[BFD37237469247C22D9E97BFD19DD2E1]\\\", \\\"1F6580EB4F588A9393EFDB9E319444AF\\\", \\\"Attack\\\")\" (MyUserWidget|GetAttackAttr))\n  (CallFunction|AddStatItem \"NSLOCTEXT(\\\"[BFD37237469247C22D9E97BFD19DD2E1]\\\", \\\"8D4194B54B5C53E56A0BBFA5470F4E94\\\", \\\"Defense\\\")\" (MyUserWidget|GetDefenseAttr))\n  (CallFunction|AddStatItem \"NSLOCTEXT(\\\"[BFD37237469247C22D9E97BFD19DD2E1]\\\", \\\"6D262F3E4F7CA107DB95D483043395BE\\\", \\\"Speed\\\")\" (MyUserWidget|GetSpeedAttr))\n  (CallFunction|AddStatItem \"NSLOCTEXT(\\\"[BFD37237469247C22D9E97BFD19DD2E1]\\\", \\\"3BFE91FC4FFE6770B4A03983460A4A7C\\\", \\\"Attack Speed\\\")\" (MyUserWidget|GetAttackSpeedAttr)))\n\n(event UserInterface|EventPreConstruct (IsDesignTime))\n\n(event UserInterface|EventConstruct\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetIntro))\n  (Skills|InitStats)\n  (CallFunction|InitItems))\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event OnClicked(NewGameButton)\n  (MyGI|StartNewRun (MyUserWidget|GetMyGameInstance)))\n\n(event OnClicked(ExitButton)\n  (MyGI|QuitToMainMenu (MyUserWidget|GetMyGameInstance)))\n\n(event MyUserWidget|EventBPOnEnd\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetIntro) 0.000000 1 \"Reverse\")\n  (Utilities|FlowControl|Delay 0.500000)\n  (Widget|RemoveFromParent))\n"
+   "EventGraph": "(event `AddInvItem`\n  (params (Name :type Text) (Description :type Text))\n  (bind _returnvalue (`|CreateWidget` \"/Game/UI/WBP_AttrListItem.WBP_AttrListItem_C\"))\n  (`PanelWidget.AddChild` (`self.InvList`) _returnvalue)\n  (`TextBlock.SetText` (`/Game/UI/WBP_AttrListItem.AttrName` _returnvalue) Name)\n  (`TextBlock.SetText` (`/Game/UI/WBP_AttrListItem.AttrValue` _returnvalue) Description))\n\n(event `InitItems`\n  (for _array_element (`self.GetInventory`)\n    (`self.AddInvItem` (`ItemDataAsset.ItemName` _array_element) (`ItemDataAsset.Description` _array_element))))\n\n(event `AddStatItem`\n  (params (Name :type Text) (Value :type \"Float (double-precision)\"))\n  (bind _returnvalue (`|CreateWidget` \"/Game/UI/WBP_AttrListItem.WBP_AttrListItem_C\"))\n  (`PanelWidget.AddChild` (`self.StatsList`) _returnvalue)\n  (`TextBlock.SetText` (`/Game/UI/WBP_AttrListItem.AttrName` _returnvalue) Name)\n  (`TextBlock.SetText` (`/Game/UI/WBP_AttrListItem.AttrValue` _returnvalue) (`KismetTextLibrary.Conv_DoubleToText` Value)))\n\n(event `InitStats`\n  (`self.AddStatItem` \"Health\" (`self.GetMaxHealthAttr`))\n  (`self.AddStatItem` \"Attack\" (`self.GetAttackAttr`))\n  (`self.AddStatItem` \"Defense\" (`self.GetDefenseAttr`))\n  (`self.AddStatItem` \"Speed\" (`self.GetSpeedAttr`))\n  (`self.AddStatItem` \"Attack Speed\" (`self.GetAttackSpeedAttr`)))\n\n(event `self.Construct`\n  (`self.PlayAnimation` (`self.Intro`))\n  (`self.InitStats`)\n  (`self.InitItems`))\n\n(event `self.NewGameButton.OnClicked`\n  (`MyGameInstance.StartNewRun` (`self.GetMyGameInstance`)))\n\n(event `self.ExitButton.OnClicked`\n  (`MyGameInstance.QuitToMainMenu` (`self.GetMyGameInstance`)))\n\n(event `self.BPOnEnd`\n  (`self.PlayAnimation` (`self.Intro`) 0.0 1 \"Reverse\")\n  (`KismetSystemLibrary.Delay` 0.5)\n  (`self.RemoveFromParent`))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MainMenu"
  },
  "/Game/UI/WBP_PickupText": {
   "graphs": {
-   "EventGraph": "(event UserInterface|EventPreConstruct (IsDesignTime)\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetIntro))\n  (Utilities|FlowControl|Delay 2.500000)\n  (UserInterface|Animation|PlayAnimation (Variables|Animations|GetOutro)))\n\n(event UserInterface|EventConstruct)\n\n(event UserInterface|EventTick (MyGeometry InDeltaTime))\n\n(event Pickup|EventSetWidgetText (NewItem)\n  (Widget|SetText(Text) (Variables|WBP_PickupText|GetItemNameText) (Utilities|Text|FormatText \"NSLOCTEXT(\\\"[D1894FCC468A43B958C68090C220E5FE]\\\", \\\"6654FD774BE25E16F848FDA86B31F24C\\\", \\\"{item}\\\")\" (Class|ItemDataAsset|GetItemName NewItem)))\n  (Widget|SetText(Text) (Variables|WBP_PickupText|GetDescriptionText) (Class|FunctionalTest|GetDescription NewItem)))\n"
+   "EventGraph": "(event `self.PreConstruct`\n  (params (IsDesignTime :type Boolean))\n  (`self.PlayAnimation` (`self.Intro`))\n  (`KismetSystemLibrary.Delay` 2.5)\n  (`self.PlayAnimation` (`self.Outro`)))\n\n(event `self.SetWidgetText`\n  (params (NewItem :type \"ItemDataAsset Object Reference\"))\n  (`TextBlock.SetText` (`self.ItemNameText`) (`|FormatText` \"{item}\" (`ItemDataAsset.ItemName` NewItem)))\n  (`TextBlock.SetText` (`self.DescriptionText`) (`ItemDataAsset.Description` NewItem)))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.PickupTextWidget"
