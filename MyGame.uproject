@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.8",
+	"EngineAssociation": "5.9",
 	"Category": "",
 	"Description": "",
 	"Modules": [
@@ -59,7 +59,7 @@
 		}
 	],
 	"AdditionalPluginDirectories": [
-		"../UnrealAgentTools/versions/0.26/Plugins",
+		"../UnrealAgentTools/versions/0.29/Plugins",
 		"../Ass/versions/0.33/Plugins"
 	]
 }

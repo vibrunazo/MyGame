@@ -145,7 +145,8 @@ Rules:
   A plugin change, a new command, or a change to the client, launcher or runner is filed instead. It reaches this game
   in a release, with `unreal-agent update`. Never build a private version in this game.
 - This game uses the release its `unreal-agent.toml` names. Update when you choose, read what changed, and commit the
-  update on its own.
+  update on its own. Each release runs on one engine and later (0.28 is the last for UE 5.8): `update` takes none
+  this game's engine can't run, and moving the game to a new engine is its own piece of work.
 - Only what knows this game lives here: its hooks, dev commands, suites and baselines.
 - A baseline changes only with a change meant to alter that behaviour. If another one moves, stop and ask.
 - Ship only Shipping builds: a Development package carries the tools' bridge (off unless started with its switch).
