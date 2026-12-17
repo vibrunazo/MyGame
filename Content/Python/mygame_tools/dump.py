@@ -209,19 +209,26 @@ def _with_subobjects(obj, depth=0):
 
 
 def graphs():
-    """Every graph of MyGame's own Blueprints as the editor's graph script (BlueprintTools.read_graph_dsl), with each
-    Blueprint's parent. Graphs that hold no nodes beyond their entry are left out."""
-    from editor_toolset.toolsets.blueprint import BlueprintTools as BPT
+    """Every graph of MyGame's own Blueprints as the engine's Graph DSL (UE 5.9's BlueprintDslToolset.Read, one graph
+    per scope), with each Blueprint's parent. Graphs the reader returns nothing for are left out."""
+    # Read isn't PythonCallable, so it's called by name on the toolset's default object
+    dsl = unreal.get_default_object(unreal.BlueprintDslToolset)
     a = _assets()
     out = {}
     for kind in ("Blueprint", "GameplayAbilityBlueprint", "WidgetBlueprint", "AnimBlueprint"):
         for p in a.get(kind, []):
             bp = _load(p)
             entry = {"kind": kind, "parent": _parent(bp), "graphs": {}}
-            for g in BPT.list_graphs(bp):
+            for g in unreal.BlueprintToolset.list_graphs(bp):
+                # Only script graphs have a DSL form: anim graphs, state machines and their states are refused with a
+                # script warning (5.8's reader gave them no text, so they were left out then too). They are EdGraph's
+                # subclasses (AnimationGraph, AnimationStateMachineGraph...); script graphs are plain EdGraphs, and
+                # the graph's Schema property is protected from Python.
+                if g.get_class().get_name() != "EdGraph":
+                    continue
                 try:
-                    text = BPT.read_graph_dsl(g)
-                except Exception as e:  # an anim graph or a widget graph the script form doesn't cover
+                    text = dsl.call_method("Read", (bp.get_path_name(), f"`{g.get_name()}`", False)).dsl
+                except Exception as e:  # a graph the DSL doesn't cover
                     text = f"(unreadable: {type(e).__name__})"
                 if text.strip():
                     entry["graphs"][g.get_name()] = text

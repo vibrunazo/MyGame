@@ -10,7 +10,7 @@ The `dumps` suite of `unreal-agent test` (`suite(ctx)`). Each part comes from th
               AI controllers (ranges, the boss's event responses), the hitbox and the projectiles
   montages    each montage's length, sections, segments, notifies (Blueprint ones too) with their settings, curves
   ai          the trees (with the decorators' logic), the blackboard and the queries
-  graphs      every graph of MyGame's own Blueprints, as the editor's graph script
+  graphs      every graph of MyGame's own Blueprints, as the engine's Graph DSL (5.9's BlueprintDslToolset)
   references  who refers to each ability, effect and montage
   callers     derived here: which Blueprint graphs name each UFUNCTION of what Step 1 moves
   tags        derived here: every gameplay tag, where it's declared, the assets that refer to it, and the C++ and
@@ -64,7 +64,9 @@ def callers(graphs):
     out = {}
     for header in STEP1_HEADERS:
         for name in ufunctions(header):
-            pattern = re.compile(r"\|" + re.escape(name) + r"[\s)]")
+            # a call as the Graph DSL writes it: `MyCharacter.SetGlow`, `self.GetMyGameInstance` (not a Blueprint's
+            # member, which is qualified by its asset's path: `/Game/UI/WBP_ActionBar.Dash`)
+            pattern = re.compile(r"`\w+\." + re.escape(name) + r"`")
             hits = sorted(f"{bp} :: {g}" for bp, entry in graphs.items() for g, text in entry["graphs"].items() if pattern.search(text))
             out[f"{Path(header).stem}.{name}"] = hits
     return out
@@ -102,13 +104,19 @@ def source_lines(tag):
     return hits
 
 
+def _package(path):
+    """/Game/A/B.B -> /Game/A/B: 5.9's FindReferencersByTag gives object paths, 5.8's gave packages."""
+    folder, _, name = path.rpartition("/")
+    return f"{folder}/{name.split('.')[0]}"
+
+
 def tag_table():
     rows = {}
     for tag in sorted(call_tool(TAGS, "ListTags", {"parentTag": ""})):
         info = call_tool(TAGS, "GetTagInfo", {"tagName": tag})
         family = next((f for f in sorted(FAMILY_OWNER, key=len, reverse=True) if tag == f or tag.startswith(f + ".")), None)
         rows[tag] = {"source": info.get("source"), "children": sorted(info.get("children") or []),
-                     "assets": sorted(call_tool(TAGS, "FindReferencersByTag", {"tagName": tag}) or []),
+                     "assets": sorted(_package(p) for p in call_tool(TAGS, "FindReferencersByTag", {"tagName": tag}) or []),
                      "code": source_lines(tag), "owner": FAMILY_OWNER.get(family), "plugin_name": None, "step": None}
     return rows
 
