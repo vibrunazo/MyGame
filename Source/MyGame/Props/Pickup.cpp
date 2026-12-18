@@ -23,16 +23,17 @@
 // Sets default values
 APickup::APickup()
 {
- 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	// PrimaryActorTick.bCanEverTick = true;
+	// ticks only during a drop's hop
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
 
 	// RootComponent = RootComp;
 	BoxCollision = CreateDefaultSubobject<UBoxComponent>(TEXT("Box"));
 	BoxCollision->SetupAttachment(RootComponent);
 	BoxCollision->SetBoxExtent(FVector(50.f, 50.f, 50.f));
-	// BoxCollision->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	BoxCollision->SetCollisionEnabled(ECollisionEnabled::PhysicsOnly);
-	BoxCollision->SetSimulatePhysics(true);
+	// no physics: a pickup stays where it lands (see BeginPlay)
+	BoxCollision->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	BoxCollision->SetSimulatePhysics(false);
 	RootComponent = BoxCollision;
 	RootComp = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	RootComp->SetupAttachment(RootComponent);
@@ -69,6 +70,14 @@ void APickup::BeginPlay()
 		SetItemData(LootComponent->GetRandomItem());
 	}
 
+	// A pickup has no physics: it rests on the floor below where it was placed or dropped, and a dropped one hops
+	// there (Tick). Simulated, a pickup was pushed by the characters around it (a book placed in the start room was
+	// shoved half a metre in a fight) and came to rest a centimetre apart from one fresh world to the next.
+	// (BP_Pickup's box still says it simulates: this overrides it.)
+	BoxCollision->SetSimulatePhysics(false);
+	BoxCollision->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	RestZ = FindRestZ();
+
 	FTimerHandle Handle;
 	GetWorldTimerManager().SetTimer(Handle, this, &APickup::OnDelayedSpawn, FMath::RandRange(DelayedSpawnMin, DelayedSpawnMax), false);
 	// bNetStartup is true when the actor was placed in the editor, false when spawned at runtime
@@ -78,6 +87,41 @@ void APickup::BeginPlay()
 		FVector NewScale = FVector(0.01f, 0.01f, 0.01f);
 		RootComp->SetRelativeScale3D(NewScale);
 	}
+	else
+	{
+		SetActorLocation(FVector(GetActorLocation().X, GetActorLocation().Y, RestZ));
+	}
+}
+
+float APickup::FindRestZ() const
+{
+	// the floor below: the first static geometry under the box's top, the box's bottom on it
+	const FVector Here = GetActorLocation();
+	const float HalfHeight = BoxCollision->GetScaledBoxExtent().Z;
+	FHitResult Hit;
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(PickupRest), false, this);
+	if (GetWorld()->LineTraceSingleByObjectType(Hit, Here + FVector(0.f, 0.f, HalfHeight), Here - FVector(0.f, 0.f, 10000.f),
+		FCollisionObjectQueryParams(ECC_WorldStatic), Params))
+	{
+		return Hit.ImpactPoint.Z + HalfHeight;
+	}
+	return Here.Z;
+}
+
+void APickup::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	// the hop: up at HopSpeed from where it appeared, down under the world's gravity onto RestZ
+	HopTime += DeltaSeconds;
+	const float Gravity = GetWorld()->GetGravityZ();
+	float Z = HopStartZ + HopSpeed * HopTime + 0.5f * Gravity * HopTime * HopTime;
+	const bool bLanded = HopSpeed + Gravity * HopTime < 0.f && Z <= RestZ;
+	if (bLanded)
+	{
+		Z = RestZ;
+		SetActorTickEnabled(false);
+	}
+	SetActorLocation(FVector(GetActorLocation().X, GetActorLocation().Y, Z));
 }
 
 void APickup::OnPickupBeginOverlap(AActor* OverlappingActor, AActor* OtherActor)
@@ -118,14 +162,14 @@ void APickup::OnPickupBeginOverlap(AActor* OverlappingActor, AActor* OtherActor)
 
 void APickup::OnDelayedSpawn()
 {
-	// BoxCollision->SetCollisionEnabled(ECollisionEnabled::PhysicsOnly);
-	BoxCollision->SetSimulatePhysics(true);
 	// if I have an owner it means I was dropped by an enemy instead of by being placed in the map in the editor
 	//if (GetOwner())
 	// bNetStartup is true when the actor was placed in the editor, false when spawned at runtime
 	if (!bNetStartup)
 	{
-		BoxCollision->AddImpulse(FVector(0.f, 0.5, 500.0f), NAME_None, true);
+		HopStartZ = GetActorLocation().Z;
+		HopTime = 0.f;
+		SetActorTickEnabled(true);
 		FVector SpawnLoc = FVector(GetActorLocation());
 		SpawnLoc.Z -= 20.f;
 		if (SpawnParticles) ASS_TEST_PROBE(this, "particles", nullptr, SpawnParticles->GetPathName());

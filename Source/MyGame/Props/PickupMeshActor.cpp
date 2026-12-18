@@ -38,5 +38,13 @@ void APickupMeshActor::SetMeshOutline()
 void APickupMeshActor::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	// A pickup's look touches nothing: no character bumps into it, no sight line or navmesh sees it (the book's
+	// BookMesh kept a new component's BlockAllDynamic and its cover's widget blocks Visibility, so a book stood in the
+	// enemies' way). Its pickup's trigger is what the player touches.
+	TInlineComponentArray<UPrimitiveComponent*> Parts(this);
+	for (UPrimitiveComponent* Part : Parts)
+	{
+		Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Part->SetCanEverAffectNavigation(false);
+	}
 }

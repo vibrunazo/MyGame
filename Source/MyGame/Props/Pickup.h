@@ -72,6 +72,9 @@ public:
 	TSubclassOf<class AWidgetActor> WidgetActorClass;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item Pickup")
 	UCurveFloat *CurveScale;
+	// A dropped pickup's hop: its upward speed (cm/s) when it appears; it falls back under the world's gravity
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item Pickup")
+	float HopSpeed = 500.f;
 	FTimeline MyTimeline;
 	FTimerHandle TimelineTimer;
 
@@ -83,6 +86,12 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+	float FindRestZ() const;
+	// where the box rests on the floor below (its centre's Z), and the hop's start and clock
+	float RestZ = 0.f;
+	float HopStartZ = 0.f;
+	float HopTime = 0.f;
 
 	UPROPERTY()
 	class APickupMeshActor* APickupMeshActorRef = nullptr;
