@@ -113,24 +113,18 @@ def _step_speeds(value):
     return change
 
 
-def _holders(objects, prop):
-    """Where a combat setting lives on each of objects: the object itself, or one of its subobjects (a component; the
-    combat settings leave AMyCharacter for its combat component in Step 1)."""
-    out = []
-    for obj in objects:
-        if _lib.get_property_text_for_test(obj, prop):
-            out.append(obj)
-            continue
-        subs = [unreal.find_object(None, p) for p in _lib.list_subobjects(obj)]
-        found = [s for s in subs if s and _lib.get_property_text_for_test(s, prop)]
-        if len(found) != 1:
-            raise RuntimeError(f"{obj.get_path_name()}: {len(found)} holders of {prop}")
-        out += found
-    return out
-
-
-def _edit_combat_setting(class_path, prop, change, instances=False):
-    _edit(_holders(_targets(class_path, instances), prop), prop, change)
+def _player_max_poise(value):
+    """BP_Char's Max Poise (the landed stuns before stun immunity, Ass Step 11) on the class and the PIE player, and the
+    player's Max Poise attribute, which the character took from it at BeginPlay; the strict runner refills Poise to it
+    before each scenario (reset_stun_count)."""
+    objects = _targets(BP_CHAR, True)
+    _edit(objects, "MaxPoise", lambda t: f"{value:.6f}")
+    for player in objects[1:]:
+        subs = [unreal.find_object(None, p) for p in _lib.list_subobjects(player)]
+        sets = [s for s in subs if s and _lib.get_property_text_for_test(s, "MaxPoise").startswith("(")]
+        if len(sets) != 1:
+            raise RuntimeError(f"{player.get_path_name()}: {len(sets)} attribute sets with MaxPoise")
+        _edit(sets, "MaxPoise", lambda t: re.sub(r"(BaseValue|CurrentValue)=[-\d.]+", rf"\g<1>={value:.6f}", t))
 
 
 def _items(text):
@@ -222,7 +216,7 @@ BREAKS = {
     # the stun's own time takes its place
     "stun_time": ("enemy1_attack", "AT_EMelee1_DamageEnemy1: the stun 0.35 s -> 0.6 s",
                   lambda: _edit_template(AT_ENEMY1, _payload("stun.time", 0.6))),
-    "nth_stun": ("nth_stun", "the player's MaxStuns 3 -> 4", lambda: _edit_combat_setting(BP_CHAR, "MaxStuns", lambda t: "4", True)),
+    "nth_stun": ("nth_stun", "the player's Max Poise 3 -> 4", lambda: _player_max_poise(4.0)),
     "stun_immune_target": ("stun_immune_boss", "AT_Boss1_BossSelfDebuff no longer applies GE_StunImmune",
                            lambda: _edit_template(AT_DEBUFF, _without_self_effect("/Game/Abilities/GE_StunImmune.GE_StunImmune_C"))),
     "kill": ("kill", "AT_Abilities_BasicPunches: damage 15 -> 4 (the dummy, at 5 health, survives)",
