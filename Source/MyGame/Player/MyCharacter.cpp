@@ -1004,10 +1004,10 @@ UMyCombatAttributes* AMyCharacter::GetAttributes()
 	return Attributes;
 }
 
-FTransform AMyCharacter::GetProjectileSpawn()
+FTransform AMyCharacter::GetProjectileSpawn(const FAssHit& Hit)
 {
+	// one muzzle: every projectile leaves from the spawn arrow, whatever the hit's anchor
 	return SpawnArrow->GetComponentTransform();
-	// UE_LOG(LogTemp, Warning, TEXT("Char casting projectile"));
 }
 
 void AMyCharacter::PlayHitCameraShake(float Strength)

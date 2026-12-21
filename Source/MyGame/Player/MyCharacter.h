@@ -143,7 +143,7 @@ public:
 	bool IsAlive() override;
 	uint8 GetTeam() override;
 	UMyCombatAttributes* GetAttributes() override;
-	FTransform GetProjectileSpawn() override;
+	FTransform GetProjectileSpawn(const FAssHit& Hit) override;
 	UFUNCTION(BlueprintCallable, Category = Abilities)
 	void AddItemToInventory(class UItemDataAsset* NewItem) override;
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = Abilities)
