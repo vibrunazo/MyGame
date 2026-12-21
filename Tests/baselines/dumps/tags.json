@@ -7,6 +7,7 @@
    "Ass.Damage",
    "Ass.Data",
    "Ass.Event",
+   "Ass.Layer",
    "Ass.Notify",
    "Ass.State",
    "Ass.Status",
@@ -471,6 +472,46 @@
   "source": "AssCore",
   "step": null
  },
+ "Ass.Layer": {
+  "assets": [],
+  "children": [
+   "Ass.Layer.Air",
+   "Ass.Layer.Ground",
+   "Ass.Layer.High"
+  ],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Layer.Air": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Layer.Ground": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Layer.High": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
  "Ass.Notify": {
   "assets": [],
   "children": [
@@ -893,8 +934,18 @@
  "GameplayCue.Ass.Hit": {
   "assets": [],
   "children": [
+   "GameplayCue.Ass.Hit.Burst",
    "GameplayCue.Ass.Hit.Impact"
   ],
+  "code": [],
+  "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "GameplayCue.Ass.Hit.Burst": {
+  "assets": [],
+  "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
   "plugin_name": null,
