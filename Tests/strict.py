@@ -233,6 +233,14 @@ def shot_during_punch():
                    3.5, enemies=[enemy(x=420.0)], player_x=-600.0)
 
 
+def immunity_ends():
+    """The target's projectile immunity ends while the player's fireball is inside its body: the shot, refused as it
+    reached the body, passes on without hitting (Ass 0.42 hit it as the immunity ended; 0.43 fixed it)."""
+    yield scenario("immunity_ends", learn(0.0, "DA_LearnFireball") + tap("Cast", 0.2)
+                   + [at(0.8, "remove_effect", actor_path="@dummy", effect_class_path=IMMUNE_TO_PROJECTILES)], 2.5, player_x=0.0,
+                   setup=[["apply_effect", {"actor_path": "@dummy", "effect_class_path": IMMUNE_TO_PROJECTILES}]])
+
+
 def scenarios():
     ar.DUMMY[0] = {"path": DUMMY_PATH}
     yield from player_moves()
@@ -243,6 +251,7 @@ def scenarios():
     yield scenario("fire_hands_punch", [at(0.0, "give_item", item_asset_path=ar.ITEMS + "DA_ItemFireHands")] + tap("Punch", 0.2), 6.0)
     yield from second_boss()
     yield from shot_during_punch()
+    yield from immunity_ends()
 
 
 def resolve(value, paths):
