@@ -142,6 +142,7 @@
     "bReplicateUsingRegisteredSubObjectList": false,
     "bReplicates": false,
     "componentTags": [],
+    "maxLedgeDrop": 2000,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
     "primaryComponentTick": {
@@ -8368,6 +8369,7 @@
     "bReplicateUsingRegisteredSubObjectList": false,
     "bReplicates": false,
     "componentTags": [],
+    "maxLedgeDrop": 2000,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
     "primaryComponentTick": {
@@ -11543,6 +11545,7 @@
     "bReplicateUsingRegisteredSubObjectList": false,
     "bReplicates": false,
     "componentTags": [],
+    "maxLedgeDrop": 2000,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
     "primaryComponentTick": {
@@ -14743,6 +14746,7 @@
     "bReplicateUsingRegisteredSubObjectList": false,
     "bReplicates": false,
     "componentTags": [],
+    "maxLedgeDrop": 2000,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
     "primaryComponentTick": {
@@ -26515,6 +26519,7 @@
     "bReplicateUsingRegisteredSubObjectList": false,
     "bReplicates": false,
     "componentTags": [],
+    "maxLedgeDrop": 2000,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
     "primaryComponentTick": {
