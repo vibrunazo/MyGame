@@ -224,6 +224,15 @@ def second_boss():
                        setup=[target_player("boss")])
 
 
+def shot_during_punch():
+    """The player's fireball lands on a far enemy while the window of a punch that reaches nobody is open; a kick is
+    pressed next. The kick cancels a punch only on a confirmed hit, so it starts only if the shot confirmed the punch. At
+    1020 cm the shot lands in the window's middle (at 960 before it opens, at 1040 on its last frame). It comes last,
+    after every scenario recorded before it."""
+    yield scenario("shot_during_punch", learn(0.0, "DA_LearnFireball") + tap("Cast", 0.2) + tap("Punch", 1.2) + tap("Kick", 1.75),
+                   3.5, enemies=[enemy(x=420.0)], player_x=-600.0)
+
+
 def scenarios():
     ar.DUMMY[0] = {"path": DUMMY_PATH}
     yield from player_moves()
@@ -233,6 +242,7 @@ def scenarios():
     yield from added()
     yield scenario("fire_hands_punch", [at(0.0, "give_item", item_asset_path=ar.ITEMS + "DA_ItemFireHands")] + tap("Punch", 0.2), 6.0)
     yield from second_boss()
+    yield from shot_during_punch()
 
 
 def resolve(value, paths):
