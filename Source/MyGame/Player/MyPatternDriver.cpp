@@ -73,15 +73,15 @@ void UMyPatternDriver::Announce(const FAssPatternEvent& Event, ACharacter* Self)
 	static const TCHAR* Kinds[] = { TEXT("Phase"), TEXT("Tactic"), TEXT("Combo"), TEXT("Command") };
 	const FString Why = Event.Reason == EAssPatternReason::None ? FString() : FString::Printf(TEXT(" [%s]"), *UEnum::GetDisplayValueAsText(Event.Reason).ToString());
 	if (Log.Num() >= 512) Log.RemoveAt(0, 64);
-	Log.Add(FString::Printf(TEXT("%.3f %s %s%s"), PatternTime(), Kinds[static_cast<int32>(Event.Kind)], *Event.Name.ToString(), *Why));
+	Log.Add(FString::Printf(TEXT("%.3f %s %s%s"), PatternTime(), Kinds[static_cast<int32>(Event.EventKind)], *Event.Name.ToString(), *Why));
 #endif
 	// A command begun (not one skipped or failed: those carry a reason); a combo or a phase cut ends what it was doing
-	if (Event.Kind == EAssPatternEventKind::Command && Event.Reason == EAssPatternReason::None)
+	if (Event.EventKind == EAssPatternEventKind::Command && Event.Reason == EAssPatternReason::None)
 	{
 		LastCommand = Event.Index;
 		LastCommandFrame = GFrameCounter;
 	}
-	else if (Event.Kind == EAssPatternEventKind::Combo && Event.Reason != EAssPatternReason::None)
+	else if (Event.EventKind == EAssPatternEventKind::Combo && Event.Reason != EAssPatternReason::None)
 	{
 		LastCommand = -1;
 	}
