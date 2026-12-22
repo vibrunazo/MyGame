@@ -399,6 +399,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -440,6 +444,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -3238,6 +3246,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -3279,6 +3291,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -6098,7 +6114,6 @@
     },
     "subobject": "SceneComponent"
    },
-   "mySphere": null,
    "netCullDistanceSquared": 225000000,
    "netDormancy": "DORM_Awake",
    "netPriority": 1,
@@ -6129,7 +6144,7 @@
    "primaryActorTick": {
     "bAllowTickOnDedicatedServer": true,
     "bCanEverTick": true,
-    "bStartWithTickEnabled": true,
+    "bStartWithTickEnabled": false,
     "bTickEvenWhenPaused": false,
     "endTickGroup": "TG_PrePhysics",
     "tickGroup": "TG_PrePhysics",
@@ -8605,6 +8620,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -8646,6 +8665,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -11797,6 +11820,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -11838,6 +11865,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -14949,6 +14980,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -14990,6 +15025,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -17800,6 +17839,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -17841,6 +17884,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -20663,6 +20710,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -20704,6 +20755,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -23526,6 +23581,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -23567,6 +23626,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },
@@ -26689,6 +26752,10 @@
      "baseValue": 0,
      "currentValue": 0
     },
+    "damageReduction": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
     "defense": {
      "baseValue": 1,
      "currentValue": 1
@@ -26730,6 +26797,10 @@
      "currentValue": 0
     },
     "intelligence": {
+     "baseValue": 0,
+     "currentValue": 0
+    },
+    "knockbackResistance": {
      "baseValue": 0,
      "currentValue": 0
     },

@@ -95,9 +95,19 @@
  "Ass.Damage": {
   "assets": [],
   "children": [
+   "Ass.Damage.IgnoresArmour",
    "Ass.Damage.Magic",
    "Ass.Damage.School"
   ],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Damage.IgnoresArmour": {
+  "assets": [],
+  "children": [],
   "code": [],
   "owner": null,
   "plugin_name": null,
@@ -210,10 +220,14 @@
    "Ass.Data.MoveSpeedDuration",
    "Ass.Data.NoControl",
    "Ass.Data.NoPawnBlock",
+   "Ass.Data.Parry",
+   "Ass.Data.ParryRadius",
+   "Ass.Data.ParrySpeed",
    "Ass.Data.PoiseRegenDelay",
    "Ass.Data.SchoolBonus",
    "Ass.Data.Stagger",
-   "Ass.Data.StunImmune"
+   "Ass.Data.StunImmune",
+   "Ass.Data.Taunt"
   ],
   "code": [],
   "owner": null,
@@ -413,6 +427,33 @@
   "source": "AssCore",
   "step": null
  },
+ "Ass.Data.Parry": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Data.ParryRadius": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Data.ParrySpeed": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
  "Ass.Data.PoiseRegenDelay": {
   "assets": [],
   "children": [],
@@ -445,6 +486,15 @@
    "/Game/Abilities/GE_StunImmune",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff"
   ],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Data.Taunt": {
+  "assets": [],
   "children": [],
   "code": [],
   "owner": null,
@@ -651,15 +701,18 @@
   "children": [
    "Ass.Status.Airborne",
    "Ass.Status.DamageImmune",
+   "Ass.Status.HealBlocked",
    "Ass.Status.HitStun",
    "Ass.Status.ImmuneProjectile",
    "Ass.Status.NoControl",
    "Ass.Status.NoMove",
    "Ass.Status.NoPawnBlock",
    "Ass.Status.NoTurn",
+   "Ass.Status.Parry",
    "Ass.Status.PoiseRegenDelay",
    "Ass.Status.Staggered",
    "Ass.Status.StunImmune",
+   "Ass.Status.Taunted",
    "Ass.Status.Unpushable"
   ],
   "code": [],
@@ -680,6 +733,15 @@
   "step": null
  },
  "Ass.Status.DamageImmune": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Status.HealBlocked": {
   "assets": [],
   "children": [],
   "code": [],
@@ -777,6 +839,15 @@
   "source": "AssCore",
   "step": null
  },
+ "Ass.Status.Parry": {
+  "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
  "Ass.Status.PoiseRegenDelay": {
   "assets": [],
   "children": [],
@@ -799,6 +870,15 @@
   "assets": [
    "/Game/Abilities/GE_StunImmune"
   ],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Status.Taunted": {
+  "assets": [],
   "children": [],
   "code": [],
   "owner": null,
@@ -935,7 +1015,8 @@
   "assets": [],
   "children": [
    "GameplayCue.Ass.Hit.Burst",
-   "GameplayCue.Ass.Hit.Impact"
+   "GameplayCue.Ass.Hit.Impact",
+   "GameplayCue.Ass.Hit.Parry"
   ],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
@@ -956,6 +1037,15 @@
   "assets": [
    "/Game/FX/Cues/GC_Hit_Impact"
   ],
+  "children": [],
+  "code": [],
+  "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "GameplayCue.Ass.Hit.Parry": {
+  "assets": [],
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
