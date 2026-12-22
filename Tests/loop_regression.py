@@ -21,6 +21,9 @@ Checks (each prints PASS/FAIL, the JSON keeps the states seen):
                 (AbilityStrategySystem 0.19; before it, the boss stood punching the air until hit)
   boss_enraged_punches  the boss enraged (its self effect after a mark) punches non-stop as it slowly chases, from
                 beyond 900 cm too (the user's design; before it, it only chased out there)
+  boss_leaves_wall    the boss pressed to its room's far wall, where the navmesh stops 88 cm short, walks out of it
+                (the project's nav search reaches 100 cm; at the engine's 50 it never walked again)
+  boss_leaves_pillar  the boss on top of a pillar, as an uppercut can throw it, walks off and chases on the floor (#50)
 """
 import json
 
@@ -167,6 +170,39 @@ def boss_chase_resumes(level):
             "enraged_moving": sum(v > 0 for _, v in enraged), "enraged_seen": seen}
 
 
+def boss_stranded(level):
+    """The first boss where a hit can leave it with no path to the player: pressed into its room's corner at the far
+    wall, then on top of the 4 m pillar beside it. Each time, every half second for 4 s: how much closer to the player
+    it is, its height, and its path following's status and speed."""
+    size = level["tile_size"]
+    boss = next(c for c in tool("list_characters") if c["class"] == "BP_Boss1_C")
+    path, (bx, by, bz) = boss["path"], boss["location"]
+    cx, cy = room_of([bx, by], size)[0] * size[0], room_of([bx, by], size)[1] * size[1]
+    at = lambda: next(c for c in tool("list_characters") if c["path"] == path)["location"]
+    for a, v in (("MaxHealth", 1000.0), ("Health", 1000.0), ("Defense", 1000.0)):
+        tool("set_player_attribute", attribute=a, value=v)
+    px, py = cx - size[0] / 2 + 250.0, cy - size[1] / 2 + 250.0  # the near corner across the room
+    pillar = floor_z(cx + 400.0, cy + 700.0, from_z=700.0)
+    out = {"pillar": round(pillar)}
+    # the walls' faces are 20 cm inside the tile's edge, and the boss's capsule 36 cm wide
+    for name, x, y, z in (("wall", cx + size[0] / 2 - 56.3, cy + size[1] / 2 - 56.4, floor_z(cx + size[0] / 2 - 56.3, cy + size[1] / 2 - 56.4)),
+                          ("pillar_top", cx + 400.0, cy + 700.0, pillar)):
+        tool("teleport_player", x=px, y=py, z=floor_z(px, py) + 100.0)
+        tool("teleport_actor", actor_path=path, x=x, y=y, z=z + 100.0)
+        tool("ai_target", actor_path=path, set_player=True)
+        before = ((x - px) ** 2 + (y - py) ** 2) ** 0.5
+        seen = []
+        for _ in range(8):
+            wait_game(0.5)
+            move, a = tool("ai_move", actor_path=path), at()
+            seen.append((round(before - ((a[0] - px) ** 2 + (a[1] - py) ** 2) ** 0.5), round(a[2]), move["status"], round(move["speed"])))
+        out[name] = {"closed_cm": seen[-1][0], "z": seen[-1][1], "seen": seen}
+    tool("ai_target", actor_path=path, clear=True)
+    tool("set_ai_enabled", actor_path=path, enabled=False, show_player=False)
+    tool("teleport_actor", actor_path=path, x=bx, y=by, z=bz)
+    return out
+
+
 def player_pos():
     return next(c["location"] for c in tool("list_characters") if c["team"] == 0)
 
@@ -189,6 +225,15 @@ def run_all():
     results["summon"] = summon
     check("summon_doored", summon["room"] and summon["summoned"] > 0 and summon["locked_on_entry"] and summon["held_by_summons"]
           and summon["open_after_summons"], summon)
+    # before the enraged check below: enraged, the punches' own steps carry it out of both places with no path at all
+    stranded = boss_stranded(floor1)
+    results["stranded"] = stranded
+    for place in ("wall", "pillar_top"):  # at its chase's own speed (300), not the enraged 60
+        stranded[place]["walked"] = stranded[place]["closed_cm"] > 200 and max(v for *_, v in stranded[place]["seen"]) > 200
+    check("boss_leaves_wall", stranded["wall"]["walked"], stranded["wall"])
+    check("boss_leaves_pillar", stranded["pillar"] > 300 and stranded["pillar_top"]["z"] < stranded["pillar"]
+          and stranded["pillar_top"]["walked"], stranded["pillar_top"])
+    tool("set_ai_enabled", actor_path=next(c["path"] for c in tool("list_characters") if c["class"] == "BP_Boss1_C"), enabled=True)
     chase = boss_chase_resumes(floor1)
     results["chase"] = chase
     check("boss_chase_resumes", chase["chasing"] and chase["stopped"] == "Idle" and chase["after"]["status"] == "Moving"
