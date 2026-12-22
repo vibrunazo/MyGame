@@ -134,6 +134,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -165,6 +166,71 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepLeft",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepRight",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe"
+    ]
+   ]
+  ]
+ },
+ "boss2_escape_hit": {
+  "ability": "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
+  "states": [
+   [
+    "running",
+    []
+   ],
+   [
+    "running+hit+window",
+    []
+   ],
+   [
+    "running+hit+ended",
+    []
+   ],
+   [
+    "after+ended",
+    [
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepLeft",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepRight",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe"
+    ]
+   ]
+  ]
+ },
+ "boss2_escape_miss": {
+  "ability": "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
+  "states": [
+   [
+    "running",
+    []
+   ],
+   [
+    "running+window",
+    []
+   ],
+   [
+    "running+ended",
+    []
+   ],
+   [
+    "after+ended",
+    [
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -196,6 +262,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -227,6 +294,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -258,6 +326,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -289,6 +358,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -312,6 +382,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -335,6 +406,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -358,6 +430,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -381,6 +454,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -400,6 +474,7 @@
     "running",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -412,6 +487,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -431,6 +507,7 @@
     "running",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -443,6 +520,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -462,6 +540,7 @@
     "running",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -474,6 +553,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -493,6 +573,7 @@
     "running",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -505,6 +586,7 @@
     "after",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -536,6 +618,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -567,6 +650,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -604,6 +688,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -638,6 +723,7 @@
     "after+ended",
     [
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+     "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
      "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
