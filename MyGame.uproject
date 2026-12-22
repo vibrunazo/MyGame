@@ -60,6 +60,6 @@
 	],
 	"AdditionalPluginDirectories": [
 		"../UnrealAgentTools/versions/0.29/Plugins",
-		"../Ass/versions/0.46/Plugins"
+		"../Ass/versions/0.47/Plugins"
 	]
 }
