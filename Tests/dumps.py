@@ -13,7 +13,7 @@ The `dumps` suite of `unreal-agent test` (`suite(ctx)`). Each part comes from th
   references  who refers to each ability, effect and montage
   callers     derived here: which Blueprint graphs name each UFUNCTION of what Step 1 moves
   tags        derived here: every gameplay tag, where it's declared, the assets that refer to it, and the C++ and
-              config lines that name it (the tag table of 3.11; who takes each tag is filled in by the plan's steps)
+              config lines that name it (the tag table of 3.11), with who keeps its family
 
 A part that differs is a problem: the content or how it reads changed. When the change is meant, record it again
 with `unreal-agent test --only dumps --accept dumps`, in a commit of its own.
@@ -116,7 +116,7 @@ def tag_table():
         family = next((f for f in sorted(FAMILY_OWNER, key=len, reverse=True) if tag == f or tag.startswith(f + ".")), None)
         rows[tag] = {"source": info.get("source"), "children": sorted(info.get("children") or []),
                      "assets": sorted(_package(p) for p in call_tool(TAGS, "FindReferencersByTag", {"tagName": tag}) or []),
-                     "code": source_lines(tag), "owner": FAMILY_OWNER.get(family), "plugin_name": None, "step": None}
+                     "code": source_lines(tag), "owner": FAMILY_OWNER.get(family)}
     return rows
 
 

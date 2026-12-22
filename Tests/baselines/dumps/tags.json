@@ -18,9 +18,7 @@
    "Config/DefaultGame.ini: ; Ass Step 11: MyGame's rules as data (today's, and nothing else); no primaries and nothing regenerates"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Anim": {
   "assets": [],
@@ -30,9 +28,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Anim.Hit": {
   "assets": [
@@ -44,9 +40,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Anim.Start": {
   "assets": [
@@ -58,9 +52,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Combo": {
   "assets": [],
@@ -70,27 +62,21 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Combo.CanCancel": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Combo.Weak": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage": {
   "assets": [],
@@ -101,27 +87,21 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.IgnoresArmour": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.Magic": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School": {
   "assets": [],
@@ -136,72 +116,56 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School.Arcane": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School.Fire": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School.Frost": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School.Holy": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School.Lightning": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School.Nature": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Damage.School.Shadow": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data": {
   "assets": [],
@@ -232,18 +196,14 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.AttackPower": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.CamShake": {
   "assets": [
@@ -275,45 +235,35 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Cooldown": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Cost": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Damage": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Heal": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.HitStun": {
   "assets": [
@@ -322,27 +272,21 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.ImmuneHits": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.ImmuneProjectile": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Knockback": {
   "assets": [
@@ -351,9 +295,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Launch": {
   "assets": [],
@@ -364,63 +306,49 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Launch.X": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Launch.Y": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Launch.Z": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.MoveSpeed": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.MoveSpeedDuration": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.NoControl": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.NoPawnBlock": {
   "assets": [
@@ -433,63 +361,49 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Parry": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.ParryRadius": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.ParrySpeed": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.PoiseRegenDelay": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.SchoolBonus": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Stagger": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.StunImmune": {
   "assets": [
@@ -499,18 +413,14 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Data.Taunt": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Event": {
   "assets": [],
@@ -519,18 +429,14 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Event.Staggered": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Layer": {
   "assets": [],
@@ -541,36 +447,28 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Layer.Air": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Layer.Ground": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Layer.High": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Notify": {
   "assets": [],
@@ -580,9 +478,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Notify.Hit": {
   "assets": [],
@@ -593,18 +489,14 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Notify.Hit.Connect": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Notify.Hit.End": {
   "assets": [
@@ -613,18 +505,14 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Notify.Hit.Start": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Notify.Projectile": {
   "assets": [],
@@ -633,9 +521,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Notify.Projectile.Cast": {
   "assets": [
@@ -646,9 +532,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.State": {
   "assets": [],
@@ -657,9 +541,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.State.Attacking": {
   "assets": [
@@ -702,9 +584,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status": {
   "assets": [],
@@ -728,9 +608,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.Airborne": {
   "assets": [
@@ -739,27 +617,21 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.DamageImmune": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.HealBlocked": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.HitStun": {
   "assets": [
@@ -795,18 +667,14 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.ImmuneHits": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.ImmuneProjectile": {
   "assets": [
@@ -815,18 +683,14 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.NoControl": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.NoMove": {
   "assets": [
@@ -837,54 +701,42 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.NoPawnBlock": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.NoTurn": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.Parry": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.PoiseRegenDelay": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.Staggered": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.StunImmune": {
   "assets": [
@@ -893,27 +745,21 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.Taunted": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Status.Unpushable": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Window": {
   "assets": [],
@@ -925,18 +771,14 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Window.End": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Window.Ghost": {
   "assets": [
@@ -950,27 +792,21 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Window.Immune": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "Ass.Window.Slow": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "EnhancedInput": {
   "assets": [],
@@ -982,9 +818,7 @@
    "Config/DefaultInput.ini: DefaultInputComponentClass=/Script/EnhancedInput.EnhancedInputComponent"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "EnhancedInput.Modes": {
   "assets": [],
@@ -993,18 +827,14 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "EnhancedInput.Modes.Default": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "GameplayCue": {
   "assets": [],
@@ -1016,9 +846,7 @@
   ],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.Ass": {
   "assets": [],
@@ -1027,9 +855,7 @@
   ],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "GameplayCue.Ass.Hit": {
   "assets": [],
@@ -1040,18 +866,14 @@
   ],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "GameplayCue.Ass.Hit.Burst": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "GameplayCue.Ass.Hit.Impact": {
   "assets": [
@@ -1060,27 +882,21 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "GameplayCue.Ass.Hit.Parry": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "AssCore",
-  "step": null
+  "source": "AssCore"
  },
  "GameplayCue.Test": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "GameplayAbilities",
-  "step": null
+  "source": "GameplayAbilities"
  },
  "GameplayCue.item": {
   "assets": [],
@@ -1093,9 +909,7 @@
   ],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.item.firehands": {
   "assets": [
@@ -1105,9 +919,7 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.item.horns": {
   "assets": [
@@ -1117,9 +929,7 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.item.redeyes": {
   "assets": [
@@ -1129,9 +939,7 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.item.turtle": {
   "assets": [
@@ -1141,9 +949,7 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.item.wingedboots": {
   "assets": [
@@ -1153,9 +959,7 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.status": {
   "assets": [],
@@ -1165,9 +969,7 @@
   ],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.status.onfire": {
   "assets": [
@@ -1177,9 +979,7 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "GameplayCue.status.stunimmune": {
   "assets": [
@@ -1189,36 +989,28 @@
   "children": [],
   "code": [],
   "owner": "the plugin's cues sit under GameplayCue.Ass. (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "Input.Gamepad": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "Input.MouseAndKeyboard": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "Input.Touch": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "InputMode": {
   "assets": [],
@@ -1228,27 +1020,21 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "InputMode.Game": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "InputMode.Menu": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "InputUserSettings": {
   "assets": [],
@@ -1258,9 +1044,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "InputUserSettings.FailureReasons": {
   "assets": [],
@@ -1272,45 +1056,35 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "InputUserSettings.FailureReasons.InvalidMappingName": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "InputUserSettings.FailureReasons.NoKeyProfile": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "InputUserSettings.FailureReasons.NoMappingRowFound": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "InputUserSettings.FailureReasons.NoMatchingMappings": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "InputUserSettings.Profiles": {
   "assets": [],
@@ -1319,18 +1093,14 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "InputUserSettings.Profiles.Default": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "EnhancedInput",
-  "step": null
+  "source": "EnhancedInput"
  },
  "Niagara": {
   "assets": [],
@@ -1339,9 +1109,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Niagara",
-  "step": null
+  "source": "Niagara"
  },
  "Niagara.ScalabilityProfile": {
   "assets": [],
@@ -1353,9 +1121,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Niagara",
-  "step": null
+  "source": "Niagara"
  },
  "Niagara.ScalabilityProfile.Critical": {
   "assets": [
@@ -1365,9 +1131,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Niagara",
-  "step": null
+  "source": "Niagara"
  },
  "Niagara.ScalabilityProfile.High": {
   "assets": [
@@ -1377,9 +1141,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Niagara",
-  "step": null
+  "source": "Niagara"
  },
  "Niagara.ScalabilityProfile.Low": {
   "assets": [
@@ -1389,9 +1151,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Niagara",
-  "step": null
+  "source": "Niagara"
  },
  "Niagara.ScalabilityProfile.Medium": {
   "assets": [
@@ -1401,9 +1161,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Niagara",
-  "step": null
+  "source": "Niagara"
  },
  "Platform": {
   "assets": [],
@@ -1412,9 +1170,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "Platform.Trait": {
   "assets": [],
@@ -1423,18 +1179,14 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "Platform.Trait.PlayInEditor": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "CommonUI",
-  "step": null
+  "source": "CommonUI"
  },
  "Test": {
   "assets": [],
@@ -1443,9 +1195,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Test.StateTree": {
   "assets": [],
@@ -1459,63 +1209,49 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Test.StateTree.Tag": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Test.StateTree.Tag2": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Test.StateTree.Tag3": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Test.StateTree.Tag4": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Test.StateTree.Tag5": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Test.StateTree.Tag6": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "Tests": {
   "assets": [],
@@ -1524,9 +1260,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "GameplayAbilities",
-  "step": null
+  "source": "GameplayAbilities"
  },
  "Tests.GenericTag": {
   "assets": [],
@@ -1536,27 +1270,21 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "GameplayAbilities",
-  "step": null
+  "source": "GameplayAbilities"
  },
  "Tests.GenericTag.One": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "GameplayAbilities",
-  "step": null
+  "source": "GameplayAbilities"
  },
  "Tests.GenericTag.Two": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "GameplayAbilities",
-  "step": null
+  "source": "GameplayAbilities"
  },
  "UI": {
   "assets": [],
@@ -1568,9 +1296,7 @@
    "Source/MyGame/MyBlueprintFunctionLibrary.h: UFUNCTION(BlueprintPure, Category = \"UI\")"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "UI.Action": {
   "assets": [],
@@ -1582,45 +1308,35 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "UI.Action.Cancel": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "UI.Action.Confirm": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "UI.Action.NextTab": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "UI.Action.PreviousTab": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "Native",
-  "step": null
+  "source": "Native"
  },
  "activate": {
   "assets": [
@@ -1639,9 +1355,7 @@
    "Config/DefaultGame.ini: AirAbilityTag=(TagName=\"activate.flyingattack\")"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "activate.cast": {
   "assets": [
@@ -1650,9 +1364,7 @@
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "activate.flyingattack": {
   "assets": [
@@ -1667,9 +1379,7 @@
    "Config/DefaultGame.ini: AirAbilityTag=(TagName=\"activate.flyingattack\")"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "activate.groundattack": {
   "assets": [
@@ -1700,9 +1410,7 @@
    "Config/DefaultGame.ini: GroundAbilityTag=(TagName=\"activate.groundattack\")"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "activate.kick": {
   "assets": [
@@ -1715,9 +1423,7 @@
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "activate.move": {
   "assets": [
@@ -1728,9 +1434,7 @@
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "activate.punch": {
   "assets": [
@@ -1753,9 +1457,7 @@
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "buff": {
   "assets": [],
@@ -1764,9 +1466,7 @@
   ],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "buff.firetouch": {
   "assets": [
@@ -1791,9 +1491,7 @@
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "combo": {
   "assets": [],
@@ -1802,9 +1500,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "combo.weak": {
   "assets": [
@@ -1826,9 +1522,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "cooldown": {
   "assets": [],
@@ -1837,9 +1531,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "cooldown.kickerkick": {
   "assets": [
@@ -1848,9 +1540,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data": {
   "assets": [],
@@ -1870,9 +1560,7 @@
    "Config/DefaultGame.ini: ; Ass Step 11: MyGame's rules as data (today's, and nothing else); no primaries and nothing regenerates"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.attack": {
   "assets": [
@@ -1883,9 +1571,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.attackspeed": {
   "assets": [
@@ -1898,9 +1584,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.attackspeed.duration": {
   "assets": [
@@ -1911,9 +1595,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.damage": {
   "assets": [
@@ -1929,9 +1611,7 @@
    "Source/MyGame/MyGameplayTags.cpp: UE_DEFINE_GAMEPLAY_TAG(Data_Damage, \"data.damage\");"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.defense": {
   "assets": [
@@ -1941,9 +1621,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.immune": {
   "assets": [],
@@ -1952,9 +1630,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.immune.proj": {
   "assets": [
@@ -1964,9 +1640,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.mana": {
   "assets": [
@@ -1977,18 +1651,14 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.noapply": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.nohit": {
   "assets": [
@@ -1997,9 +1667,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.rotspeed": {
   "assets": [
@@ -2012,9 +1680,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.rotspeed.duration": {
   "assets": [
@@ -2026,9 +1692,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.speed": {
   "assets": [
@@ -2065,9 +1729,7 @@
    "Source/MyGame/MyGameplayTags.cpp: UE_DEFINE_GAMEPLAY_TAG(Data_Speed, \"data.speed\");"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "data.speed.duration": {
   "assets": [
@@ -2097,9 +1759,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "event": {
   "assets": [],
@@ -2108,9 +1768,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "MyGame",
-  "step": null
+  "source": "MyGame"
  },
  "event.dash": {
   "assets": [
@@ -2123,9 +1781,7 @@
    "Source/MyGame/Player/MyCharacter.cpp: UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, MyGameplayTags::Event_Dash, FGameplayEventData());"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "MyGame",
-  "step": null
+  "source": "MyGame"
  },
  "fact": {
   "assets": [],
@@ -2134,9 +1790,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "MyGame",
-  "step": null
+  "source": "MyGame"
  },
  "fact.musicbox": {
   "assets": [
@@ -2149,9 +1803,7 @@
    "Source/MyGame/MyGameplayTags.cpp: UE_DEFINE_GAMEPLAY_TAG_COMMENT(Fact_MusicBox, \"fact.musicbox\", \"A floor's fact: how often the music box played there\");"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "MyGame",
-  "step": null
+  "source": "MyGame"
  },
  "input": {
   "assets": [],
@@ -2163,9 +1815,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "input.release": {
   "assets": [],
@@ -2177,9 +1827,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "input.release.0": {
   "assets": [],
@@ -2190,9 +1838,7 @@
    "Source/MyGame/Player/MyPlayerController.cpp: static const FGameplayTag ReleaseTags[] = { MyGameplayTags::Input_Release_0, MyGameplayTags::Input_Release_1,"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "input.release.1": {
   "assets": [
@@ -2205,9 +1851,7 @@
    "Source/MyGame/Player/MyPlayerController.cpp: static const FGameplayTag ReleaseTags[] = { MyGameplayTags::Input_Release_0, MyGameplayTags::Input_Release_1,"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "input.release.2": {
   "assets": [],
@@ -2218,9 +1862,7 @@
    "Source/MyGame/Player/MyPlayerController.cpp: MyGameplayTags::Input_Release_2, MyGameplayTags::Input_Release_3 };"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "input.release.3": {
   "assets": [],
@@ -2231,9 +1873,7 @@
    "Source/MyGame/Player/MyPlayerController.cpp: MyGameplayTags::Input_Release_2, MyGameplayTags::Input_Release_3 };"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "state": {
   "assets": [],
@@ -2244,9 +1884,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "state.combat": {
   "assets": [
@@ -2255,9 +1893,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "state.running": {
   "assets": [
@@ -2266,9 +1902,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "state.walking": {
   "assets": [
@@ -2277,9 +1911,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status": {
   "assets": [],
@@ -2289,9 +1921,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.buffedrange": {
   "assets": [
@@ -2306,9 +1936,7 @@
    "Source/MyGame/Player/MyAIController.cpp: PawnAbilitySystem->RegisterGameplayTagEvent(MyGameplayTags::Status_BuffedRange, EGameplayTagEventType::NewOrRemoved).Remove(BuffedRangeHandle);"
   ],
   "owner": null,
-  "plugin_name": null,
-  "source": "MyGame",
-  "step": null
+  "source": "MyGame"
  },
  "status.health": {
   "assets": [],
@@ -2327,27 +1955,21 @@
   ],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.10": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.20": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.25": {
   "assets": [
@@ -2360,9 +1982,7 @@
    "Source/MyGame/Player/MyCharacter.cpp: FGameplayTag HealthTag = MyGameplayTags::Status_Health_25;"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.30": {
   "assets": [],
@@ -2373,18 +1993,14 @@
    "Source/MyGame/Player/MyCharacter.cpp: FGameplayTag HealthTag = MyGameplayTags::Status_Health_30;"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.40": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.50": {
   "assets": [
@@ -2397,18 +2013,14 @@
    "Source/MyGame/Player/MyCharacter.cpp: FGameplayTag HealthTag = MyGameplayTags::Status_Health_50;"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.60": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.70": {
   "assets": [],
@@ -2419,9 +2031,7 @@
    "Source/MyGame/Player/MyCharacter.cpp: FGameplayTag HealthTag = MyGameplayTags::Status_Health_70;"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.75": {
   "assets": [
@@ -2434,27 +2044,21 @@
    "Source/MyGame/Player/MyCharacter.cpp: FGameplayTag HealthTag = MyGameplayTags::Status_Health_75;"
   ],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.80": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "status.health.90": {
   "assets": [],
   "children": [],
   "code": [],
   "owner": "MyGame (3.11)",
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window": {
   "assets": [],
@@ -2467,9 +2071,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window.ghost": {
   "assets": [
@@ -2479,9 +2081,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window.immune": {
   "assets": [
@@ -2491,9 +2091,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window.lunge": {
   "assets": [
@@ -2503,9 +2101,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window.shake": {
   "assets": [],
@@ -2515,9 +2111,7 @@
   ],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window.shake.1": {
   "assets": [
@@ -2529,9 +2123,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window.shake.2": {
   "assets": [
@@ -2543,9 +2135,7 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  },
  "window.slow": {
   "assets": [
@@ -2580,8 +2170,6 @@
   "children": [],
   "code": [],
   "owner": null,
-  "plugin_name": null,
-  "source": "DefaultGameplayTags.ini",
-  "step": null
+  "source": "DefaultGameplayTags.ini"
  }
 }
