@@ -120,7 +120,8 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   | Test functions | none | `GetTagsForTest`, `SetAttributeBaseForTest`, `InjectTestInput`, `GetInputModeForTest`, `SetUsingGamepadForTest`, `SeedRandomForTest` (the global random and the AI system's stream), `LiftAIBudgetsForTest` (EQS and sight time budgets), `GetAIRandomSeedForTest`, `ResetHitStunCountForTest`, `DescribePatternForTest` and `GetPatternLogForTest` (where an enemy's pattern is, and what it announced), `SeedEveryTickForTest` (a seeded timeline reseeds at every tick's start from the seed and the tick's number); in MyGameEditor, `StartCombatRecord`/`StopCombatRecord` (the strict recorder), `Get`/`SetPropertyTextForTest` and `SetEffectGrantedTagsForTest` (the deliberate breaks), `CheckPattern` (the plugin's checks of a pattern asset for the character that runs it): the C++ behind the editor-Python hooks (`set_player_attribute` is the tests' cheat) | editor only (`WITH_EDITOR`) |
 - **Replaying a bug:** dev builds show seed, floor, room, tile and build date top left; `-Seed=N -Floor=N -Room=N`
   start there (`Play.bat` passes them through), and the console command `GoToRoom N` moves the player in game.
-- **Straight to a boss:** `Play.bat -Floor=2 -Room=boss` (the second boss; `-Floor=1` the first), or in play the
+- **Straight to a boss:** `PlayBoss2.bat` (the second boss, past the menu), `Play.bat -Floor=2 -Room=boss` (from the
+  menu; `-Floor=1` the first), or in play the
   console's `GoToFloor 2`, then `GoToBoss`. A scripted run's `-Room=` takes the map first: `unreal-agent run "" --until
   <regex> -- /Game/Maps/LevelPersistent -Seed=6032 -Floor=2 -Room=boss` (from PowerShell: Git Bash rewrites the map's path).
 
