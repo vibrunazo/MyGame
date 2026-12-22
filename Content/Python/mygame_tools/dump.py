@@ -79,17 +79,16 @@ def _class_entry(path):
     """A Blueprint class's parent and flattened class defaults."""
     bp = _load(path)
     cls = bp.generated_class()
-    defaults = flatten(unreal.get_default_object(cls))
-    ui = defaults.get("abilityUIdata")
-    if isinstance(ui, dict) and isinstance(ui.get("icon"), dict):  # the brush's drawing settings are UI noise
-        ui["icon"] = {"resourceObject": ui["icon"].get("resourceObject")}
-    return {"asset_class": bp.get_class().get_name(), "parent": _parent(bp), "defaults": defaults}
+    return {"asset_class": bp.get_class().get_name(), "parent": _parent(bp), "defaults": flatten(unreal.get_default_object(cls))}
 
 
 def abilities():
-    a = _assets()
-    paths = [p for k in ("Blueprint", "GameplayAbilityBlueprint") for p in a.get(k, []) if p.split("/")[-1].startswith("GA_")]
-    return {p: _class_entry(p) for p in sorted(paths)}
+    """Every ability template's whole definition, as Ass's own JSON export writes it."""
+    paths = _assets().get("AssAbilityTemplate", [])
+    exported = json.loads(unreal.AssTemplateJson.export_templates([_load(p) for p in paths]))
+    if [e["Name"] for e in exported] != [p.split("/")[-1] for p in paths]:
+        raise RuntimeError("the export left out a template, or reordered them")
+    return {p: {"schema": e["SchemaVersion"], "definition": e["Definition"]} for p, e in zip(paths, exported)}
 
 
 def effects():

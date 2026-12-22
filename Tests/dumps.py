@@ -3,8 +3,8 @@
 The `dumps` suite of `unreal-agent test` (`suite(ctx)`). Each part comes from the MyGameTools hook dump_content
 (Content/Python/mygame_tools/dump.py) and must equal its file under Tests/baselines/dumps/:
 
-  abilities   every GA_*: its parent and flattened class defaults (the engine's fields too: tags, cost, cooldown,
-              triggers, instancing; MyGame's: montages, payload effects in order, HitPause, cancels)
+  abilities   every ability template (Ass's UAssAbilityTemplate): its whole definition, as the plugin's JSON export
+              writes it (steps, hits, payloads, cancels, dashes, triggers, cost, cooldown, tags, icon)
   effects     the 27 GE_*: duration, stacking, application rules, modifiers, executions and components
   actors      the character Blueprints (MaxStuns, StunImmuneCooldown, the hitbox class, each enemy's abilities), the
               AI controllers (ranges, the boss's event responses), the hitbox and the projectiles
