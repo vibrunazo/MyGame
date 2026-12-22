@@ -95,7 +95,7 @@ FPathFollowingRequestResult AMyAIController::MoveTo(const FAIMoveRequest& MoveRe
 bool AMyAIController::FindWayDown(const FVector& Goal, FVector& OutDirection) const
 {
 	constexpr float Reach = 500.f, Step = 50.f, Drop = 2000.f;
-	constexpr int32 Directions = 16;
+	constexpr int32 NumWays = 16;
 	const ACharacter* Me = GetPawn<ACharacter>();
 	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
 	const ANavigationData* NavData = Nav && Me ? Nav->GetNavDataForProps(Me->GetNavAgentPropertiesRef(), Me->GetActorLocation()) : nullptr;
@@ -115,10 +115,10 @@ bool AMyAIController::FindWayDown(const FVector& Goal, FVector& OutDirection) co
 	const FVector First = ToGoal.IsNearlyZero() ? Me->GetActorForwardVector().GetSafeNormal2D() : ToGoal;
 	for (float Out = Step; Out <= Reach; Out += Step)
 	{
-		for (int32 Index = 0; Index < Directions; ++Index)
+		for (int32 Index = 0; Index < NumWays; ++Index)
 		{
 			// The goal's way first, then the ways beside it, left and right in turn
-			const float Turn = (Index % 2 ? 1.f : -1.f) * ((Index + 1) / 2) * 360.f / Directions;
+			const float Turn = (Index % 2 ? 1.f : -1.f) * ((Index + 1) / 2) * 360.f / NumWays;
 			const FVector Way = First.RotateAngleAxis(Turn, FVector::UpVector);
 			const FVector Over = At + Way * Out;
 			FHitResult Floor;
