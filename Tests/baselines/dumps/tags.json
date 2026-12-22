@@ -213,6 +213,7 @@
    "Ass.Data.Damage",
    "Ass.Data.Heal",
    "Ass.Data.HitStun",
+   "Ass.Data.ImmuneHits",
    "Ass.Data.ImmuneProjectile",
    "Ass.Data.Knockback",
    "Ass.Data.Launch",
@@ -318,6 +319,15 @@
   "assets": [
    "/Game/Abilities/GE_StunImmune"
   ],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Data.ImmuneHits": {
+  "assets": [],
   "children": [],
   "code": [],
   "owner": null,
@@ -703,6 +713,7 @@
    "Ass.Status.DamageImmune",
    "Ass.Status.HealBlocked",
    "Ass.Status.HitStun",
+   "Ass.Status.ImmuneHits",
    "Ass.Status.ImmuneProjectile",
    "Ass.Status.NoControl",
    "Ass.Status.NoMove",
@@ -781,6 +792,15 @@
    "/Game/Blueprints/Chars/EMelee3/AT_EMelee3_DamageEnemy2",
    "/Game/Blueprints/Chars/EWizard/AT_EWizard_Cast1"
   ],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "plugin_name": null,
+  "source": "AssCore",
+  "step": null
+ },
+ "Ass.Status.ImmuneHits": {
+  "assets": [],
   "children": [],
   "code": [],
   "owner": null,
