@@ -5,7 +5,7 @@ The `dumps` suite of `unreal-agent test` (`suite(ctx)`). Each part comes from th
 
   abilities   every ability template (Ass's UAssAbilityTemplate): its whole definition, as the plugin's JSON export
               writes it (steps, hits, payloads, cancels, dashes, triggers, cost, cooldown, tags, icon)
-  effects     the 27 GE_*: duration, stacking, application rules, modifiers, executions and components
+  effects     every GE_*: duration, stacking, application rules, modifiers, executions and components
   actors      the character Blueprints (MaxStuns, StunImmuneCooldown, the hitbox class, each enemy's abilities), the
               AI controllers (ranges, the boss's event responses), the hitbox and the projectiles
   montages    each montage's length, sections, segments, notifies (Blueprint ones too) with their settings, curves

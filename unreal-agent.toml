@@ -52,7 +52,7 @@ run = "Tests/boss2.py:suite"       # the second boss: its pattern's phases, reac
 [[suite]]
 name = "dumps"
 kind = "pie"
-run = "Tests/dumps.py:suite"         # Step 0c's content dumps (abilities, effects, montages, AI, graphs, tags)
+run = "Tests/dumps.py:suite"         # Step 0c's content dumps (abilities, effects, montages, graphs, tags)
 timeout = 900
 
 [[suite]]
