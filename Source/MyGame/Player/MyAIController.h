@@ -80,6 +80,8 @@ public:
 	void SetPatternTarget(AActor* Target);
 	/** One step of the pattern, from the world's stepper. */
 	void StepPattern();
+	/** Whether it's walking off a ledge with no path to its target (LookForWayDown): its pattern rests meanwhile. */
+	bool IsGettingDown() const { return !WayDown.IsZero(); }
 
 	/**
 	 * Freezes the pattern or wakes it, as the tests stop and restart a tree's brain (a frozen dummy, an enemy woken):
@@ -113,11 +115,6 @@ protected:
 	virtual void OnPossess(APawn* InPawn) override;
 	virtual void OnUnPossess() override;
 
-public:
-	/** Every move's entry (the pattern's chases too). One asked from a ledge with no full path to its goal, the top of a
-	 *  pillar a hit threw the pawn onto, walks the pawn off it first (FindWayDown). */
-	virtual FPathFollowingRequestResult MoveTo(const FAIMoveRequest& MoveRequest, FNavPathSharedPtr* OutPath = nullptr) override;
-
 private:
 	UFUNCTION()
 	void OnTargetPerceived(AActor* Actor, FAIStimulus Stimulus);
@@ -130,6 +127,11 @@ private:
 	FDelegateHandle BuffedRangeHandle;
 	/** Starts the pattern once the pawn has begun play (its grants are given then), if it hasn't started. */
 	void EnsurePatternStarted();
+	/** Twice a second: a pawn with no full path to its target, on top of a pillar a hit threw it onto, starts walking off
+	 *  it (FindWayDown), whatever its pattern was doing: up there a strafe finds no point to go to, and a target right
+	 *  below counts as in reach. */
+	void LookForWayDown();
+	bool HasFullPath(const FVector& From, const FVector& Goal) const;
 	/** From where the pawn stands: the way to the nearest edge it can walk off to a lower floor with a full path to Goal.
 	 *  False when there's none (the goal is the one out of reach, or below is a pit). */
 	bool FindWayDown(const FVector& Goal, FVector& OutDirection) const;
@@ -138,6 +140,7 @@ private:
 	/** The way the pawn is walking off a ledge, zero when it isn't; when it gives up; and whether it has left the edge. */
 	FVector WayDown = FVector::ZeroVector;
 	double WayDownUntil = 0.0;
+	double NextLookDown = 0.0;
 	bool bLeftLedge = false;
 	/** The pattern's salt, given by the stepper at possession. */
 	int32 PatternSalt = 0;

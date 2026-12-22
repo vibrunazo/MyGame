@@ -24,6 +24,10 @@ Checks (each prints PASS/FAIL, the JSON keeps the states seen):
   boss_leaves_wall    the boss pressed to its room's far wall, where the navmesh stops 88 cm short, walks out of it
                 (the project's nav search reaches 100 cm; at the engine's 50 it never walked again)
   boss_leaves_pillar  the boss on top of a pillar, as an uppercut can throw it, walks off and chases on the floor (#50)
+  boss_leaves_pillar_swinging  put up there in the middle of its punches, the player right below: down within 2 s (in
+                reach as the pattern measures it, along the ground, it stayed 4 s punching the air when only a chase
+                looked for the way down)
+  boss2_leaves_pillar  the second boss up there, the player 4 m away: its circle and its walk in find no point to go to
 """
 import json
 
@@ -32,6 +36,7 @@ from mygame import floor_z, objects, tool, wait_game, wait_loaded, wait_until
 
 BOSS = "/Game/Blueprints/Chars/Boss1/BP_Boss1.BP_Boss1_C"
 SUMMON = "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSummon1"
+BOSS2 = "/Game/Blueprints/Chars/Boss2/BP_Boss2.BP_Boss2_C"
 SELF_BUFF = "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff"
 ALL_SLOTS = "0,1,2,3,10,11,12,20,21,22"  # EInput: the buttons and their Super and Ultra versions
 
@@ -126,6 +131,8 @@ def boss_chase_resumes(level):
     size = level["tile_size"]
     boss = next(c for c in tool("list_characters") if c["class"] == "BP_Boss1_C")
     path, (bx, by, bz) = boss["path"], boss["location"]
+    # boss_stranded left it frozen at home: woken only now, or it walks off before its home is read, and dies elsewhere
+    tool("set_ai_enabled", actor_path=path, enabled=True)
     cx, cy = room_of([bx, by], size)[0] * size[0], room_of([bx, by], size)[1] * size[1]
     for a, v in (("MaxHealth", 1000.0), ("Health", 1000.0), ("Defense", 1000.0)):
         tool("set_player_attribute", attribute=a, value=v)
@@ -173,7 +180,8 @@ def boss_chase_resumes(level):
 def boss_stranded(level):
     """The first boss where a hit can leave it with no path to the player: pressed into its room's corner at the far
     wall, then on top of the 4 m pillar beside it. Each time, every half second for 4 s: how much closer to the player
-    it is, its height, and its path following's status and speed."""
+    it is, its height, and its path following's status and speed. Then on the pillar in the middle of its punches, and
+    the second boss there: the seconds each takes to come down."""
     size = level["tile_size"]
     boss = next(c for c in tool("list_characters") if c["class"] == "BP_Boss1_C")
     path, (bx, by, bz) = boss["path"], boss["location"]
@@ -197,9 +205,41 @@ def boss_stranded(level):
             move, a = tool("ai_move", actor_path=path), at()
             seen.append((round(before - ((a[0] - px) ** 2 + (a[1] - py) ** 2) ** 0.5), round(a[2]), move["status"], round(move["speed"])))
         out[name] = {"closed_cm": seen[-1][0], "z": seen[-1][1], "seen": seen}
+    def lands(who, seconds=5.0):
+        """The seconds it takes to come down from the pillar, None if it doesn't."""
+        for i in range(int(seconds / 0.25)):
+            wait_game(0.25)
+            if next(c for c in tool("list_characters") if c["path"] == who)["location"][2] < pillar:
+                return (i + 1) * 0.25
+        return None
+
+    # in the middle of its punches: beside the player first, then up there with the player right below
+    x, y = cx + 400.0, cy + 700.0
+    tool("teleport_player", x=x - 200.0, y=y, z=floor_z(x - 200.0, y) + 100.0)
+    tool("teleport_actor", actor_path=path, x=x - 300.0, y=y, z=floor_z(x - 300.0, y) + 100.0)
+    try:
+        swing = wait_until(lambda: tool("character_state", actor_path=path)["montage"], timeout=6.0)
+    except Exception:
+        swing = None
+    tool("teleport_actor", actor_path=path, x=x, y=y, z=pillar + 100.0)
+    out["swinging"] = {"montage": swing, "down_s": lands(path)}
     tool("ai_target", actor_path=path, clear=True)
     tool("set_ai_enabled", actor_path=path, enabled=False, show_player=False)
+    # at a standstill first: put home on the run it slides on up to 20 cm, and its loot falls within reach of the flag
+    wait_game(0.5)
     tool("teleport_actor", actor_path=path, x=bx, y=by, z=bz)
+
+    # the second boss, a fresh one
+    tool("teleport_player", x=x - 300.0, y=y - 300.0, z=floor_z(x - 300.0, y - 300.0) + 100.0)
+    second = tool("spawn_enemy", class_path=BOSS2, x=x, y=y, z=pillar + 100.0, seed=1)["path"]
+    wait_game(0.3)
+    tool("set_ai_enabled", actor_path=second, enabled=True)
+    tool("ai_target", actor_path=second, set_player=True)
+    down = lands(second)
+    lines = tool("pattern_state", actor_path=second)["lines"]
+    wait_game(1.0)
+    out["boss2"] = {"down_s": down, "goes_on": tool("pattern_state", actor_path=second, log_from=lines)["log"][:4]}
+    tool("destroy_actor", actor_path=second)
     return out
 
 
@@ -233,7 +273,8 @@ def run_all():
     check("boss_leaves_wall", stranded["wall"]["walked"], stranded["wall"])
     check("boss_leaves_pillar", stranded["pillar"] > 300 and stranded["pillar_top"]["z"] < stranded["pillar"]
           and stranded["pillar_top"]["walked"], stranded["pillar_top"])
-    tool("set_ai_enabled", actor_path=next(c["path"] for c in tool("list_characters") if c["class"] == "BP_Boss1_C"), enabled=True)
+    check("boss_leaves_pillar_swinging", stranded["swinging"]["montage"] and (stranded["swinging"]["down_s"] or 99) <= 2.0, stranded["swinging"])
+    check("boss2_leaves_pillar", stranded["boss2"]["down_s"] and stranded["boss2"]["goes_on"], stranded["boss2"])
     chase = boss_chase_resumes(floor1)
     results["chase"] = chase
     check("boss_chase_resumes", chase["chasing"] and chase["stopped"] == "Idle" and chase["after"]["status"] == "Moving"
