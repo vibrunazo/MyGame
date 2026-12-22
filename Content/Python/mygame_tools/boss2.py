@@ -5,10 +5,11 @@ The fight is the first example of Terra Arcana's Docs/BossAIPlan.md ("Example fi
 moves and room: a hunter who mixes strings with quick sidesteps and shoots the player out of their attacks and their
 retreats; below 75% health his strings turn into wide sweeps; below 50% (or once the music box has played three times
 on his floor) he turns into a beast, with no gun, faster on his feet and in his swings, all claws and lunges. Each
-change starts with a charge-up that hits nothing and that a hit can stop. Its pattern is `patterns.boss2()`.
+change starts with a charge-up that hits nothing and that a hit can stop. Stunned again and again, he breaks out with a
+move of its own (Escape): the player's lesson is one combo, then out. Its pattern is `patterns.boss2()`.
 
-Its nine moves, each made from a template (BASES) with the changes listed in MOVES, so a fix to the borrowed
-definition can be carried over by building again. Two stand on the game's own animations; seven on the abilities of
+Its ten moves, each made from a template (BASES) with the changes listed in MOVES, so a fix to the borrowed
+definition can be carried over by building again. Two stand on the game's own animations; eight on the abilities of
 Ass's Mixamo set, imported into /Game/Abilities/Imported (MIGRATION.md):
 
   slot  move       made from                   what it is
@@ -20,6 +21,7 @@ Ass's Mixamo set, imported into /Game/Abilities/Imported (MIGRATION.md):
   46    PowerUp    Ass_Roar                    the charge-up of a phase change: it hits nothing, and a stun stops it
   47    Claw       Ass_ClawSwipe               the beast's swipes
   48    Lunge      Ass_Pounce                  the beast's pounce: a leap of LUNGE_DISTANCE onto its target, one hit
+  49    Escape     Ass_SpinSwing               the way out of a stun lock: a fast spin that starts in a stun, stun immune
 
 An imported ability brings the library's starting values. What this boss changes:
 - Its timing. The Mixamo animations take 2.5 to 5.4 s, so a move plays its own montage of the imported sequence
@@ -48,12 +50,16 @@ MAX_HEALTH = 500.0
 WALK_SPEED = 330.0
 # the beast's phase effect: its move speed and its attack speed, times these
 BEAST_SPEED, BEAST_ATTACK_SPEED = 1.35, 1.3
+# his stuns in a row (Ass.Status.StunsInARow, which his pattern reads: B2's escape) start over once he has been free of
+# stun this long. The player's three punches push him out of reach, and the step back in leaves him free for 0.7 to 1.3 s
+MAX_STUN_GAP = 1.25
 # how long a change of phase's charge-up takes (PowerUp's spans in CUTS add up to it)
 CHARGE_SECONDS = 1.6
 # the pounce's leap, the step the sweep takes into its swing (the swing alone reaches an arm's length), and the steps'
 # dash: how far, and (the steps) at what angle from its facing and how much faster than the imported dodge plays
 LUNGE_DISTANCE = 420.0
 SWEEP_DISTANCE = 160.0
+ESCAPE_DISTANCE = 80.0
 STEP_DISTANCE, STEP_ANGLE, STEP_SPEED = 150.0, 50.0, 1.3
 # his locomotion: the shared blend space's samples sit at the same speeds (its top, the sprint, at LOCO_SPRINT), and
 # the beast's run is the pose from LOCO_TOP up, which only the beast reaches (WALK_SPEED times BEAST_SPEED is 445);
@@ -61,7 +67,7 @@ STEP_DISTANCE, STEP_ANGLE, STEP_SPEED = 150.0, 50.0, 1.3
 LOCO = ("/Game/Anims/ABP_CharAnim", "/Game/Anims/BS_LocoStrafe1")
 LOCO_SPRINT, LOCO_TOP, LOCO_GRID = 400.0, 440.0, 40.0
 
-SLOTS = dict(Swipe=40, Heavy=41, Sweep=42, Shot=43, StepLeft=44, StepRight=45, PowerUp=46, Claw=47, Lunge=48)
+SLOTS = dict(Swipe=40, Heavy=41, Sweep=42, Shot=43, StepLeft=44, StepRight=45, PowerUp=46, Claw=47, Lunge=48, Escape=49)
 
 
 def _imported(name):
@@ -70,10 +76,10 @@ def _imported(name):
 
 BASES = dict(Swipe=f"{BOSS1}/AT_Boss1_BossPunches", Heavy=f"{ABILITIES}/AT_Abilities_Kick", Sweep=_imported("SpinSwing"),
              Shot=_imported("GunShot"), StepLeft=_imported("DodgeLeft"), StepRight=_imported("DodgeRight"), PowerUp=_imported("Roar"),
-             Claw=_imported("ClawSwipe"), Lunge=_imported("Pounce"))
+             Claw=_imported("ClawSwipe"), Lunge=_imported("Pounce"), Escape=_imported("SpinSwing"))
 # the game's move whose payload, sounds, identity tags and hit pause an imported move keeps
 RULES = dict(Sweep=f"{ABILITIES}/AT_Abilities_Tat", Shot=f"{ABILITIES}/AT_Abilities_Cast", Claw=f"{ABILITIES}/AT_Abilities_BasicPunches",
-             Lunge=f"{ABILITIES}/AT_Abilities_PunchRun")
+             Lunge=f"{ABILITIES}/AT_Abilities_PunchRun", Escape=f"{ABILITIES}/AT_Abilities_Tat")
 # A move's own montage: spans of its imported sequence (from, to, rate), in the sequence's seconds; None is its end. The
 # wind-up plays fast, the strike as animated, the recovery fast again. The charge-up is the roar's rearing back, its
 # thrust forward and the first of its hold, and stops there.
@@ -82,6 +88,7 @@ CUTS = dict(
     Lunge=[(0.0, 0.567, 2.0), (0.567, 1.75, 1.0), (1.75, None, 2.5)],   # take-off at 0.28 s, 0.95 s in the air, the slam
     Sweep=[(0.0, 0.8, 1.8), (0.8, 1.35, 1.0), (1.35, None, 2.5)],       # the swing from 0.49 to 0.86 s
     Shot=[(0.0, 1.1, 4.5), (1.1, 1.5, 1.0), (1.5, None, 2.0)],          # the shot 0.29 s in: it answers a punch
+    Escape=[(0.0, 0.8, 3.0), (0.8, 1.35, 1.0), (1.35, None, 2.0)],      # the sweep's swing, sooner: from 0.35 s
     PowerUp=[(0.5, 1.3, 2.0), (1.3, 1.9, 1.0), (1.9, 2.7, 4.0 / 3.0)],
 )
 PELLET = "/Game/Blueprints/Chars/BP_Projectile.BP_Projectile_C"
@@ -193,8 +200,23 @@ def _lunge(d):
     dash.update(distance=LUNGE_DISTANCE, angle=0.0, duration=cut_time("Lunge", 0.567 + dash["duration"]) - took_off)
 
 
+def _escape(d):
+    """The way out of a stun lock: it starts in a stun, no stun stops it until its swing is over, and it sends the player
+    flying. Its recovery is open: a player who got out of its way may hit him then."""
+    _hit(d, 12.0, 0.35, 2000.0, launch=(700.0, 300.0))
+    dash = dict(_definition(_imported("DodgeLeft"))["Definition"]["dashes"][0])
+    dash.update(distance=ESCAPE_DISTANCE, angle=0.0, duration=cut_time("Escape", 0.883))
+    d["dashes"] = [dash]
+    # not in a launch: he answers once he has landed
+    d["tags"]["blocked"]["gameplayTags"] = [dict(tagName="Ass.Status.Airborne")]
+    immune = next(e for e in _definition(f"{BOSS1}/AT_Boss1_BossSelfDebuff")["Definition"]["selfEffects"]
+                  if "GE_StunImmune" in e["effect"]["effectClass"])
+    immune["effect"]["magnitudes"][0]["magnitude"] = cut_time("Escape", 1.35)
+    d["selfEffects"] = d["selfEffects"] + [immune]
+
+
 MOVES = dict(Swipe=_swipe, Heavy=_heavy, Sweep=_sweep, Shot=_shot, StepLeft=_step(-STEP_ANGLE), StepRight=_step(STEP_ANGLE),
-             PowerUp=_power_up, Claw=_claw, Lunge=_lunge)
+             PowerUp=_power_up, Claw=_claw, Lunge=_lunge, Escape=_escape)
 
 
 def template_path(move):
@@ -497,6 +519,7 @@ def build_character():
     cdo.set_editor_property("abilities", grants)
     cdo.set_editor_property("ai_controller_class", unreal.load_class(None, f"{FOLDER}/BP_AIContBoss2.BP_AIContBoss2_C"))
     cdo.set_editor_property("max_health", MAX_HEALTH)
+    cdo.get_editor_property("combat").set_editor_property("max_stun_gap", MAX_STUN_GAP)
     # where his projectiles start: his gun hand as the shot fires, from the imported sequence's pose at that time
     fires = [unreal.AnimationLibrary.get_anim_notify_event_trigger_time(e)
              for e in unreal.AnimationLibrary.get_animation_notify_events(unreal.load_asset(f"{BASES['Shot']}_Montage"))

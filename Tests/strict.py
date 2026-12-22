@@ -61,7 +61,7 @@ ABILITY = {  # the templates the enemies' grants run (Ass Plan.md Step 4)
     "boss_summon": "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSummon1",
     "boss_debuff": "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
     **{f"boss2_{move.lower()}": f"/Game/Blueprints/Chars/Boss2/AT_Boss2_{move}"
-       for move in ("Swipe", "Heavy", "Sweep", "Shot", "StepLeft", "StepRight", "PowerUp", "Claw", "Lunge")},
+       for move in ("Swipe", "Heavy", "Sweep", "Shot", "StepLeft", "StepRight", "PowerUp", "Claw", "Lunge", "Escape")},
 }
 # timed effects a scenario can leave on the player; the next one starts without them (their end would fall at a time the
 # wall clock between scenarios decides)
@@ -211,11 +211,11 @@ def boss_room():
 
 
 BOSS2_MOVES = (("swipe", 2.0, 4.0), ("heavy", None, 2.2), ("sweep", None, 3.0), ("shot", None, 2.2), ("stepleft", None, 1.0),
-               ("stepright", None, 1.0), ("powerup", None, 3.0), ("claw", 1.3, 2.8), ("lunge", None, 2.8))
+               ("stepright", None, 1.0), ("powerup", None, 3.0), ("claw", 1.3, 2.8), ("lunge", None, 2.8), ("escape", None, 3.0))
 
 
 def second_boss():
-    """The second boss's nine moves, started directly against the player in the start room (its combos twice, for their
+    """The second boss's ten moves, started directly against the player in the start room (its combos twice, for their
     second montage). They come last, after every scenario recorded before the boss existed."""
     for move, twice, duration in BOSS2_MOVES:
         ability = f"boss2_{move}"

@@ -29,6 +29,9 @@ record's events. No baseline: asserts.
                     and the string goes on to its heavy (three swipes started, one heavy)
   beast_staggered   the player's punch lands as its first claw starts: that claw is lost and the other two follow
                     (three claws started, never a fourth)
+  breaks_out        four stuns in a row, 0.55 s apart, in each of his three phases: he starts his escape in the middle of the
+                    fourth stun, it ends that stun, a fifth hit during its swing stuns nobody, and it hits the player
+  one_combo_is_safe three stuns in a row, a pause longer than his gap, three more: he never uses his escape
   shoots_runner     the player backs off as the string's heavy starts and is still walking as the string ends: a shot
                     follows the string at once
   hunts_runner      the player walks away while the beast prowls: the prowl is cut for a lunge
@@ -61,7 +64,7 @@ BOSS = (0.0, -600.0)
 RADII = 36.0 + 36.0
 # the start room's inside, where the player is kept (the heavy sends it flying): x0, x1, y0, y1
 ROOM = (-600.0, 600.0, -900.0, 2900.0)
-MOVES = ("Swipe", "Heavy", "Sweep", "Shot", "Claw", "Lunge")  # the moves that hit (the charge-up, PowerUp, hits nothing)
+MOVES = ("Swipe", "Heavy", "Sweep", "Shot", "Claw", "Lunge", "Escape")  # the moves that hit (the charge-up, PowerUp, hits nothing)
 MUSIC_BOX = "fact.musicbox"
 CHARGE = 0.9  # a charge-up lasts at least this long: 1.6 s of animation (mygame_tools/boss2.py, CHARGE_SECONDS) less
               # its blend out, and the beast's faster swings shorten its own to about a second
@@ -135,6 +138,14 @@ def walk_away(record, t, until):
     dx, dy = player[2] - boss[2], player[3] - boss[3]
     d = math.hypot(dx, dy) or 1.0
     return [at(t, "move_input", forward=dx / d, right=dy / d), at(until, "move_input", forward=0.0, right=0.0)]
+
+
+def stuns(times):
+    """Hits on the boss at these times, whatever his distance: a punch's stun (0.35 s) and one point of damage, with no push. The
+    damage matters: a character flinches, which breaks its move, only once it has been damaged."""
+    hit = lambda t, effect, **values: at(t, "apply_effect", actor_path="@boss", effect_class_path=effect, set_by_caller=json.dumps(values))
+    return [h for t in times for h in (hit(t, "/Script/AssAttributes.AssHitDamageEffect", **{"Ass.Data.Damage": 1.0}),
+                                       hit(t, "/Script/AssCombat.AssHitStunEffect", **{"Ass.Data.HitStun": 0.35}))]
 
 
 def fight(name, gap, inputs, duration, base, player=None):
@@ -320,6 +331,26 @@ def run_all(base):
         print(f"    {combo} begins {begins}, punched {press:.3f}, struck {struck[:3]}, stunned {stunned[:3]}, its moves {in_combo}, cut {cuts}")
         whole = [m[1] for m in in_combo] == ([move, move, move, "Heavy"] if combo == "String" else [move, move, move])
         check(name, struck and stunned and not cuts and whole, dict(begins=begins, struck=struck[:2], stunned=stunned[:2], moves=in_combo, cuts=cuts))
+    # the way out of a stun lock, in each phase; and one combo, a pause and another, which never set it off
+    # (the hunter's stuns start before his first swipe lands, which would push the player away; the others' after the charge-up)
+    for phase, start, first in (("Hunter", [], 0.3), ("Long reach", health(0.5, 70), 4.0), ("Beast", health(0.5, 40), 4.0)):
+        times = [first + 0.55 * k for k in range(4)]
+        f = fight(f"breaks_out_{phase.split()[0].lower()}", 40.0, start + stuns(times + [times[-1] + 0.4]), times[-1] + 2.0, base)
+        events = f["record"]["events"]
+        begins = [m[0] for m in f["moves"] if m[1] == "Escape"]
+        tags = lambda tag, on: [round(e[1], 3) for e in events if e[2] == "tag" and e[3] == "boss" and e[4] == tag and (e[5] > 0) == on]
+        landed = [t for t in tags("Ass.Status.HitStun", True) if t >= first - 0.02]
+        lifted = [t for t in tags("Ass.Status.HitStun", False) if t >= times[-1]]
+        immune = [tags("Ass.Status.StunImmune", True), tags("Ass.Status.StunImmune", False)]
+        hurt = [h for h in f["hits"] if begins and begins[0] < h[0] < begins[0] + 0.8]
+        check(f"breaks_out ({phase})", names(f["log"]["phase"])[-1] == phase and len(begins) == 1 and times[-1] <= begins[0] <= times[-1] + 0.1
+              and len(landed) == 4 and lifted and lifted[0] < times[-1] + 0.2 and len(immune[0]) == 1 and len(immune[1]) == 1 and hurt,
+              dict(stunned=landed, begins=begins, lifted=lifted, immune=immune, hurt=hurt))
+    first = 1.0
+    times = [first + 0.55 * k for k in range(3)]
+    f = fight("one_combo_is_safe", 40.0, stuns(times + [t + times[-1] - first + 0.35 + 1.4 for t in times]), 8.0, base)
+    landed = [e[1] for e in f["record"]["events"] if e[2] == "tag" and e[3] == "boss" and e[4] == "Ass.Status.HitStun" and e[5] > 0]
+    check("one_combo_is_safe", len(landed) == 6 and not [m for m in f["moves"] if m[1] == "Escape"], dict(stunned=landed, moves=f["moves"]))
     # the retreats he punishes. Each runs twice, as it repeats: once to find the moment, then with the player walking
     # away from it. The hunter: the player backs off as the string's heavy starts (it commits, and misses), still
     # walking as the string ends: a shot follows it. The beast: the player walks off while it prowls: the prowl is cut

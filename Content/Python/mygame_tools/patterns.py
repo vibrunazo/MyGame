@@ -259,6 +259,7 @@ B2 = dict(
     runner=(220.0, 600.0),  # the shot that answers a retreat
     circle=260.0,      # the slow circle's radius
     claw=140.0,
+    escape=4,          # stuns in a row (boss2.py's MAX_STUN_GAP) that make him break out: one combo of three, and one more
     lunge=(220.0, 520.0),
     prowl=300.0,
 )
@@ -277,6 +278,9 @@ def boss2():
       either): his move is cut, he charges up (Transform: it hits nothing), and the beast's effect makes him faster on
       his feet and in his swings. No gun: claws, a pounce (also as a reaction when the player runs), a heavy with a long
       recovery that nothing cuts short (the opening), a prowl round the player, a rush over the last steps.
+    - In all three, stunned again and again (B2's escape: about 3 s of it), he breaks out in the middle of a stun: a spin that no
+      stun stops and that sends the player flying. Whatever the stun broke is dropped. A player who hits him with one
+      combo and gets out never sees it; one who sees it coming and gets away may hit his recovery.
     One hit from above 75% to below 50% goes straight to the beast: its phase comes first in the list."""
     from mygame_tools import boss2 as body
     b = _Builder()
@@ -318,7 +322,7 @@ def boss2():
                    Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1], TargetMotion="Retreating")], bReaction=True,
                    Cooldown=5.0)
     opening = b.combo("Heavy and recover", [use("Heavy", focus=False), wait(1.2, focus=False)], Conditions=within(B2["string"]),
-                      Weight=1.0, bReactionsMayCut=False)
+                      Weight=1.0, bReactionsMayCut=False, OnInterrupted="Abandon")  # stunned out of it, he chooses again
     prowl = b.combo("Prowl", [b.command("Strafe", Magnitude=B2["prowl"], Duration=1.5, Speed=1.0, Side="Random", bFocusTarget=True)],
                     Weight=1.0)
     # the last stretch on foot; from farther off it pounces (or prowls)
@@ -328,6 +332,12 @@ def boss2():
     # each change of phase: a charge-up that hits nothing, which no reaction of his cuts
     extend = b.combo("Extend", [use("PowerUp")], bReactionsMayCut=False)
     transform = b.combo("Transform", [use("PowerUp")], bReactionsMayCut=False)
+    # the way out of a stun lock, first in every tactic; made after the other combos, whose random picks are drawn by their index
+    locked = dict(Owner="Self", Tag=dict(TagName=_Name("Ass.Status.StunsInARow")), MinCount=B2["escape"], MaxCount=-1)
+    escape = b.combo("Break out", [use("Escape")], Conditions=[_trigger(Tags=[locked])], bReaction=True, bStartsInHitStun=True,
+                     bReactionsMayCut=False, Cooldown=3.0)
+    for tactic in b.tactics:
+        tactic["ComboIndices"].insert(0, escape)
     # the music box: this floor's fact (URunSubsystem), a second way into the beast
     music_box = dict(Owner="World", Tag=dict(TagName=_Name(MUSIC_BOX)), MinCount=MUSIC_BOX_TURNS, MaxCount=-1)
     hunter = b.phase("Hunter", [close, ranged])

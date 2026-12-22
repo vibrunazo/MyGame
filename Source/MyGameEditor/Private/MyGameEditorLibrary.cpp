@@ -12,7 +12,9 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/SkeletalMeshSocket.h"
 #include "Animation/Skeleton.h"
+#include "AssAbilityTemplate.h"
 #include "AssHitBox.h"
+#include "AssTags.h"
 #include "AssTokenArbiterComponent.h"
 #include "AssPatternCheck.h"
 #include "Player/MyCharacter.h"
@@ -304,6 +306,10 @@ TArray<FString> UMyGameEditorLibrary::CheckPattern(const UMyPatternAsset* Patter
 			if (Grant.SlotKey < 0 || Grant.Template.IsNull()) continue;
 			if (Facts.SlotHolds.Num() <= Grant.SlotKey) Facts.SlotHolds.SetNumZeroed(Grant.SlotKey + 1);
 			Facts.SlotHolds[Grant.SlotKey] = true;
+			// A reaction that starts in a hit stun can't start a move the stun blocks
+			const UAssAbilityTemplate* Template = Grant.Template.LoadSynchronous();
+			if (Facts.SlotBlockedInHitStun.Num() <= Grant.SlotKey) Facts.SlotBlockedInHitStun.SetNumZeroed(Grant.SlotKey + 1);
+			Facts.SlotBlockedInHitStun[Grant.SlotKey] = Template && Template->Definition.Tags.Blocked.HasTag(AssTags::Status_HitStun);
 		}
 	}
 	for (const TPair<FName, TSubclassOf<UGameplayEffect>>& Effect : Pattern->PhaseEffects)
