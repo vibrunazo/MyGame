@@ -11,9 +11,6 @@
 #include "AssAbilitySystemComponent.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
-#include "Components/CapsuleComponent.h"
-#include "NavigationSystem.h"
-#include "NavigationData.h"
 
 #include "Navigation/CrowdFollowingComponent.h"
 #include "Perception/AIPerceptionComponent.h"
@@ -43,6 +40,8 @@ AMyAIController::AMyAIController(const FObjectInitializer& ObjectInitializer)
 	PatternMover->bChaseArrives = false;
 	PatternMover->bFailWhenPinned = false;
 	PatternMover->bAcceptPartialPaths = true;
+	// Thrown on top of a pillar, with no path to its target from there, it steps off (#50)
+	PatternMover->MaxLedgeDrop = 2000.f;
 }
 
 ACharacter* AMyAIController::GetPatternTarget() const
@@ -61,89 +60,7 @@ void AMyAIController::StepPattern()
 {
 	if (!UsesPattern() || !PatternDriver || bPatternFrozen) return;
 	EnsurePatternStarted();
-	LookForWayDown();
 	PatternDriver->TickPattern();
-	WalkDown();
-}
-
-void AMyAIController::LookForWayDown()
-{
-	constexpr double LookEvery = 0.5, GiveUpSeconds = 4.0;
-	const double Now = GetWorld()->GetTimeSeconds();
-	if (IsGettingDown() || Now < NextLookDown) return;
-	NextLookDown = Now + LookEvery;
-	const ACharacter* Me = GetPawn<ACharacter>();
-	const ACharacter* Target = GetPatternTarget();
-	if (!Me || !Target || !Me->GetCharacterMovement()->IsMovingOnGround()) return;
-	const FVector Goal = Target->GetActorLocation();
-	if (HasFullPath(Me->GetNavAgentLocation(), Goal) || !FindWayDown(Goal, WayDown)) return;
-	StopMovement();
-	WayDownUntil = Now + GiveUpSeconds;
-	bLeftLedge = false;
-}
-
-bool AMyAIController::HasFullPath(const FVector& From, const FVector& Goal) const
-{
-	const UNavigationSystemV1* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
-	const ANavigationData* NavData = Nav && GetPawn() ? Nav->GetNavDataForProps(GetNavAgentPropertiesRef(), GetPawn()->GetActorLocation()) : nullptr;
-	if (!NavData) return false;
-	FPathFindingQuery Query(*this, *NavData, From, Goal);
-	Query.SetAllowPartialPaths(false);
-	return Nav->TestPathSync(Query);
-}
-
-bool AMyAIController::FindWayDown(const FVector& Goal, FVector& OutDirection) const
-{
-	constexpr float Reach = 500.f, Step = 50.f, Drop = 2000.f;
-	constexpr int32 NumWays = 16;
-	const ACharacter* Me = GetPawn<ACharacter>();
-	if (!Me) return false;
-
-	const UCapsuleComponent* Capsule = Me->GetCapsuleComponent();
-	const float StepUp = Me->GetCharacterMovement()->MaxStepHeight;
-	const float HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
-	const FVector At = Me->GetActorLocation();
-	const float Feet = At.Z - HalfHeight;
-	// The body without the height it steps over
-	const FCollisionShape Body = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius() * 0.9f, HalfHeight - StepUp * 0.5f);
-	const FVector Raised(0.f, 0.f, StepUp * 0.5f);
-	const FCollisionQueryParams Params(SCENE_QUERY_STAT(WayDown), false, Me);
-	const FCollisionObjectQueryParams Floors(ECC_WorldStatic);
-	const FVector ToGoal = (Goal - At).GetSafeNormal2D();
-	const FVector First = ToGoal.IsNearlyZero() ? Me->GetActorForwardVector().GetSafeNormal2D() : ToGoal;
-	for (float Out = Step; Out <= Reach; Out += Step)
-	{
-		for (int32 Index = 0; Index < NumWays; ++Index)
-		{
-			// The goal's way first, then the ways beside it, left and right in turn
-			const float Turn = (Index % 2 ? 1.f : -1.f) * ((Index + 1) / 2) * 360.f / NumWays;
-			const FVector Way = First.RotateAngleAxis(Turn, FVector::UpVector);
-			const FVector Over = At + Way * Out;
-			FHitResult Floor;
-			if (!GetWorld()->LineTraceSingleByObjectType(Floor, Over, Over - FVector(0.f, 0.f, Drop), Floors, Params)) continue;
-			if (Floor.ImpactPoint.Z > Feet - StepUp || Floor.ImpactNormal.Z < Me->GetCharacterMovement()->GetWalkableFloorZ()) continue;
-			if (GetWorld()->SweepTestByObjectType(At + Raised, Over + Raised, FQuat::Identity, Floors, Body, Params)) continue;
-			if (!HasFullPath(Floor.ImpactPoint, Goal)) continue;
-			OutDirection = Way;
-			return true;
-		}
-	}
-	return false;
-}
-
-void AMyAIController::WalkDown()
-{
-	if (!IsGettingDown()) return;
-	// By movement input, not path following: the crowd keeps its agents on the mesh, and turns them back at the edge
-	AMyCharacter* Me = GetPawn<AMyCharacter>();
-	const bool bFalling = Me && Me->GetCharacterMovement()->IsFalling();
-	bLeftLedge |= bFalling;
-	if (!Me || (bLeftLedge && !bFalling) || GetWorld()->GetTimeSeconds() > WayDownUntil)
-	{
-		WayDown = FVector::ZeroVector;
-		return;
-	}
-	if (!bFalling && Me->HasMoveControl()) Me->AddMovementInput(WayDown);
 }
 
 void AMyAIController::BeginPlay()
@@ -214,7 +131,7 @@ void AMyAIController::SetPatternRunning(bool bRunning)
 	{
 		// Frozen: it steps no more and stops moving, but keeps its state, and its health marks still settle
 		bPatternFrozen = true;
-		WayDown = FVector::ZeroVector;
+		if (PatternMover) PatternMover->StopWayDown();
 		StopMovement();
 		return;
 	}
@@ -252,7 +169,6 @@ void AMyAIController::OnBuffedRangeChanged(const FGameplayTag Tag, int32 Count)
 
 void AMyAIController::OnUnPossess()
 {
-	WayDown = FVector::ZeroVector;
 	if (PatternDriver) PatternDriver->StopPattern();
 	if (ACharacter* AsCharacter = GetPawn<ACharacter>(); AsCharacter && GetPathFollowingComponent())
 	{

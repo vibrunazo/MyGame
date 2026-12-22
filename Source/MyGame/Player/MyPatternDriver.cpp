@@ -37,16 +37,10 @@ bool UMyPatternDriver::CanMove(const ACharacter* Character) const
 	return !Char || Char->HasMoveControl();
 }
 
-ACharacter* UMyPatternDriver::GetTarget() const
-{
-	const AMyAIController* Controller = Cast<AMyAIController>(GetController());
-	return Controller && Controller->IsGettingDown() ? nullptr : Super::GetTarget();
-}
-
 bool UMyPatternDriver::IsFightOn() const
 {
 	// The tree idles with no target, and forgets a dead one
-	const ACharacter* Target = GetPatternTarget();
+	const ACharacter* Target = GetTarget();
 	return Target && !IsDown(Target);
 }
 
@@ -101,7 +95,7 @@ void UMyPatternDriver::SetFacing(EAssFacing Facing)
 	if (Facing == EAssFacing::Target)
 	{
 		// FocusPlayer: the controller looks at the target and the character turns with it
-		Controller->SetFocus(GetPatternTarget());
+		Controller->SetFocus(GetTarget());
 		Self->bUseControllerRotationYaw = true;
 		return;
 	}

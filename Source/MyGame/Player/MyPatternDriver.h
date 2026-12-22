@@ -17,7 +17,7 @@ class MYGAME_API UMyPatternDriver : public UAssPatternDriver
 
 public:
 	/** The target the pattern fights, or none before the enemy aggroes. */
-	ACharacter* GetPatternTarget() const { return Super::GetTarget(); }
+	ACharacter* GetPatternTarget() const { return GetTarget(); }
 
 	/** The command the pattern last began (its index in the definition's commands), or -1, and the frame it began in. */
 	int32 GetLastCommand() const { return LastCommand; }
@@ -31,9 +31,6 @@ public:
 
 protected:
 	void Announce(const FAssPatternEvent& Event, ACharacter* Self) override;
-	/** None while the enemy walks off a ledge (AMyAIController::IsGettingDown): the pattern rests as with nobody to fight,
-	 *  its held key and its token let go, and carries on once it has landed. */
-	ACharacter* GetTarget() const override;
 	float GetHealthFraction(const ACharacter* Character) const override;
 	bool IsStaggered(const ACharacter* Character) const override { return false; }
 	bool CanAct(const ACharacter* Character) const override;
