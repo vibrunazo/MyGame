@@ -4417,6 +4417,131 @@
    ],
    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
   },
+  "/Game/Blueprints/Chars/Boss2/AM_Boss2_Escape": {
+   "BlendIn": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.25,
+    "customCurve": null
+   },
+   "BlendOut": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.25,
+    "customCurve": null
+   },
+   "BlendOutTriggerTime": -1,
+   "RateScale": 1,
+   "SlotAnimTracks": [
+    {
+     "animTrack": {
+      "animSegments": [
+       {
+        "animEndTime": 0.800000011920929,
+        "animPlayRate": 3,
+        "animReference": "/Game/Abilities/Imported/Ass_Mixamo/Ass_SpinSwing.Ass_SpinSwing",
+        "animStartTime": 0,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0
+       },
+       {
+        "animEndTime": 1.350000023841858,
+        "animPlayRate": 1,
+        "animReference": "/Game/Abilities/Imported/Ass_Mixamo/Ass_SpinSwing.Ass_SpinSwing",
+        "animStartTime": 0.800000011920929,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0.2666666805744171
+       },
+       {
+        "animEndTime": 3.1666667461395264,
+        "animPlayRate": 2,
+        "animReference": "/Game/Abilities/Imported/Ass_Mixamo/Ass_SpinSwing.Ass_SpinSwing",
+        "animStartTime": 1.350000023841858,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0.8166667222976685
+       }
+      ]
+     },
+     "slotName": "DefaultSlot"
+    }
+   ],
+   "bEnableAutoBlendOut": true,
+   "curves": {},
+   "length": 1.725000023841858,
+   "notifies": [
+    {
+     "class": "/Script/AssCombat.AssHitboxNotifyState",
+     "end": 0.7166666686534882,
+     "name": "AssHitboxNotifyState",
+     "settings": {
+      "bShouldFireInEditor": true,
+      "hitCooldown": 0.10000000149011612,
+      "hitboxes": [
+       {
+        "bIsSphere": true,
+        "boneNames": [
+         "hand_r",
+         "lowerarm_r"
+        ],
+        "boxExtent": {
+         "x": 30,
+         "y": 30,
+         "z": 30
+        },
+        "hitboxTransform": {
+         "rotation": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+         },
+         "scale3D": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+         }
+        },
+        "sphereRadius": 45
+       }
+      ],
+      "notifyColor": {
+       "a": 1,
+       "b": 1,
+       "g": 0.7843137979507446,
+       "r": 0.7843137979507446
+      },
+      "notifyStateBehaviorFlags": 0,
+      "numHits": 1,
+      "payload": "None"
+     },
+     "start": 0.3499999940395355,
+     "track": 1
+    }
+   ],
+   "sections": [
+    {
+     "name": "Default",
+     "next": "Active",
+     "start": 0
+    },
+    {
+     "name": "Active",
+     "next": "Recovery",
+     "start": 0.3499999940395355
+    },
+    {
+     "name": "Recovery",
+     "next": "None",
+     "start": 0.7166666388511658
+    }
+   ],
+   "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+  },
   "/Game/Blueprints/Chars/Boss2/AM_Boss2_Lunge": {
    "BlendIn": {
     "blendOption": "HermiteCubic",

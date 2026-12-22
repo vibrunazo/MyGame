@@ -221,6 +221,7 @@
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
@@ -408,7 +409,8 @@
  "Ass.Data.StunImmune": {
   "assets": [
    "/Game/Abilities/GE_StunImmune",
-   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff"
+   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape"
   ],
   "children": [],
   "code": [],
@@ -569,6 +571,7 @@
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSummon1",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp",
@@ -603,6 +606,7 @@
    "Ass.Status.PoiseRegenDelay",
    "Ass.Status.Staggered",
    "Ass.Status.StunImmune",
+   "Ass.Status.StunsInARow",
    "Ass.Status.Taunted",
    "Ass.Status.Unpushable"
   ],
@@ -612,6 +616,7 @@
  },
  "Ass.Status.Airborne": {
   "assets": [
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
    "/Game/Blueprints/Chars/EWizard/AT_EWizard_Cast1"
   ],
   "children": [],
@@ -741,6 +746,15 @@
  "Ass.Status.StunImmune": {
   "assets": [
    "/Game/Abilities/GE_StunImmune"
+  ],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "source": "AssCore"
+ },
+ "Ass.Status.StunsInARow": {
+  "assets": [
+   "/Game/Blueprints/AI/Patterns/PA_Boss2"
   ],
   "children": [],
   "code": [],
@@ -1393,6 +1407,7 @@
    "/Game/Abilities/AT_Abilities_Upper",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot",
@@ -1417,6 +1432,7 @@
    "/Game/Abilities/AT_Abilities_Kick",
    "/Game/Abilities/AT_Abilities_Kkk",
    "/Game/Abilities/AT_Abilities_Tat",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Sweep"
   ],
