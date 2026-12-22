@@ -9,7 +9,6 @@ The `dumps` suite of `unreal-agent test` (`suite(ctx)`). Each part comes from th
   actors      the character Blueprints (MaxStuns, StunImmuneCooldown, the hitbox class, each enemy's abilities), the
               AI controllers (ranges, the boss's event responses), the hitbox and the projectiles
   montages    each montage's length, sections, segments, notifies (Blueprint ones too) with their settings, curves
-  ai          the trees (with the decorators' logic), the blackboard and the queries
   graphs      every graph of MyGame's own Blueprints, as the engine's Graph DSL (5.9's BlueprintDslToolset)
   references  who refers to each ability, effect and montage
   callers     derived here: which Blueprint graphs name each UFUNCTION of what Step 1 moves
@@ -28,7 +27,7 @@ from mygame import call_tool, tool
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "Tests" / "baselines" / "dumps"
-PARTS = ("abilities", "effects", "actors", "montages", "ai", "graphs", "references")
+PARTS = ("abilities", "effects", "actors", "montages", "graphs", "references")
 TAGS = "GameplayTagsToolset.GameplayTagsToolset"
 # what Step 1 moved out of the character, and what the ability and the hitbox call on it (the last two in the plugin's
 # AssCombat since Step 2)

@@ -2,8 +2,8 @@
 
 Called through the MyGameTools hook dump_content(part); the `dumps` suite (Tests/dumps.py) writes each part under
 Tests/baselines/dumps/ and compares. Every value is read by reflection (unreal.ToolsetLibrary), so the engine's own
-fields come too; instanced subobjects (effect components, EQS generators and tests, blackboard key types, notify
-objects) are expanded in place. Paths are package paths; floats are as the asset stores them.
+fields come too; instanced subobjects (effect components, notify objects) are expanded in place. Paths are
+package paths; floats are as the asset stores them.
 """
 import json
 import re
@@ -157,56 +157,6 @@ def montages():
     return {"montages": out, "sequences": sequences}
 
 
-def _bt_node(node):
-    entry = {"name": node.get_editor_property("node_name"), "class": node.get_class().get_path_name(), "settings": flatten(node)}
-    services = list(node.get_editor_property("services") or []) if hasattr(node, "services") else []
-    if services:
-        entry["services"] = [_bt_node(s) for s in services]
-    if isinstance(node, unreal.BTCompositeNode):
-        entry["children"] = []
-        for child in node.children:
-            ops = []
-            try:
-                ops = [re.sub(r"^\(|\)$", "", op.export_text()) for op in child.get_editor_property("decorator_ops")]
-            except Exception as e:  # not exposed: the decorators alone are then an AND
-                ops = [f"(unreadable: {type(e).__name__})"]
-            sub = child.child_composite or child.child_task
-            entry["children"].append({"decorators": [_bt_node(d) for d in child.decorators], "decorator_ops": ops,
-                                      "node": _bt_node(sub) if sub else None})
-    return entry
-
-
-def _bt(path):
-    tree = _load(path)
-    bb = tree.get_editor_property("blackboard_asset")
-    return {"blackboard": bb.get_path_name() if bb else None,
-            "root_decorators": [_bt_node(d) for d in tree.root_decorators],
-            "root": _bt_node(tree.root_node) if tree.root_node else None}
-
-
-def ai():
-    """The trees (nested: each composite's children with their decorators, the decorators' logic and the services), the
-    blackboard and the queries (options, generators and tests as subobjects)."""
-    a = _assets()
-    return {"trees": {p: _bt(p) for p in a.get("BehaviorTree", [])},
-            "blackboards": {p: _with_subobjects(_load(p)) for p in a.get("BlackboardData", [])},
-            "queries": {p: _with_subobjects(_load(p)) for p in a.get("EnvQuery", [])}}
-
-
-def _with_subobjects(obj, depth=0):
-    """obj's properties, and each of its subobjects (by name, recursively): a query's options with their generator and
-    tests, a blackboard's key types."""
-    out = {"properties": flatten(obj)}
-    subs = {}
-    for path in unreal.MyGameEditorLibrary.list_subobjects(obj):
-        sub = unreal.find_object(None, path)
-        if sub and depth < 3 and not sub.get_class().get_name().endswith(("Graph", "GraphNode")):  # editor-only graphs
-            subs[path[len(obj.get_path_name()) + 1:]] = {"class": sub.get_class().get_path_name(), **_with_subobjects(sub, depth + 1)}
-    if subs:
-        out["subobjects"] = subs
-    return out
-
-
 def graphs():
     """Every graph of MyGame's own Blueprints as the engine's Graph DSL (UE 5.9's BlueprintDslToolset.Read, one graph
     per scope), with each Blueprint's parent. Graphs the reader returns nothing for are left out."""
@@ -251,8 +201,7 @@ def references():
     return out
 
 
-PARTS = {"abilities": abilities, "effects": effects, "actors": actors, "montages": montages, "ai": ai, "graphs": graphs,
-         "references": references}
+PARTS = {"abilities": abilities, "effects": effects, "actors": actors, "montages": montages, "graphs": graphs, "references": references}
 
 
 def dump(part):

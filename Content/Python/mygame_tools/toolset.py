@@ -1190,7 +1190,7 @@ class MyGameTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
     def dump_content(part: str) -> str:
-        """One part of Step 0c's content dump (mygame_tools.dump): abilities, effects, actors, montages, ai, graphs or
+        """One part of Step 0c's content dump (mygame_tools.dump): abilities, effects, actors, montages, graphs or
         references. Reads assets only; PIE need not run.
 
         Args:
