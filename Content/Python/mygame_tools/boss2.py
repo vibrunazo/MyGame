@@ -203,7 +203,7 @@ def _lunge(d):
 def _escape(d):
     """The way out of a stun lock: it starts in a stun, no stun stops it until its swing is over, and it sends the player
     flying. Its recovery is open: a player who got out of its way may hit him then."""
-    _hit(d, 12.0, 0.35, 2000.0, launch=(700.0, 300.0))
+    _hit(d, 20.0, 0.35, 2000.0, launch=(700.0, 300.0))
     dash = dict(_definition(_imported("DodgeLeft"))["Definition"]["dashes"][0])
     dash.update(distance=ESCAPE_DISTANCE, angle=0.0, duration=cut_time("Escape", 0.883))
     d["dashes"] = [dash]
