@@ -4615,6 +4615,26 @@
      "track": 1
     },
     {
+     "class": "/Script/AssCombat.AssWindowNotifyState",
+     "end": 1.3998333513736725,
+     "name": "AssWindowNotifyState",
+     "settings": {
+      "bShouldFireInEditor": true,
+      "notifyColor": {
+       "a": 1,
+       "b": 1,
+       "g": 0.7843137979507446,
+       "r": 0.7843137979507446
+      },
+      "notifyStateBehaviorFlags": 0,
+      "window": {
+       "tagName": "Ass.Window.Immune"
+      }
+     },
+     "start": 0.28349998593330383,
+     "track": 1
+    },
+    {
      "class": "/Script/AssCombat.AssHitboxNotifyState",
      "end": 1.3998333662748337,
      "name": "AssHitboxNotifyState",

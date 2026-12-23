@@ -6054,6 +6054,25 @@
      },
      "startOffset": 0,
      "step": 0
+    },
+    {
+     "effect": {
+      "effectClass": "/Game/Abilities/GE_StunImmune.GE_StunImmune_C",
+      "magnitudes": [
+       {
+        "gameplayTag": {
+         "tagName": "Ass.Data.StunImmune"
+        },
+        "magnitude": -1
+       }
+      ]
+     },
+     "end": "Window",
+     "startEvent": {
+      "tagName": "Ass.Window.Immune"
+     },
+     "startOffset": 0,
+     "step": 0
     }
    ],
    "steps": [

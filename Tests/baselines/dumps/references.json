@@ -159,7 +159,8 @@
   "/Game/Blueprints/Chars/BP_Char",
   "/Game/Blueprints/Chars/BP_EnemyBase",
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
-  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape"
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
+  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
  ],
  "/Game/Abilities/GE_Walking": [
   "/Game/Blueprints/Chars/BP_Char",

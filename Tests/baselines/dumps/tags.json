@@ -410,7 +410,8 @@
   "assets": [
    "/Game/Abilities/GE_StunImmune",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
-   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape"
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
   ],
   "children": [],
   "code": [],
@@ -809,7 +810,10 @@
   "source": "AssCore"
  },
  "Ass.Window.Immune": {
-  "assets": [],
+  "assets": [
+   "/Game/Blueprints/Chars/Boss2/AM_Boss2_Lunge",
+   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge"
+  ],
   "children": [],
   "code": [],
   "owner": null,
