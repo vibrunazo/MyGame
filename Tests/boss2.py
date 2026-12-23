@@ -25,6 +25,9 @@ record's events. No baseline: asserts.
                     again within 3 s
   extend_stopped    the same for the charge-up to his long reach
   beast_pounces     the beast with the player 5 m off: it lunges
+  leap_goes_on      a stun 0.1 s into that leap, before the take-off, breaks it and he starts it over; one in the air
+                    stuns nobody, and the leap goes on to its hit window and ends when it would have; he is stun immune from the take-off until
+                    that window is over
   hunter_staggered  the player's punch lands as his first swipe starts: he starts that swipe again once he recovers,
                     and the string goes on to its heavy (three swipes started, one heavy)
   beast_staggered   the player's punch lands as its first claw starts: that claw is lost and the other two follow
@@ -310,6 +313,25 @@ def run_all(base):
     after = used[used.index("PowerUp") + 1:] if "PowerUp" in used else []
     check("beast_pounces", "Lunge" in after and "Shot" not in after and {"Pounce", "Hunt the runner"} & set(names(f["log"]["combo"])),
           dict(after=after, combos=names(f["log"]["combo"])))
+    # the same leap with a stun just as it starts, and with one in the air
+    begins = next((m[0] for m in f["moves"] if m[1] == "Lunge"), None)
+    if begins is None:
+        check("leap_goes_on", False, "no leap to stun")
+    else:
+        leap = {}
+        for when, inputs in (("alone", []), ("ground", stuns([begins + 0.1])), ("air", stuns([begins + 0.5]))):
+            events = (fight(f"leap_{when}", 500.0, health(0.2, 40) + inputs, begins + 3.0, base) if inputs else f)["record"]["events"]
+            mine = [e for e in events if e[3] == "boss" and begins - 0.005 <= e[1] <= begins + 2.5]
+            first = lambda kind, what, *rest: next((round(e[1] - begins, 3) for e in mine if e[2] == kind and what in e and all(r in e for r in rest)), None)
+            leap[when] = dict(stunned=first("tag", "Ass.Status.HitStun", 1), immune=first("tag", "Ass.Status.StunImmune", 1),
+                              open=first("tag", "Ass.Status.StunImmune", 0), hits=first("anim", "AssHitboxNotifyState", "begin"),
+                              hits_end=first("anim", "AssHitboxNotifyState", "end"), ends=first("ability", "ended"))
+        alone, ground, air = leap["alone"], leap["ground"], leap["air"]
+        same = lambda k: alone[k] is not None and air[k] is not None and abs(alone[k] - air[k]) < 0.02
+        check("leap_goes_on", ground["stunned"] is not None and ground["ends"] is not None and ground["ends"] < 0.15
+              and ground["immune"] is not None and ground["immune"] > alone["immune"] + 0.3
+              and air["stunned"] is None and all(same(k) for k in ("immune", "open", "hits", "ends"))
+              and 0.1 < alone["immune"] < 0.5 and abs(alone["open"] - alone["hits_end"]) < 0.05, leap)
     # a punch that lands in the middle of a string: the hunter starts the cut swipe again (his string is whole), the
     # beast loses the cut claw and goes on (a stagger costs it one swipe, not the string). Each scenario runs twice, as
     # it repeats: once to find when the string starts and where the two stand, then with the player turned to the boss

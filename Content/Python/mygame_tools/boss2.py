@@ -20,7 +20,8 @@ Ass's Mixamo set, imported into /Game/Abilities/Imported (MIGRATION.md):
   44/45 Step       Ass_DodgeLeft / Right       a quick step round its target, to its left or right
   46    PowerUp    Ass_Roar                    the charge-up of a phase change: it hits nothing, and a stun stops it
   47    Claw       Ass_ClawSwipe               the beast's swipes
-  48    Lunge      Ass_Pounce                  the beast's pounce: a leap of LUNGE_DISTANCE onto its target, one hit
+  48    Lunge      Ass_Pounce                  the beast's pounce: a leap of LUNGE_DISTANCE onto its target, one hit;
+                                               no stun stops it in the air
   49    Escape     Ass_SpinSwing               the way out of a stun lock: a fast spin that starts in a stun, stun immune
 
 An imported ability brings the library's starting values. What this boss changes:
@@ -91,6 +92,10 @@ CUTS = dict(
     Escape=[(0.0, 0.8, 3.0), (0.8, 1.35, 1.0), (1.35, None, 2.0)],      # the sweep's swing, sooner: from 0.35 s
     PowerUp=[(0.5, 1.3, 2.0), (1.3, 1.9, 1.0), (1.9, 2.7, 4.0 / 3.0)],
 )
+# a move no stun stops from this time of its sequence until its hit window is over (_stun_immune's window): the pounce from
+# its take-off. The leap is the animation's: his body stays on the floor, in reach of a punch, all the way
+IMMUNE_FROM = dict(Lunge=0.567)
+IMMUNE_WINDOW = "Ass.Window.Immune"
 PELLET = "/Game/Blueprints/Chars/BP_Projectile.BP_Projectile_C"
 # the shot: its pellets' yaw from the facing, how fast they fly and for how long (9 m)
 PELLET_ANGLES = (-20.0, -10.0, 0.0, 10.0, 20.0)
@@ -192,12 +197,24 @@ def _claw(d):
     _hit(d, 7.0, 0.25, 200.0)
 
 
+def _stun_immune(d, seconds=None):
+    """GE_StunImmune on him, with its red glow: for this long from the move's start, or, with none, for the move's
+    IMMUNE_WINDOW, which keeps the montage's pace when he attacks faster."""
+    immune = next(e for e in _definition(f"{BOSS1}/AT_Boss1_BossSelfDebuff")["Definition"]["selfEffects"]
+                  if "GE_StunImmune" in e["effect"]["effectClass"])
+    immune["effect"]["magnitudes"][0]["magnitude"] = -1.0 if seconds is None else seconds  # -1: until it's taken off
+    if seconds is None:
+        immune.update(end="Window", startEvent=dict(tagName=IMMUNE_WINDOW))
+    d["selfEffects"] = d["selfEffects"] + [immune]
+
+
 def _lunge(d):
     _hit(d, 14.0, 0.4, 600.0)
     dash = d["dashes"][0]
     # the leap covers LUNGE_DISTANCE straight ahead while the cut plays the animation's time in the air
     took_off = cut_time("Lunge", 0.567)
     dash.update(distance=LUNGE_DISTANCE, angle=0.0, duration=cut_time("Lunge", 0.567 + dash["duration"]) - took_off)
+    _stun_immune(d)
 
 
 def _escape(d):
@@ -209,10 +226,7 @@ def _escape(d):
     d["dashes"] = [dash]
     # not in a launch: he answers once he has landed
     d["tags"]["blocked"]["gameplayTags"] = [dict(tagName="Ass.Status.Airborne")]
-    immune = next(e for e in _definition(f"{BOSS1}/AT_Boss1_BossSelfDebuff")["Definition"]["selfEffects"]
-                  if "GE_StunImmune" in e["effect"]["effectClass"])
-    immune["effect"]["magnitudes"][0]["magnitude"] = cut_time("Escape", 1.35)
-    d["selfEffects"] = d["selfEffects"] + [immune]
+    _stun_immune(d, cut_time("Escape", 1.35))
 
 
 MOVES = dict(Swipe=_swipe, Heavy=_heavy, Sweep=_sweep, Shot=_shot, StepLeft=_step(-STEP_ANGLE), StepRight=_step(STEP_ANGLE),
@@ -298,6 +312,12 @@ def build_montages():
                 except Exception:  # noqa: BLE001  (a property of another notify class)
                     pass
             placed.append((was.get_class().get_name(), round(start, 3), round(end, 3)))
+        if move in IMMUNE_FROM:
+            start, tag = cut_time(move, IMMUNE_FROM[move]), unreal.GameplayTag()
+            tag.import_text(f'(TagName="{IMMUNE_WINDOW}")')
+            new = lib.add_animation_notify_state_event(montage, "Ass", start, window[1] - start, unreal.AssWindowNotifyState)
+            new.set_editor_property("window", tag)
+            placed.append((IMMUNE_WINDOW, round(start, 3), round(window[1], 3)))
         if window and not unreal.AssImportLibrary.set_montage_sections(montage, ["Default", "Active", "Recovery"], [0.0, window[0], window[1]]):
             raise RuntimeError(f"{path}: its sections weren't set")
         if move == "PowerUp" and abs(at - CHARGE_SECONDS) > 1e-3:
