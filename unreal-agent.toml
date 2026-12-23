@@ -50,6 +50,11 @@ kind = "pie"
 run = "Tests/boss2.py:suite"       # the second boss: its pattern's phases, reactions and moves, in play
 
 [[suite]]
+name = "boss2-intro"
+kind = "pie"
+run = "Tests/boss2_intro.py:suite" # the three enemies that introduce him, and their rooms before his on floor 2
+
+[[suite]]
 name = "dumps"
 kind = "pie"
 run = "Tests/dumps.py:suite"         # Step 0c's content dumps (abilities, effects, montages, graphs, tags)

@@ -49,6 +49,10 @@ CHARS = {
     "wizard": "/Game/Blueprints/Chars/EWizard/BP_EnemyWizard.BP_EnemyWizard_C",
     "boss": "/Game/Blueprints/Chars/Boss1/BP_Boss1.BP_Boss1_C",
     "boss2": "/Game/Blueprints/Chars/Boss2/BP_Boss2.BP_Boss2_C",
+    # the three that introduce the second boss: his own moves, so no scenario of theirs here (the boss2-intro suite plays them)
+    "gunner": "/Game/Blueprints/Chars/EGunner/BP_EnemyGunner.BP_EnemyGunner_C",
+    "leaper": "/Game/Blueprints/Chars/ELeaper/BP_EnemyLeaper.BP_EnemyLeaper_C",
+    "breaker": "/Game/Blueprints/Chars/EBreaker/BP_EnemyBreaker.BP_EnemyBreaker_C",
 }
 ABILITY = {  # the templates the enemies' grants run (Ass Plan.md Step 4)
     "enemy1": "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",

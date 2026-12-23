@@ -80,9 +80,10 @@ STEPS = []  # every step he took in a fight: [scenario, seconds, move, cm travel
 STEP = (150.0, 50.0)  # a step's dash (mygame_tools/boss2.py: STEP_DISTANCE, STEP_ANGLE)
 
 
-def facing(gap, **more):
-    """The scenario's places: the boss at BOSS facing the player, who stands `gap` cm from it (edge to edge), facing it."""
-    return dict(enemies=[enemy("boss", "boss2", x=BOSS[0], y=BOSS[1], yaw=90.0, **more)], player_x=BOSS[0], player_y=BOSS[1] + gap + RADII,
+def facing(gap, kind="boss2", **more):
+    """The scenario's places: the boss (or another enemy, `kind`) at BOSS facing the player, who stands `gap` cm from it
+    (edge to edge), facing it."""
+    return dict(enemies=[enemy("boss", kind, x=BOSS[0], y=BOSS[1], yaw=90.0, **more)], player_x=BOSS[0], player_y=BOSS[1] + gap + RADII,
                 player_yaw=-90.0)
 
 
@@ -151,12 +152,12 @@ def stuns(times):
                                        hit(t, "/Script/AssCombat.AssHitStunEffect", **{"Ass.Data.HitStun": 0.35}))]
 
 
-def fight(name, gap, inputs, duration, base, player=None):
-    """One scenario with the boss's AI on: its record, the moves it started and what its pattern announced, by kind
+def fight(name, gap, inputs, duration, base, player=None, kind="boss2"):
+    """One scenario with the boss's AI on (or that of another enemy, `kind`): its record, the moves it started and what its pattern announced, by kind
     ({"phase": [[seconds, name, why], ...], "tactic": ..., "combo": ..., "command": ...}; why is "" for an entry or a start)."""
     # the floor's facts start empty: an earlier scenario's music box isn't this one's
     setup = [["add_fact", {"tag": MUSIC_BOX, "count": 0, "clear": True}], target_player("boss")]
-    sc = scenario(name, wake() + inputs, duration, player=player, setup=setup, bounds=ROOM, **facing(gap))
+    sc = scenario(name, wake() + inputs, duration, player=player, setup=setup, bounds=ROOM, **facing(gap, kind))
     record, state = strict.run(sc, base, after=lambda paths: tool("pattern_state", actor_path=paths["boss"]))
     log = {"phase": [], "tactic": [], "combo": [], "command": []}
     for line in state["log"]:

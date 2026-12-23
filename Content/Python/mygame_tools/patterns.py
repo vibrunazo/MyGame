@@ -265,6 +265,50 @@ B2 = dict(
 )
 
 
+class _Boss2Moves(_Builder):
+    """A pattern on the second boss's moves (their slots): his own, and those of the enemies that introduce him, who
+    answer the player as he does."""
+    settings = dict(Seed=BOSS2_SEED, bCentreDistances=False, bCapZeroTimeFollowUpsOnly=False, bDrawsCarryOn=True)
+
+    def use(self, move, focus=True):
+        from mygame_tools import boss2 as body
+        return self.command("UseAbility", Index=body.SLOTS[move], bFocusTarget=focus)
+
+    def wait(self, seconds, focus=True):
+        return self.command("Wait", Duration=seconds, bFocusTarget=focus)
+
+    def chase(self, seconds):
+        return self.command("Chase", Duration=seconds, Speed=1.0, bEndsWhenConditionsFail=True, bFocusTarget=True)
+
+    @staticmethod
+    def within(reach, **more):
+        return [_trigger(MaxRange=reach, **more)]
+
+    @staticmethod
+    def beyond(reach, **more):
+        return [_trigger(MinRange=reach, **more)]
+
+    @staticmethod
+    def attacked():
+        """The player starts an attack within the parry's reach."""
+        attacking = dict(Owner="Target", Tag=dict(TagName=_Name("Ass.State.Attacking")), MinCount=1, MaxCount=-1)
+        return [_trigger(MaxRange=B2["parry"], Tags=[attacking])]
+
+    def circle(self, speed, side, conditions=()):
+        """Round the player for a second at the distance he's at, and a short stand between two rounds: also what he does
+        where he can't go round (a wall both ways), instead of trying again every frame."""
+        conditions = dict(Conditions=conditions) if conditions else {}
+        return (self.combo("Circle", [self.command("Strafe", Magnitude=0.0, Duration=1.0, Speed=speed, Side=side, bFocusTarget=True)], Cooldown=0.2,
+                           **conditions),
+                self.combo("Stand", [self.wait(0.3)], **conditions))
+
+    def break_out(self, *after):
+        """The way out of a stun lock: B2's escape stuns in a row, then the spin (and what follows it)."""
+        locked = dict(Owner="Self", Tag=dict(TagName=_Name("Ass.Status.StunsInARow")), MinCount=B2["escape"], MaxCount=-1)
+        return self.combo("Break out", [self.use("Escape"), *after], Conditions=[_trigger(Tags=[locked])], bReaction=True,
+                          bStartsInHitStun=True, bReactionsMayCut=False, Cooldown=3.0)
+
+
 def boss2():
     """The second boss's pattern: a hunter (Close and Ranged), his long reach below 75% health, the beast below 50%.
 
@@ -282,15 +326,8 @@ def boss2():
       stun stops and that sends the player flying. Whatever the stun broke is dropped. A player who hits him with one
       combo and gets out never sees it; one who sees it coming and gets away may hit his recovery.
     One hit from above 75% to below 50% goes straight to the beast: its phase comes first in the list."""
-    from mygame_tools import boss2 as body
-    b = _Builder()
-    b.settings = dict(Seed=BOSS2_SEED, bCentreDistances=False, bCapZeroTimeFollowUpsOnly=False, bDrawsCarryOn=True)
-    use = lambda move, focus=True: b.command("UseAbility", Index=body.SLOTS[move], bFocusTarget=focus)
-    wait = lambda seconds, focus=True: b.command("Wait", Duration=seconds, bFocusTarget=focus)
-    chase = lambda seconds: b.command("Chase", Duration=seconds, Speed=1.0, bEndsWhenConditionsFail=True, bFocusTarget=True)
-    within = lambda reach, **more: [_trigger(MaxRange=reach, **more)]
-    beyond = lambda reach, **more: [_trigger(MinRange=reach, **more)]
-    attacking = dict(Owner="Target", Tag=dict(TagName=_Name("Ass.State.Attacking")), MinCount=1, MaxCount=-1)
+    b = _Boss2Moves()
+    use, wait, chase, within, beyond = b.use, b.wait, b.chase, b.within, b.beyond
 
     # the hunter
     runner = b.combo("Shoot the runner", [use("Shot")],
@@ -303,8 +340,7 @@ def boss2():
                                 wait(0.3)], Weight=1.5)
     walk_in = b.combo("Walk in", [b.command("MoveToRange", Magnitude=B2["string"] - 40.0, Duration=1.5, Speed=1.0, bFocusTarget=True)],
                       Conditions=beyond(B2["string"]), Weight=3.0)
-    parry = b.combo("Shoot the attacker", [use("Shot")], Conditions=[_trigger(MaxRange=B2["parry"], Tags=[attacking])],
-                    bReaction=True, Cooldown=6.0)
+    parry = b.combo("Shoot the attacker", [use("Shot")], Conditions=b.attacked(), bReaction=True, Cooldown=6.0)
     shoot_and_close = b.combo("Shoot and close", [use("Shot"), chase(2.0)], Conditions=beyond(B2["string"]), Cooldown=8.0)
     pressure = b.combo("Pressure", [chase(3.0)], Conditions=beyond(B2["string"]))
     ranged = b.tactic("Ranged", [shoot_and_close, pressure], Conditions=beyond(B2["ranged"]), Selection="InOrder")
@@ -333,9 +369,7 @@ def boss2():
     extend = b.combo("Extend", [use("PowerUp")], bReactionsMayCut=False)
     transform = b.combo("Transform", [use("PowerUp")], bReactionsMayCut=False)
     # the way out of a stun lock, first in every tactic; made after the other combos, whose random picks are drawn by their index
-    locked = dict(Owner="Self", Tag=dict(TagName=_Name("Ass.Status.StunsInARow")), MinCount=B2["escape"], MaxCount=-1)
-    escape = b.combo("Break out", [use("Escape")], Conditions=[_trigger(Tags=[locked])], bReaction=True, bStartsInHitStun=True,
-                     bReactionsMayCut=False, Cooldown=3.0)
+    escape = b.break_out()
     for tactic in b.tactics:
         tactic["ComboIndices"].insert(0, escape)
     # the music box: this floor's fact (URunSubsystem), a second way into the beast
@@ -346,6 +380,53 @@ def boss2():
     long_reach = b.phase("Long reach", [close_long, ranged], Conditions=[_trigger(MaxHealthPercent=0.75)], FromPhases=[hunter],
                          EntryCombo=extend, bInterruptAbility=False)
     assert (hunter, beast, long_reach) == (0, 1, 2)
+    return b
+
+
+# The three enemies that introduce him (boss2_intro.py), one lesson each: one tactic, its first combo whose conditions hold.
+# After its move each stands open for a while, longer than he ever does
+
+def gunner():
+    """His shot: an attack within the parry's reach and a straight retreat are answered with it, as he answers them, and a
+    player who only waits is shot at too. After a shot of his own choosing he stands still; then he walks round, slowly."""
+    b = _Boss2Moves()
+    sees = dict(bRequiresLineOfSight=True)
+    parry = b.combo("Shoot the attacker", [b.use("Shot")], Conditions=b.attacked(), bReaction=True, Cooldown=4.0)
+    runner = b.combo("Shoot the runner", [b.use("Shot")], bReaction=True, Cooldown=4.0,
+                     Conditions=[_trigger(MinRange=B2["runner"][0], MaxRange=B2["runner"][1], TargetMotion="Retreating", **sees)])
+    shoot = b.combo("Shoot", [b.use("Shot"), b.wait(1.5)], Conditions=b.within(B2["ranged"], **sees), Cooldown=2.0)
+    circle, stand = b.circle(0.5, "Alternate", b.within(B2["ranged"], **sees))
+    find = b.combo("Find the player", [b.chase(0.5)])
+    b.phase("Gunner", [b.tactic("Gunner", [parry, runner, shoot, circle, stand, find], Selection="InOrder")])
+    return b
+
+
+def leaper():
+    """The beast's leap, in the beast's form: he prowls at leaping distance and leaps, again and again, and stands open
+    where he lands. From a player who stays on him he runs clear first; one who runs is leapt at."""
+    b = _Boss2Moves()
+    near, far = B2["lunge"]
+    hunt = b.combo("Hunt the runner", [b.use("Lunge"), b.wait(1.5)], bReaction=True, Cooldown=4.0,
+                   Conditions=[_trigger(MinRange=near, MaxRange=far, TargetMotion="Retreating")])
+    pounce = b.combo("Pounce", [b.use("Lunge"), b.wait(1.5)], Conditions=[_trigger(MinRange=near, MaxRange=far)], Cooldown=1.5)
+    rush = b.combo("Close in", [b.chase(1.0)], Conditions=b.beyond(far))
+    # a spot about a leap away, in sight, somewhere on the floor round the player: a circle that wide often runs into a wall
+    clear = b.combo("Get clear", [b.command("MoveToSpot", Duration=2.0, Speed=1.0, bFocusTarget=False, SpotBehind=0.0, SpotHalfExtent=400.0,
+                                            SpotSpacing=100.0, SpotDistanceWeight=1.0, SpotSightScore=1.0, SpotScoreRatio=0.8)],
+                    Conditions=b.within(near))
+    prowl, stand = b.circle(1.0, "Random")
+    b.phase("Beast", [b.tactic("Leaper", [hunt, pounce, rush, clear, prowl, stand], Selection="InOrder")], Effects=[_Name(BEAST_EFFECT)])
+    return b
+
+
+def breaker():
+    """His way out of a stun lock, on a slow swordsman who begs to be stun locked: he walks in, swipes twice and stands
+    open. One combo and away is safe; the fourth stun in a row brings the spin."""
+    b = _Boss2Moves()
+    escape = b.break_out(b.wait(1.0, focus=False))
+    string = b.combo("Swipes", [b.use("Swipe"), b.use("Swipe"), b.wait(1.2)], Conditions=b.within(B2["string"]))
+    walk_in = b.combo("Walk in", [b.chase(1.5)], Conditions=b.beyond(B2["string"]))
+    b.phase("Breaker", [b.tactic("Breaker", [escape, string, walk_in], Selection="InOrder")])
     return b
 
 
@@ -404,5 +485,6 @@ def write(name, b):
 
 
 def build():
-    """Writes the tree's pattern assets (the second boss's is boss2.build_pattern's); returns their paths."""
+    """Writes the tree's pattern assets (the second boss's is boss2.build_pattern's, his introductions'
+    boss2_intro.build_pattern's); returns their paths."""
     return [write(name, make()) for name, make in [(n, (lambda r=r: melee(*r))) for n, r in KINDS.items()] + [("PA_Boss", boss)]]

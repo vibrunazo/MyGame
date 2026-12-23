@@ -524,23 +524,21 @@ def build_controller():
     return path
 
 
-def build_character():
-    """BP_Boss2: Boss1's Blueprint with this boss's body, health, moves and controller."""
-    path = f"{FOLDER}/BP_Boss2"
-    _duplicate(f"{BOSS1}/BP_Boss1", path)
-    cdo = _cdo(path)
-    grants = []
-    for move, slot in SLOTS.items():
+def grants(moves):
+    """These moves of his as a character's abilities, on their slots."""
+    out = []
+    for move in moves:
         grant = unreal.AssAbilityGrant()
         grant.set_editor_property("template", unreal.load_asset(template_path(move)))
         grant.set_editor_property("level", 1)
-        grant.set_editor_property("slot_key", slot)
-        grants.append(grant)
-    cdo.set_editor_property("abilities", grants)
-    cdo.set_editor_property("ai_controller_class", unreal.load_class(None, f"{FOLDER}/BP_AIContBoss2.BP_AIContBoss2_C"))
-    cdo.set_editor_property("max_health", MAX_HEALTH)
-    cdo.get_editor_property("combat").set_editor_property("max_stun_gap", MAX_STUN_GAP)
-    # where his projectiles start: his gun hand as the shot fires, from the imported sequence's pose at that time
+        grant.set_editor_property("slot_key", SLOTS[move])
+        out.append(grant)
+    return out
+
+
+def muzzle(mesh, scale):
+    """Where a body's projectiles start (its Spawn Arrow): its gun hand as the shot fires, from the imported sequence's
+    pose at that time, for a mesh component of this scale."""
     fires = [unreal.AnimationLibrary.get_anim_notify_event_trigger_time(e)
              for e in unreal.AnimationLibrary.get_animation_notify_events(unreal.load_asset(f"{BASES['Shot']}_Montage"))
              if isinstance(e.get_editor_property("notify"), unreal.AssEventNotify)]
@@ -550,10 +548,20 @@ def build_character():
     frame = int(round(fires[0] * (unreal.AnimationLibrary.get_num_frames(sequence) / unreal.AnimationLibrary.get_sequence_length(sequence))))
     pose = unreal.AnimPoseExtensions.get_anim_pose_at_frame(sequence, frame, unreal.AnimPoseEvaluationOptions())
     hand = unreal.AnimPoseExtensions.get_bone_pose(pose, SHOT_BONE, unreal.AnimPoseSpaces.WORLD).translation
-    mesh = cdo.get_editor_property("mesh")
-    in_body = unreal.Transform(mesh.get_editor_property("relative_location"), mesh.get_editor_property("relative_rotation"), unreal.Vector(*MESH_SCALE))
-    muzzle = unreal.MathLibrary.transform_location(in_body, hand)
-    cdo.get_editor_property("spawn_arrow").set_editor_property("relative_location", muzzle)
+    in_body = unreal.Transform(mesh.get_editor_property("relative_location"), mesh.get_editor_property("relative_rotation"), unreal.Vector(*scale))
+    return unreal.MathLibrary.transform_location(in_body, hand)
+
+
+def build_character():
+    """BP_Boss2: Boss1's Blueprint with this boss's body, health, moves and controller."""
+    path = f"{FOLDER}/BP_Boss2"
+    _duplicate(f"{BOSS1}/BP_Boss1", path)
+    cdo = _cdo(path)
+    cdo.set_editor_property("abilities", grants(SLOTS))
+    cdo.set_editor_property("ai_controller_class", unreal.load_class(None, f"{FOLDER}/BP_AIContBoss2.BP_AIContBoss2_C"))
+    cdo.set_editor_property("max_health", MAX_HEALTH)
+    cdo.get_editor_property("combat").set_editor_property("max_stun_gap", MAX_STUN_GAP)
+    cdo.get_editor_property("spawn_arrow").set_editor_property("relative_location", muzzle(cdo.get_editor_property("mesh"), MESH_SCALE))
     cdo.set_editor_property("body_color", unreal.LinearColor(*BODY_COLOR, 1.0))
     # its slow circling is a walk (Boss1 has none)
     cdo.set_editor_property("walk_buff", unreal.load_class(None, f"{ABILITIES}/GE_Walking.GE_Walking_C"))
