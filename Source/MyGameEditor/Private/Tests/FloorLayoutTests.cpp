@@ -166,6 +166,58 @@ bool FFloorLayoutBossByFloorTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+// The tiles that introduce the second boss stand right before its room, in their order, on its first floor (2) and on no
+// other; every other tile, and every other floor, is as it is without them
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFloorLayoutBossIntroductionsTest, "MyGame.Layout.BossIntroductions", EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FFloorLayoutBossIntroductionsTest::RunTest(const FString& Parameters)
+{
+	TArray<UTileTemplate*> Plain = MakeCatalogue();
+	UTileTemplate* Second = MakeTemplate(ETileType::Boss, 9, true);
+	Second->BossNumber = 2;
+	Plain.Add(Second);
+	TArray<UTileTemplate*> Intros;
+	for (int32 i = 0; i < 3; i++)
+	{
+		UTileTemplate* Intro = MakeTemplate(ETileType::Enemies, 1, true);
+		Intro->IntroducesBoss = 2;
+		Intro->IntroOrder = i + 1;
+		Intros.Add(Intro);
+	}
+	// among the others in the catalogue, and not in their order: neither decides anything
+	TArray<UTileTemplate*> Catalogue = Plain;
+	Catalogue.Insert(Intros[2], 0);
+	Catalogue.Insert(Intros[0], 4);
+	Catalogue.Add(Intros[1]);
+	int32 Failures = 0;
+	auto Fail = [&](int32 Seed, int32 Floor, const TCHAR* What)
+	{
+		if (Failures++ < 20) AddError(FString::Printf(TEXT("seed %d, floor %d: %s"), Seed, Floor, What));
+	};
+	for (int32 Seed = 1; Seed <= 500; Seed++)
+	{
+		for (int32 Floor = 1; Floor <= 5; Floor++)
+		{
+			const int32 NumTiles = 5 + Floor, FirstIntro = NumTiles - 1 - Intros.Num();
+			const FFloorLayout With = Generate(Seed, NumTiles, Catalogue, Floor), Without = Generate(Seed, NumTiles, Plain, Floor);
+			if (With.Tiles.Num() != Without.Tiles.Num())
+			{
+				Fail(Seed, Floor, TEXT("another number of tiles"));
+				continue;
+			}
+			for (int32 i = 0; i < With.Tiles.Num(); i++)
+			{
+				const FPlannedTile& A = With.Tiles[i];
+				const FPlannedTile& B = Without.Tiles[i];
+				const bool bIntro = Floor == 2 && i >= FirstIntro && i < NumTiles - 1;
+				if (A.Coord != B.Coord || A.bMinibossReward != B.bMinibossReward) Fail(Seed, Floor, TEXT("the floor's shape or its reward room changed"));
+				if (A.Template != (bIntro ? Intros[i - FirstIntro] : B.Template.Get())) Fail(Seed, Floor, bIntro ? TEXT("an introduction isn't in its place") : TEXT("another tile changed"));
+			}
+		}
+	}
+	ReleaseCatalogue(Catalogue);
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFloorLayoutEmptyCatalogueTest, "MyGame.Layout.EmptyCatalogue", EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 bool FFloorLayoutEmptyCatalogueTest::RunTest(const FString& Parameters)
 {

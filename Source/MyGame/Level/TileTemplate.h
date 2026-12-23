@@ -36,6 +36,15 @@ public:
 	// first floor the lowest, the next floor the next, round again after the highest), so a new boss joins by its number
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (ClampMin = "1", EditCondition = "TileType == ETileType::Boss"))
 	int32 BossNumber = 1;
+
+	// An enemies tile that introduces a boss: that boss's number (0: an ordinary tile). It's never picked at random: on
+	// the first floor that ends in that boss, these tiles take the walk's last places before its room
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (ClampMin = "0", EditCondition = "TileType == ETileType::Enemies"))
+	int32 IntroducesBoss = 0;
+
+	// Which of a boss's introductions comes first: the lowest, the highest right before the boss
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (EditCondition = "IntroducesBoss > 0"))
+	int32 IntroOrder = 0;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere)
 	bool bIsWalled = false;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere)
