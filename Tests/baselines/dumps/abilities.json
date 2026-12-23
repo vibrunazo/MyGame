@@ -5421,7 +5421,7 @@
       "bEnabled": true,
       "bIgnoresArmour": false,
       "damageKind": "Physical",
-      "magnitude": 12,
+      "magnitude": 20,
       "scalingStat": {
        "attribute": "",
        "attributeName": "",
