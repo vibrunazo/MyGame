@@ -567,6 +567,7 @@
    "/Game/Abilities/Imported/Ass_Roar/Ass_Roar",
    "/Game/Abilities/Imported/Ass_SpinSwing/Ass_SpinSwing",
    "/Game/Blueprints/AI/Patterns/PA_Boss2",
+   "/Game/Blueprints/AI/Patterns/PA_Gunner",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
@@ -755,7 +756,8 @@
  },
  "Ass.Status.StunsInARow": {
   "assets": [
-   "/Game/Blueprints/AI/Patterns/PA_Boss2"
+   "/Game/Blueprints/AI/Patterns/PA_Boss2",
+   "/Game/Blueprints/AI/Patterns/PA_Breaker"
   ],
   "children": [],
   "code": [],

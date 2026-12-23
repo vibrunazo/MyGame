@@ -276,19 +276,22 @@
   "/Game/Blueprints/Chars/Boss2/BP_Boss2"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Escape": [
-  "/Game/Blueprints/Chars/Boss2/BP_Boss2"
+  "/Game/Blueprints/Chars/Boss2/BP_Boss2",
+  "/Game/Blueprints/Chars/EBreaker/BP_EnemyBreaker"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Heavy": [
   "/Game/Blueprints/Chars/Boss2/BP_Boss2"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Lunge": [
-  "/Game/Blueprints/Chars/Boss2/BP_Boss2"
+  "/Game/Blueprints/Chars/Boss2/BP_Boss2",
+  "/Game/Blueprints/Chars/ELeaper/BP_EnemyLeaper"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_PowerUp": [
   "/Game/Blueprints/Chars/Boss2/BP_Boss2"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Shot": [
-  "/Game/Blueprints/Chars/Boss2/BP_Boss2"
+  "/Game/Blueprints/Chars/Boss2/BP_Boss2",
+  "/Game/Blueprints/Chars/EGunner/BP_EnemyGunner"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_StepLeft": [
   "/Game/Blueprints/Chars/Boss2/BP_Boss2"
@@ -300,10 +303,12 @@
   "/Game/Blueprints/Chars/Boss2/BP_Boss2"
  ],
  "/Game/Blueprints/Chars/Boss2/AT_Boss2_Swipe": [
-  "/Game/Blueprints/Chars/Boss2/BP_Boss2"
+  "/Game/Blueprints/Chars/Boss2/BP_Boss2",
+  "/Game/Blueprints/Chars/EBreaker/BP_EnemyBreaker"
  ],
  "/Game/Blueprints/Chars/Boss2/GE_Boss2Beast": [
-  "/Game/Blueprints/AI/Patterns/PA_Boss2"
+  "/Game/Blueprints/AI/Patterns/PA_Boss2",
+  "/Game/Blueprints/AI/Patterns/PA_Leaper"
  ],
  "/Game/Blueprints/Chars/EKicker/AT_EKicker_KickerKick": [
   "/Game/Blueprints/Chars/EKicker/BP_EnemyKicker"
