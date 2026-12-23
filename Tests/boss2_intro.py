@@ -16,10 +16,11 @@ in the start room of seed 6032, the player in front of it, its AI on). No baseli
   breaker_breaks    four stuns in a row: the spin starts in the middle of the fourth, and it hits the player
   breaker_combo     three stuns, a pause and three more: no spin
   no_failed_moves   in all of the above, no command was skipped and no move failed
-  rooms (floor 2)   on two seeds, the three rooms are the last before the boss's, in order, each closed, with its one enemy in it
-  own_room (each)   in its room on floor 2, left to itself, it notices the player and uses its move, and no move of it fails
-  breaker_lives     there, the player holding on to him with punches: his health lasts until the spin
-  first_floor       floor 1 has none of the three
+  first_floor (each seed)  floor 1 has none of the three
+  rooms (each seed) on floor 2 the three rooms are the last before the boss's, in order, each closed, with its one enemy in it
+  own_room (each)   in its room on floor 2, with its own health, it notices the player and uses its move, and no move of it
+                    fails; the breaker with the player punching him: he lives long enough to break out
+  doors (each)      the doors are locked while it lives and open once it's dead
 """
 import json
 
@@ -158,6 +159,11 @@ def in_rooms(check):
         started = [rest for kind, rest in kinds if kind == "Combo" and "[" not in rest]
         wanted = {"Gunner": "Shoot", "Leaper": "Pounce", "Breaker": "Break out"}[name]
         check(f"own_room ({name})", wanted in started and not failed, dict(combos=started[:12], failed=failed[:4], health=now.get("health"), where=state["where"][:80]))
+        locked = [not door["open"] for door in tool("level_state")["doors"]]
+        tool("kill_character", actor_path=now["path"])
+        wait_game(2.0)
+        opened = [door["open"] for door in tool("level_state")["doors"]]
+        check(f"doors ({name})", locked and all(locked) and all(opened), dict(locked=locked, opened=opened))
 
 
 def suite(ctx):
