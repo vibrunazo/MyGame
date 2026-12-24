@@ -838,10 +838,10 @@
      "animTrack": {
       "animSegments": [
        {
-        "animEndTime": 0.46666666865348816,
-        "animPlayRate": 1,
-        "animReference": "/Game/Anims/Knockdown/KD_Fall.KD_Fall",
-        "animStartTime": 0,
+        "animEndTime": 0.6666669845581055,
+        "animPlayRate": 1.285714030265808,
+        "animReference": "/Game/Abilities/Imported/Ass_MixamoKnockdown/Ass_FlyingBackFall.Ass_FlyingBackFall",
+        "animStartTime": 0.06666699796915054,
         "cachedPlayLength": 0,
         "loopingCount": 1,
         "startPos": 0
@@ -6815,6 +6815,13 @@
    "notifies": [],
    "root_motion": false
   },
+  "/Game/Abilities/Imported/Ass_MixamoKnockdown/Ass_FlyingBackFall": {
+   "curves": {},
+   "frames": 91,
+   "length": 3.0333333015441895,
+   "notifies": [],
+   "root_motion": false
+  },
   "/Game/Anims/CastForward": {
    "curves": {},
    "frames": 101,
@@ -6840,13 +6847,6 @@
    "curves": {},
    "frames": 2752,
    "length": 1.4333332777023315,
-   "notifies": [],
-   "root_motion": false
-  },
-  "/Game/Anims/Knockdown/KD_Fall": {
-   "curves": {},
-   "frames": 14,
-   "length": 0.46666666865348816,
    "notifies": [],
    "root_motion": false
   },
