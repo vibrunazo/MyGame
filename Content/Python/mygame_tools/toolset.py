@@ -43,6 +43,12 @@ def _loose(char):
     return [part for part in parts if mesh and mesh.is_simulating_physics(part)]
 
 
+def _toes(char):
+    """The height of a character's lower toe joint in the world: under the floor's, a foot is in the floor."""
+    mesh = char.get_editor_property("mesh") if char else None
+    return round(min(mesh.get_socket_location(toe).z for toe in ("ball_l", "ball_r")), 1) if mesh else 0.0
+
+
 def _tl_start(world):
     """Starts an armed timeline: the seeds, the recorder and the clock, between two world ticks."""
     sp = _tl["spec"]
@@ -153,7 +159,7 @@ def _tl_tick(delta_seconds):
                                                 round(loc.x, 1), round(loc.y, 1), round(loc.z, 2),
                                                 bool(player.get_movement_component().is_falling())])
         for path in spec.get("watch", []):
-            # one row per frame per watched character, unrounded: [t, x, y, z, yaw, montage:section, health, loose limbs]
+            # one row per frame per watched character, unrounded: [t, x, y, z, yaw, montage:section, health, loose limbs, lower toe joint]
             c = _char(path)
             ca = c.get_editor_property("mesh").get_anim_instance() if c else None
             cm = ca.get_current_active_montage() if ca else None
@@ -161,7 +167,7 @@ def _tl_tick(delta_seconds):
             rec.setdefault("watch", {}).setdefault(path, []).append(
                 [now, l.x, l.y, l.z, c.get_actor_rotation().yaw if c else 0.0,
                  f"{cm.get_name()}:{ca.montage_get_current_section(cm)}" if cm else "",
-                 json.loads(MyGameTools.character_state(path))["health"] if c else 0.0, _loose(c)])
+                 json.loads(MyGameTools.character_state(path))["health"] if c else 0.0, _loose(c), _toes(c)])
         if now >= spec["duration"]:
             _tl["phase"], _tl["settle_from"] = "settle", now
     elif _tl["phase"] == "settle":

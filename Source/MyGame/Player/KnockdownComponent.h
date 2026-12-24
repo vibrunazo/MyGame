@@ -89,13 +89,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Knockdown, meta = (ClampMin = "0.0"))
 	float PressMemory = 0.25f;
 	/** The limbs that hang loose from the fall until it gets up (a move to get up with starts with none): each of these
-	 *  bones and all below it is moved by the physics, the rest of the body by the animation. Only for looks: a hit measures
-	 *  the capsule. */
+	 *  bones and all below it is moved by the physics, the rest of the body by the animation. The legs are loose from the
+	 *  hip: with the knees held by the animation, the lower legs can't give way to the floor and go through it. A hit
+	 *  measures the capsule, whatever the limbs do; but in the air it's the body that touches a pickup. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Knockdown|Loose limbs")
-	TArray<FName> LooseBones = { TEXT("upperarm_l"), TEXT("upperarm_r"), TEXT("calf_l"), TEXT("calf_r") };
-	/** The parts of a loose limb that keep the animation's angle to it: loose ankles roll the feet's toes into the floor. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Knockdown|Loose limbs")
-	TArray<FName> StiffBones = { TEXT("foot_l"), TEXT("foot_r") };
+	TArray<FName> LooseBones = { TEXT("upperarm_l"), TEXT("upperarm_r"), TEXT("thigh_l"), TEXT("thigh_r") };
 	/** How much of a loose limb's pose is the physics', the rest the animation's. 0: no limb hangs loose. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Knockdown|Loose limbs", meta = (ClampMin = "0.0", ClampMax = "1.0"))
 	float LooseWeight = 1.f;

@@ -215,7 +215,6 @@ void UKnockdownComponent::SetLoose(float Amount)
 		if (bStarts || bEnds) Mesh->SetAllBodiesBelowSimulatePhysics(Bone, bStarts, true);
 		Mesh->SetAllBodiesBelowPhysicsBlendWeight(Bone, Amount * LooseWeight, false, true);
 	}
-	for (const FName& Bone : StiffBones) Mesh->SetAllBodiesBelowPhysicsBlendWeight(Bone, 0.f, false, true);
 	if (bEnds) Mesh->SetCollisionEnabled(MeshCollision);
 }
 

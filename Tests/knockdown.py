@@ -5,8 +5,8 @@ Every enemy is a fresh one of its class, frozen; the scenario starts its moves. 
 Fall, Land (it lies in its last pose), then GetUp, Attack or Roll.
 
   enemy_knocked     the player's kick knocks an enemy down: it falls, lies there and stands up, its Poise full again
-  loose             from the fall until it gets up its arms and lower legs hang loose, moved by the physics, and nothing else of
-                    it; back on its feet nothing is; one that dies meanwhile goes limp all over; a move to get up with
+  loose             from the fall until it gets up its arms and legs hang loose, moved by the physics, and nothing else of it,
+                    and no foot goes into the floor; back on its feet nothing is; one that dies meanwhile goes limp all over; a move to get up with
                     starts with no loose limb, or its hits would come later in the frame than any other move's
   meter             an enemy's plain punches knock the player down on the fourth stun in a row, not before; back on his
                     feet he can be stunned again at once (no immunity)
@@ -91,7 +91,7 @@ def play(inputs, duration, *enemies):
 
 
 class Watched:
-    """A character's frames: [t, x, y, z, yaw, montage:section, health, bones the physics moves]."""
+    """A character's frames: [t, x, y, z, yaw, montage:section, health, bones the physics moves, the lower toe joint's height]."""
 
     def __init__(self, rows):
         self.rows = rows
@@ -126,6 +126,10 @@ class Watched:
         """The different sets of its body parts the physics moved between two times."""
         return sorted({tuple(r[7]) for r in self.rows if a <= r[0] <= b})
 
+    def toes(self, a, b):
+        """How far above the floor its lower toe joint stayed between two times (the lowest)."""
+        return round(min(r[8] for r in self.rows if a <= r[0] <= b) - floor_z(*SPOT), 1)
+
     def moved(self, a, b):
         p, q = self.row(a), self.row(b)
         return [round(q[1] - p[1]), round(q[2] - p[2])]
@@ -143,7 +147,7 @@ def knocked(check):
           dict(phases=e.phases, flew=flew, lost=e.lost(), after=[after["knockdown"], after["poise"]]))
 
     fall, up = e.span("Fall")[0], e.span("GetUp")[0]
-    seen = dict(before=e.loose(0, fall), down=e.loose(fall + 0.1, up - 0.02), after=e.loose(up + 0.2, 4.0))
+    seen = dict(before=e.loose(0, fall), down=e.loose(fall + 0.1, up - 0.02), after=e.loose(up + 0.2, 4.0), toes=e.toes(fall + 0.1, up - 0.02))
     tool("destroy_actor", actor_path=enemy)
     enemy = spawn(PUNCHER[0], x + 95, y, 180.0)
     setup()
@@ -152,7 +156,7 @@ def knocked(check):
     for path in set(tool("actors_of_class", class_path=PICKUP)) - items:  # its loot, which would heal the player later
         tool("destroy_actor", actor_path=path)
     seen["dead"] = e.loose(fall + 0.4, 2.0)
-    check("loose", seen["before"] == seen["after"] == [()] and seen["down"] == [LIMBS] and len(seen["dead"]) == 1 and {"pelvis", "head", *LIMBS} <= set(seen["dead"][0]), seen)
+    check("loose", seen["before"] == seen["after"] == [()] and seen["down"] == [LIMBS] and seen["toes"] >= 0 and len(seen["dead"]) == 1 and {"pelvis", "head", *LIMBS} <= set(seen["dead"][0]), seen)
 
     def punches(times, end):
         """The puncher hits him at each time, put back in reach before every punch."""
@@ -296,7 +300,7 @@ def limits(check):
 
 PLAIN = ["Fall", "Land", "GetUp"]
 PICKUP = "/Script/MyGame.Pickup"
-LIMBS = ("upperarm_l", "upperarm_r", "calf_l", "calf_r")
+LIMBS = ("thigh_l", "thigh_r", "upperarm_l", "upperarm_r", "calf_l", "calf_r")
 GROUPS = dict(knocked=knocked, floor=floor, rise=rise, limits=limits)
 
 
