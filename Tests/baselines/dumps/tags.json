@@ -218,6 +218,7 @@
    "/Game/Abilities/AT_Abilities_Upper",
    "/Game/Abilities/AT_Abilities_Voadora",
    "/Game/Abilities/GE_CamShake",
+   "/Game/Abilities/Knockdown/AT_Rise_Attack",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
    "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
@@ -442,9 +443,14 @@
   "source": "AssCore"
  },
  "Ass.Layer": {
-  "assets": [],
+  "assets": [
+   "/Game/Abilities/AT_Abilities_AirPunch",
+   "/Game/Abilities/AT_Abilities_Smash",
+   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1"
+  ],
   "children": [
    "Ass.Layer.Air",
+   "Ass.Layer.Down",
    "Ass.Layer.Ground",
    "Ass.Layer.High"
   ],
@@ -454,6 +460,16 @@
  },
  "Ass.Layer.Air": {
   "assets": [],
+  "children": [],
+  "code": [],
+  "owner": null,
+  "source": "AssCore"
+ },
+ "Ass.Layer.Down": {
+  "assets": [
+   "/Game/Abilities/Knockdown/AT_Rise_Attack",
+   "/Game/Abilities/Knockdown/AT_Rise_Roll"
+  ],
   "children": [],
   "code": [],
   "owner": null,
@@ -566,6 +582,8 @@
    "/Game/Abilities/Imported/Ass_Pounce/Ass_Pounce",
    "/Game/Abilities/Imported/Ass_Roar/Ass_Roar",
    "/Game/Abilities/Imported/Ass_SpinSwing/Ass_SpinSwing",
+   "/Game/Abilities/Knockdown/AT_Rise_Attack",
+   "/Game/Abilities/Knockdown/AT_Rise_Roll",
    "/Game/Blueprints/AI/Patterns/PA_Boss2",
    "/Game/Blueprints/AI/Patterns/PA_Gunner",
    "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",

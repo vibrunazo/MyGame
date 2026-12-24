@@ -120,7 +120,11 @@
       }
      },
      "layers": {
-      "gameplayTags": []
+      "gameplayTags": [
+       {
+        "tagName": "Ass.Layer"
+       }
+      ]
      },
      "name": "Hit",
      "poise": {
@@ -1085,9 +1089,9 @@
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,
@@ -1880,13 +1884,17 @@
       }
      },
      "layers": {
-      "gameplayTags": []
+      "gameplayTags": [
+       {
+        "tagName": "Ass.Layer"
+       }
+      ]
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,
@@ -2481,9 +2489,9 @@
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,
@@ -2733,9 +2741,9 @@
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,
@@ -4257,6 +4265,400 @@
   },
   "schema": 1
  },
+ "/Game/Abilities/Knockdown/AT_Rise_Attack": {
+  "definition": {
+   "abilityClass": "None",
+   "bRetrigger": true,
+   "bStartsCombat": true,
+   "cancel": {
+    "bCanCancelAfterHitboxEnds": false,
+    "bNeedsHitToCancel": false,
+    "bRefundUnfired": false,
+    "tagsICanCancel": {
+     "gameplayTags": []
+    }
+   },
+   "chain": {
+    "comboStartSection": "ComboStart",
+    "resetDelay": 2.200000047683716
+   },
+   "conditionalEffects": [],
+   "cooldown": {
+    "charges": 1,
+    "duration": 0,
+    "effectOverride": "None"
+   },
+   "cost": {
+    "amount": 0,
+    "effectOverride": "None"
+   },
+   "dashes": [
+    {
+     "angle": 0,
+     "bAlongControl": false,
+     "bAlongFacing": false,
+     "bStopAtEnd": false,
+     "bXYOverride": false,
+     "bZOverride": true,
+     "degrees": 0,
+     "distance": 195.89999389648438,
+     "duration": 0.8666999936103821,
+     "event": {
+      "tagName": "None"
+     },
+     "launchVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 260
+     },
+     "movement": "Launch",
+     "noControlTime": 0,
+     "step": 0
+    }
+   ],
+   "earlyEnd": {
+    "activeSection": "Active",
+    "bSkipToRecovery": false,
+    "deactivateTag": {
+     "tagName": "None"
+    },
+    "maxHits": 0,
+    "recoverySection": "Recovery"
+   },
+   "facing": {
+    "bAcquireNewTarget": false,
+    "bLockRotationToTarget": false,
+    "bResetTarget": false,
+    "bUpdateRotationFromController": true,
+    "targetLockObjectTypes": []
+   },
+   "feel": {
+    "hitPause": 0.11999999731779099,
+    "rootMotionScale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "hits": [],
+   "madeOn": {
+    "meshScale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    "radius": 36
+   },
+   "payloads": [
+    {
+     "damage": {
+      "bCanCrit": true,
+      "bEnabled": true,
+      "bIgnoresArmour": false,
+      "damageKind": "Physical",
+      "magnitude": 10,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      },
+      "school": {
+       "tagName": "None"
+      }
+     },
+     "effects": [
+      {
+       "effectClass": "/Game/Abilities/GE_CamShake.GE_CamShake_C",
+       "magnitudes": [
+        {
+         "gameplayTag": {
+          "tagName": "Ass.Data.CamShake"
+         },
+         "magnitude": 50
+        }
+       ]
+      }
+     ],
+     "heal": {
+      "amount": 0,
+      "bEnabled": false,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      }
+     },
+     "launch": {
+      "bEnabled": false,
+      "bHasNoControlTime": false,
+      "noControlTime": 0,
+      "velocity": {
+       "x": 180,
+       "y": 0,
+       "z": 800
+      }
+     },
+     "layers": {
+      "gameplayTags": []
+     },
+     "name": "Hit",
+     "poise": {
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
+     },
+     "push": {
+      "bEnabled": true,
+      "bHasTime": false,
+      "time": 0,
+      "vector": {
+       "x": 300,
+       "y": 0,
+       "z": 0
+      }
+     },
+     "stun": {
+      "bEnabled": true,
+      "bHasPower": false,
+      "bHasTime": true,
+      "bNeverStuns": false,
+      "power": 0,
+      "time": 0.3499999940395355
+     },
+     "threat": {
+      "flat": 0,
+      "perDamage": 1
+     }
+    }
+   ],
+   "presentation": {
+    "blockParticles": "/Game/FX/FX_ShieldImpact.FX_ShieldImpact",
+    "blockSound": "/Game/Audio/metal_05_Cue.metal_05_Cue",
+    "description": "Gets up from the floor and knocks down everyone around",
+    "displayName": "Rising Uppercut",
+    "hitParticles": "/Game/FX/FX_HitSpark.FX_HitSpark",
+    "hitSound": "/Game/Audio/punch01_Cue.punch01_Cue",
+    "icon": "None"
+   },
+   "selfEffects": [],
+   "steps": [
+    {
+     "bHoldMoveInCast": false,
+     "bHoldTurnInCast": false,
+     "castTime": 0,
+     "events": [],
+     "montage": "/Game/Abilities/Knockdown/AM_Knockdown_Attack.AM_Knockdown_Attack",
+     "recoveryTime": 0,
+     "speed": 1,
+     "splitEvent": {
+      "tagName": "None"
+     },
+     "startSection": "None",
+     "timing": "Animated"
+    }
+   ],
+   "summons": [],
+   "tags": {
+    "blocked": {
+     "gameplayTags": []
+    },
+    "blocks": {
+     "gameplayTags": []
+    },
+    "cancels": {
+     "gameplayTags": []
+    },
+    "identity": {
+     "gameplayTags": []
+    },
+    "ownedWhileActive": {
+     "gameplayTags": [
+      {
+       "tagName": "Ass.State.Attacking"
+      }
+     ]
+    },
+    "required": {
+     "gameplayTags": [
+      {
+       "tagName": "Ass.Layer.Down"
+      }
+     ]
+    }
+   },
+   "triggers": []
+  },
+  "schema": 1
+ },
+ "/Game/Abilities/Knockdown/AT_Rise_Roll": {
+  "definition": {
+   "abilityClass": "None",
+   "bRetrigger": false,
+   "bStartsCombat": false,
+   "cancel": {
+    "bCanCancelAfterHitboxEnds": false,
+    "bNeedsHitToCancel": false,
+    "bRefundUnfired": false,
+    "tagsICanCancel": {
+     "gameplayTags": [
+      {
+       "tagName": "Ass.State.Attacking"
+      }
+     ]
+    }
+   },
+   "chain": {
+    "comboStartSection": "None",
+    "resetDelay": 0
+   },
+   "conditionalEffects": [],
+   "cooldown": {
+    "charges": 1,
+    "duration": 0,
+    "effectOverride": "None"
+   },
+   "cost": {
+    "amount": 0,
+    "effectOverride": "None"
+   },
+   "dashes": [
+    {
+     "angle": 0,
+     "bAlongControl": false,
+     "bAlongFacing": false,
+     "bStopAtEnd": false,
+     "bXYOverride": false,
+     "bZOverride": false,
+     "degrees": 0,
+     "distance": 340,
+     "duration": 0.5,
+     "event": {
+      "tagName": "None"
+     },
+     "launchVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "movement": "Distance",
+     "noControlTime": 0,
+     "step": 0
+    }
+   ],
+   "earlyEnd": {
+    "activeSection": "None",
+    "bSkipToRecovery": false,
+    "deactivateTag": {
+     "tagName": "None"
+    },
+    "maxHits": 0,
+    "recoverySection": "None"
+   },
+   "facing": {
+    "bAcquireNewTarget": false,
+    "bLockRotationToTarget": false,
+    "bResetTarget": false,
+    "bUpdateRotationFromController": false,
+    "targetLockObjectTypes": []
+   },
+   "feel": {
+    "hitPause": 0,
+    "rootMotionScale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   },
+   "hits": [],
+   "madeOn": {
+    "meshScale": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    "radius": 36
+   },
+   "payloads": [],
+   "presentation": {
+    "blockParticles": "None",
+    "blockSound": "None",
+    "description": "Gets up from the floor rolling away",
+    "displayName": "Rising Roll",
+    "hitParticles": "None",
+    "hitSound": "None",
+    "icon": "None"
+   },
+   "selfEffects": [
+    {
+     "effect": {
+      "effectClass": "/Script/AssAttributes.AssMoveSpeedLockEffect",
+      "magnitudes": []
+     },
+     "end": "WithAbility",
+     "startEvent": {
+      "tagName": "None"
+     },
+     "startOffset": 0,
+     "step": 0
+    },
+    {
+     "effect": {
+      "effectClass": "/Script/AssCombat.AssTurnLockEffect",
+      "magnitudes": []
+     },
+     "end": "WithAbility",
+     "startEvent": {
+      "tagName": "None"
+     },
+     "startOffset": 0,
+     "step": 0
+    }
+   ],
+   "steps": [
+    {
+     "bHoldMoveInCast": false,
+     "bHoldTurnInCast": false,
+     "castTime": 0,
+     "events": [],
+     "montage": "/Game/Abilities/Knockdown/AM_Knockdown_Roll.AM_Knockdown_Roll",
+     "recoveryTime": 0,
+     "speed": 1,
+     "splitEvent": {
+      "tagName": "None"
+     },
+     "startSection": "None",
+     "timing": "Animated"
+    }
+   ],
+   "summons": [],
+   "tags": {
+    "blocked": {
+     "gameplayTags": []
+    },
+    "blocks": {
+     "gameplayTags": []
+    },
+    "cancels": {
+     "gameplayTags": []
+    },
+    "identity": {
+     "gameplayTags": []
+    },
+    "ownedWhileActive": {
+     "gameplayTags": []
+    },
+    "required": {
+     "gameplayTags": [
+      {
+       "tagName": "Ass.Layer.Down"
+      }
+     ]
+    }
+   },
+   "triggers": []
+  },
+  "schema": 1
+ },
  "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches": {
   "definition": {
    "abilityClass": "None",
@@ -4809,13 +5211,17 @@
       }
      },
      "layers": {
-      "gameplayTags": []
+      "gameplayTags": [
+       {
+        "tagName": "Ass.Layer"
+       }
+      ]
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,
@@ -5468,9 +5874,9 @@
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,
@@ -5735,9 +6141,9 @@
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,
@@ -7659,9 +8065,9 @@
      },
      "name": "Hit",
      "poise": {
-      "amount": 0,
-      "bEnabled": false,
-      "bHasAmount": false
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
      },
      "push": {
       "bEnabled": true,

@@ -57,6 +57,7 @@
   "/Game/Abilities/AT_Abilities_Tat",
   "/Game/Abilities/AT_Abilities_Upper",
   "/Game/Abilities/AT_Abilities_Voadora",
+  "/Game/Abilities/Knockdown/AT_Rise_Attack",
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossPunches",
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1",
   "/Game/Blueprints/Chars/Boss2/AT_Boss2_Claw",
@@ -155,7 +156,6 @@
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff"
  ],
  "/Game/Abilities/GE_StunImmune": [
-  "/Game/Abilities/DA_CombatRules",
   "/Game/Blueprints/Chars/BP_Char",
   "/Game/Blueprints/Chars/BP_EnemyBase",
   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff",
@@ -188,6 +188,30 @@
  ],
  "/Game/Abilities/Imported/Ass_SpinSwing/Ass_SpinSwing_Montage": [
   "/Game/Abilities/Imported/Ass_SpinSwing/Ass_SpinSwing"
+ ],
+ "/Game/Abilities/Knockdown/AM_Knockdown_Attack": [
+  "/Game/Abilities/Knockdown/AT_Rise_Attack"
+ ],
+ "/Game/Abilities/Knockdown/AM_Knockdown_Fall": [
+  "/Game/Blueprints/Chars/BP_Char",
+  "/Game/Blueprints/Chars/BP_EnemyBase"
+ ],
+ "/Game/Abilities/Knockdown/AM_Knockdown_GetUp": [
+  "/Game/Blueprints/Chars/BP_Char",
+  "/Game/Blueprints/Chars/BP_EnemyBase"
+ ],
+ "/Game/Abilities/Knockdown/AM_Knockdown_Land": [
+  "/Game/Blueprints/Chars/BP_Char",
+  "/Game/Blueprints/Chars/BP_EnemyBase"
+ ],
+ "/Game/Abilities/Knockdown/AM_Knockdown_Roll": [
+  "/Game/Abilities/Knockdown/AT_Rise_Roll"
+ ],
+ "/Game/Abilities/Knockdown/AT_Rise_Attack": [
+  "/Game/Blueprints/Chars/BP_Char"
+ ],
+ "/Game/Abilities/Knockdown/AT_Rise_Roll": [
+  "/Game/Blueprints/Chars/BP_Char"
  ],
  "/Game/Anims/AirPunch_Montage": [
   "/Game/Abilities/AT_Abilities_AirPunch"

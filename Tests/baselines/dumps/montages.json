@@ -580,6 +580,422 @@
    ],
    "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
   },
+  "/Game/Abilities/Knockdown/AM_Knockdown_Attack": {
+   "BlendIn": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.05999999865889549,
+    "customCurve": null
+   },
+   "BlendOut": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.15000000596046448,
+    "customCurve": null
+   },
+   "BlendOutTriggerTime": -1,
+   "RateScale": 1,
+   "SlotAnimTracks": [
+    {
+     "animTrack": {
+      "animSegments": [
+       {
+        "animEndTime": 0.4000000059604645,
+        "animPlayRate": 2,
+        "animReference": "/Game/Anims/Knockdown/KD_Uppercut.KD_Uppercut",
+        "animStartTime": 0.20000000298023224,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0
+       },
+       {
+        "animEndTime": 0.75,
+        "animPlayRate": 2.5,
+        "animReference": "/Game/Anims/Knockdown/KD_Uppercut.KD_Uppercut",
+        "animStartTime": 0.4000000059604645,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0.10000000149011612
+       },
+       {
+        "animEndTime": 1.399999976158142,
+        "animPlayRate": 1.5,
+        "animReference": "/Game/Anims/Knockdown/KD_Uppercut.KD_Uppercut",
+        "animStartTime": 0.75,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0.24000000953674316
+       }
+      ]
+     },
+     "slotName": "DefaultSlot"
+    }
+   ],
+   "bEnableAutoBlendOut": true,
+   "curves": {},
+   "length": 0.6733329892158508,
+   "notifies": [
+    {
+     "class": "/Script/AssCombat.AssCharacterSoundNotify",
+     "end": 0.07999999821186066,
+     "name": "AssCharacterSoundNotify",
+     "settings": {
+      "attachName": "None",
+      "bFollow": false,
+      "bPreviewIgnoreAttenuation": false,
+      "bShouldFireInEditor": true,
+      "notifyColor": {
+       "a": 1,
+       "b": 1,
+       "g": 0.5568627715110779,
+       "r": 0.7686275243759155
+      },
+      "pitchMultiplier": 1,
+      "sound": "(set from the character's PunchWeakWoosh or PunchStrongWoosh at Notify)",
+      "volumeMultiplier": 1,
+      "wooshType": "PunchWeak"
+     },
+     "start": 0.07999999821186066,
+     "track": 0
+    },
+    {
+     "class": "/Game/Blueprints/Notifies/ANS_HitboxBP.ANS_HitboxBP_C",
+     "end": 0.2800000011920929,
+     "name": "ANS_HitboxBP",
+     "settings": {
+      "bShouldFireInEditor": true,
+      "hitCooldown": 1,
+      "hitboxes": [
+       {
+        "bIsSphere": true,
+        "boneNames": [
+         "hand_r"
+        ],
+        "boxExtent": {
+         "x": 30,
+         "y": 30,
+         "z": 30
+        },
+        "hitboxTransform": {
+         "rotation": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+         },
+         "scale3D": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+         },
+         "translation": {
+          "x": -1.98,
+          "y": -8.01,
+          "z": 4.53
+         }
+        },
+        "sphereRadius": 60
+       },
+       {
+        "bIsSphere": true,
+        "boneNames": [
+         "lowerarm_r"
+        ],
+        "boxExtent": {
+         "x": 30,
+         "y": 30,
+         "z": 30
+        },
+        "hitboxTransform": {
+         "rotation": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+         },
+         "scale3D": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+         },
+         "translation": {
+          "x": -3.37,
+          "y": 1.86,
+          "z": -6.83
+         }
+        },
+        "sphereRadius": 60
+       },
+       {
+        "bIsSphere": true,
+        "boneNames": [],
+        "boxExtent": {
+         "x": 30,
+         "y": 30,
+         "z": 30
+        },
+        "hitboxTransform": {
+         "rotation": {
+          "pitch": 0,
+          "roll": 0,
+          "yaw": 0
+         },
+         "scale3D": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+         },
+         "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+         }
+        },
+        "sphereRadius": 130
+       }
+      ],
+      "notifyColor": {
+       "a": 1,
+       "b": 1,
+       "g": 0.7843137979507446,
+       "r": 0.7843137979507446
+      },
+      "notifyStateBehaviorFlags": 0,
+      "numHits": 1,
+      "payload": "None"
+     },
+     "start": 0.07999999821186066,
+     "track": 1
+    },
+    {
+     "class": "/Script/AssCombat.AssSlashNotifyState",
+     "end": 0.2800000011920929,
+     "name": "AssSlashNotifyState",
+     "settings": {
+      "bApplyRateScaleAsTimeDilation": false,
+      "bDestroyAtEnd": false,
+      "bShouldFireInEditor": true,
+      "locationOffset": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      },
+      "notifyColor": {
+       "a": 1,
+       "b": 1,
+       "g": 0.7843137979507446,
+       "r": 0.7843137979507446
+      },
+      "notifyStateBehaviorFlags": 0,
+      "rotationOffset": {
+       "pitch": 0,
+       "roll": 0,
+       "yaw": 0
+      },
+      "scale": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      },
+      "slashLocation": "Punch",
+      "socketName": "hand_r",
+      "template": "(set from the character's PunchSlash or KickSlash at NotifyBegin)"
+     },
+     "start": 0.07999999821186066,
+     "track": 2
+    }
+   ],
+   "sections": [
+    {
+     "name": "Default",
+     "next": "Active",
+     "start": 0
+    },
+    {
+     "name": "Active",
+     "next": "Recovery",
+     "start": 0.07999999821186066
+    },
+    {
+     "name": "Recovery",
+     "next": "None",
+     "start": 0.2800000011920929
+    }
+   ],
+   "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+  },
+  "/Game/Abilities/Knockdown/AM_Knockdown_Fall": {
+   "BlendIn": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.05000000074505806,
+    "customCurve": null
+   },
+   "BlendOut": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.10000000149011612,
+    "customCurve": null
+   },
+   "BlendOutTriggerTime": -1,
+   "RateScale": 1,
+   "SlotAnimTracks": [
+    {
+     "animTrack": {
+      "animSegments": [
+       {
+        "animEndTime": 0.46666666865348816,
+        "animPlayRate": 1,
+        "animReference": "/Game/Anims/Knockdown/KD_Fall.KD_Fall",
+        "animStartTime": 0,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0
+       }
+      ]
+     },
+     "slotName": "DefaultSlot"
+    }
+   ],
+   "bEnableAutoBlendOut": false,
+   "curves": {},
+   "length": 0.4666669964790344,
+   "notifies": [],
+   "sections": [
+    {
+     "name": "Default",
+     "next": "None",
+     "start": 0
+    }
+   ],
+   "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+  },
+  "/Game/Abilities/Knockdown/AM_Knockdown_GetUp": {
+   "BlendIn": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.10000000149011612,
+    "customCurve": null
+   },
+   "BlendOut": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.15000000596046448,
+    "customCurve": null
+   },
+   "BlendOutTriggerTime": -1,
+   "RateScale": 1,
+   "SlotAnimTracks": [
+    {
+     "animTrack": {
+      "animSegments": [
+       {
+        "animEndTime": 0.6000000238418579,
+        "animPlayRate": 1,
+        "animReference": "/Game/Anims/Knockdown/KD_GetUp.KD_GetUp",
+        "animStartTime": 0,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0
+       }
+      ]
+     },
+     "slotName": "DefaultSlot"
+    }
+   ],
+   "bEnableAutoBlendOut": true,
+   "curves": {},
+   "length": 0.6000000238418579,
+   "notifies": [],
+   "sections": [
+    {
+     "name": "Default",
+     "next": "None",
+     "start": 0
+    }
+   ],
+   "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+  },
+  "/Game/Abilities/Knockdown/AM_Knockdown_Land": {
+   "BlendIn": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.05000000074505806,
+    "customCurve": null
+   },
+   "BlendOut": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.10000000149011612,
+    "customCurve": null
+   },
+   "BlendOutTriggerTime": -1,
+   "RateScale": 1,
+   "SlotAnimTracks": [
+    {
+     "animTrack": {
+      "animSegments": [
+       {
+        "animEndTime": 0.4000000059604645,
+        "animPlayRate": 1,
+        "animReference": "/Game/Anims/Knockdown/KD_Land.KD_Land",
+        "animStartTime": 0,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0
+       }
+      ]
+     },
+     "slotName": "DefaultSlot"
+    }
+   ],
+   "bEnableAutoBlendOut": false,
+   "curves": {},
+   "length": 0.4000000059604645,
+   "notifies": [],
+   "sections": [
+    {
+     "name": "Default",
+     "next": "None",
+     "start": 0
+    }
+   ],
+   "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+  },
+  "/Game/Abilities/Knockdown/AM_Knockdown_Roll": {
+   "BlendIn": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.07999999821186066,
+    "customCurve": null
+   },
+   "BlendOut": {
+    "blendOption": "HermiteCubic",
+    "blendTime": 0.11999999731779099,
+    "customCurve": null
+   },
+   "BlendOutTriggerTime": -1,
+   "RateScale": 1,
+   "SlotAnimTracks": [
+    {
+     "animTrack": {
+      "animSegments": [
+       {
+        "animEndTime": 0.699999988079071,
+        "animPlayRate": 1,
+        "animReference": "/Game/Anims/Knockdown/KD_Roll.KD_Roll",
+        "animStartTime": 0,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0
+       }
+      ]
+     },
+     "slotName": "DefaultSlot"
+    }
+   ],
+   "bEnableAutoBlendOut": true,
+   "curves": {},
+   "length": 0.699999988079071,
+   "notifies": [],
+   "sections": [
+    {
+     "name": "Default",
+     "next": "None",
+     "start": 0
+    }
+   ],
+   "skeleton": "/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"
+  },
   "/Game/Anims/AirPunch_Montage": {
    "BlendIn": {
     "blendOption": "Linear",
@@ -6424,6 +6840,41 @@
    "curves": {},
    "frames": 2752,
    "length": 1.4333332777023315,
+   "notifies": [],
+   "root_motion": false
+  },
+  "/Game/Anims/Knockdown/KD_Fall": {
+   "curves": {},
+   "frames": 14,
+   "length": 0.46666666865348816,
+   "notifies": [],
+   "root_motion": false
+  },
+  "/Game/Anims/Knockdown/KD_GetUp": {
+   "curves": {},
+   "frames": 18,
+   "length": 0.6000000238418579,
+   "notifies": [],
+   "root_motion": false
+  },
+  "/Game/Anims/Knockdown/KD_Land": {
+   "curves": {},
+   "frames": 12,
+   "length": 0.4000000059604645,
+   "notifies": [],
+   "root_motion": false
+  },
+  "/Game/Anims/Knockdown/KD_Roll": {
+   "curves": {},
+   "frames": 21,
+   "length": 0.699999988079071,
+   "notifies": [],
+   "root_motion": false
+  },
+  "/Game/Anims/Knockdown/KD_Uppercut": {
+   "curves": {},
+   "frames": 517,
+   "length": 1.5666667222976685,
    "notifies": [],
    "root_motion": false
   },
