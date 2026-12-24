@@ -2,8 +2,11 @@
 
 
 #include "EnemyCharBase.h"
+#include "AssAbilitySystemComponent.h"
+#include "AssTags.h"
 #include "Perception/PawnSensingComponent.h"
 #include "Components/WidgetComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 
 
@@ -17,6 +20,12 @@ AEnemyCharBase::AEnemyCharBase()
 void AEnemyCharBase::BeginPlay()
 {
     Super::BeginPlay();
+}
+
+void AEnemyCharBase::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (bMovesStopAtLedges) GetCharacterMovement()->bCanWalkOffLedges = !AbilitySystem->HasMatchingGameplayTag(AssTags::State_Attacking);
 }
 
 void AEnemyCharBase::SetDefaultProperties()

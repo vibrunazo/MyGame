@@ -17,6 +17,7 @@ public:
 	AEnemyCharBase();
 	void SetDefaultProperties() override;
 	void BeginPlay() override;
+	void Tick(float DeltaSeconds) override;
 
 	void OnDamaged(AActor* SourceActor, float Damage, FGameplayEffectSpec Effect) override;
 
@@ -28,6 +29,10 @@ public:
 	// it still turns to fight
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy Base")
 	bool bAggroWhenHit = true;
+	// Its own moves stop at the edge of the floor: while it attacks it can't leave the floor, so it never leaps into a pit.
+	// It still steps off a ledge on foot, and a hit that breaks its attack still throws it off
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Enemy Base")
+	bool bMovesStopAtLedges = false;
 
 protected:
 	FTimerHandle OutlineTimer;

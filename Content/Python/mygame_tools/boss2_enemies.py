@@ -68,6 +68,8 @@ def build_character(enemy):
     cdo.set_editor_property("ai_controller_class", unreal.load_class(None, f"{controller_path(name)}.BP_AICont{name}_C"))
     cdo.set_editor_property("max_health", enemy["health"])
     cdo.set_editor_property("attack", ATTACK)
+    # ordinary rooms have pits, the boss's has none: the leap stops at the edge of the floor
+    cdo.set_editor_property("moves_stop_at_ledges", "Lunge" in enemy["moves"])
     cdo.set_editor_property("body_color", unreal.LinearColor(*enemy["color"], 1.0))
     mesh, movement = cdo.get_editor_property("mesh"), cdo.get_editor_property("character_movement")
     mesh.set_editor_property("relative_scale3d", unreal.Vector(*MESH_SCALE))

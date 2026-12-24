@@ -22,6 +22,7 @@ in the start room of seed 6032, the player in front of it, its AI on). No baseli
   same_floor        the same seed puts the same ones in the same places
   in_a_group (each) in a room of floor 2 with its regular enemies, it notices the player and uses its move, no move of it
                     fails, and nobody there hurts another enemy
+  pit               across a pit from the player, the leaper leaps and doesn't fall in
   doors             a closed room stays locked while only one of the three is left, and opens once it's dead
 """
 import json
@@ -37,6 +38,7 @@ from boss2 import BEAST_EFFECT, effects, fight, names, punch_at, stuns, walk_awa
 MOVE = {"Gunner": "Shot", "Leaper": "Lunge", "Breaker": "Escape"}  # by what each is there for
 SHARE = 0.33  # boss2_enemies.py
 SEEDS = (strict.SEED, 101)
+PIT_ROOM = "Tile01-10"  # on the last seed's floor 2: he leapt from its middle strip into the pit beside it
 OPEN = 1.4  # each stands still for 1.5 s after its move (patterns.py)
 
 
@@ -148,6 +150,7 @@ def on_floor(check):
     tool("set_player_attribute", attribute="Defense", value=1000.0)
     in_a_group(check)
     doors(check)
+    pit(check, level)
 
 
 def beside(foe, at, gap):
@@ -195,6 +198,25 @@ def in_a_group(check):
         wanted = {"Gunner": "Shoot", "Leaper": "Pounce", "Breaker": "Swipes"}[name]
         check(f"in_a_group ({name})", wanted in started and not failed and not hurt,
               dict(room=at, others=[c["class"] for c in chars if c is not foe], combos=started[:12], failed=failed[:4], hurt=hurt))
+
+
+def pit(check, level):
+    """The leaper with a pit between him and the player, who stands still: his leap stops at the edge (bMovesStopAtLedges)."""
+    sx, sy = level["tile_size"]
+    at = next((tuple(t["coord"]) for t in level["tiles"] if t["map"] == PIT_ROOM), None)
+    if not at:
+        check("pit", False, f"{PIT_ROOM} isn't on this seed's floor: {[t['map'] for t in level['tiles']]}")
+        return
+    for c in enemies().get(at, []):
+        tool("kill_character", actor_path=c["path"])
+    spot = lambda x, y: dict(x=at[0] * sx + x, y=at[1] * sy + y, z=100.0)
+    tool("teleport_player", **spot(-650.0, -400.0))
+    path = tool("spawn_enemy", class_path=strict.CHARS["leaper"], frozen=False, **spot(0.0, 100.0))["path"]
+    tool("ai_target", actor_path=path, set_player=True)
+    wait_game(4.0)
+    him = next((c for c in tool("list_characters") if c["path"] == path), None)
+    leapt = him and any(line.split(" ", 2)[1:] == ["Combo", "Pounce"] for line in tool("pattern_state", actor_path=path)["log"])
+    check("pit", him and him["health"] > 0 and him["location"][2] > 50.0 and leapt, dict(room=at, him=him and him["location"], leapt=leapt))
 
 
 def doors(check):
