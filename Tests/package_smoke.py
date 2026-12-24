@@ -7,6 +7,7 @@ three times through ctx.run_game (its own executable, offscreen, a saved folder 
              (Tiles ready) and every room's room master registers
   floor2     the same run's second floor (-Floor=2 -Room=boss): it builds, ends in the second boss's room, the three
              enemies he brings stand in its fight rooms (none on the first floor), and the player starts in his room
+  key        on both floors the boss's door is locked, its key in the treasure room (AFloorBuilder::LockBossRoom logs it)
   assets     no package missing from the build (a path the cooker couldn't see: SkipPackage / Failed to find)
   clean      no Error / Fatal / Ensure lines (minus known engine noise)
   ai         every enemy is possessed by the game's AI controller (AMyCharacter::PossessedBy logs "has no game AI"
@@ -37,6 +38,7 @@ def suite(ctx):
     rooms = len(re.findall(r"Room Level:", run_log))
     grid = re.search(r"Warning: Tiles: (.*)", run_log)
     planned = grid.group(1).count("Coord:") if grid else 0
+    locks = [re.findall(r"Boss room locked: (\d+) door\(s\), the key is on tile", log) for log in (run_log, floor2_log)]
     missing = sorted({a or b for a, b in re.findall(r"SkipPackage: (\S+)|Failed to find object '([^']+)'", run_log + menu_log + floor2_log)})
     bad = [l for l in (run_log + menu_log + floor2_log).splitlines() if re.search(r"Error:|Fatal|Ensure", l) and not NOISE.search(l)]
     no_ai = sorted(set(re.findall(r"(\S+) has no game AI", run_log + floor2_log)))
@@ -47,6 +49,7 @@ def suite(ctx):
                    and set(brought2) == FLOOR_ENEMIES and not brought and bool(started),
                    f"rooms {len(rooms2)}/{planned2}, boss rooms {[r for r in rooms2 if 'Boss' in r]}, his enemies {brought2} (floor 1: {brought}), "
                    f"started in {started.group(0) if started else 'no room'}, run: {floor2.outcome}"),
+        "key": (locks == [["1"], ["1"]], f"doors locked, floor 1 and 2: {locks}"),
         "assets": (not missing, f"missing {missing[:10]}"),
         "clean": (not bad, f"{len(bad)} error lines: {[l[:160] for l in bad[:5]]}"),
         "ai": (not no_ai, f"enemies without AI {no_ai}"),

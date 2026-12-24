@@ -2,11 +2,12 @@
 
 
 #include "Door.h"
-// #include "TileTemplate.h"
+#include "../UI/WidgetActor.h"
 
 #include "Components/StaticMeshComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/PointLightComponent.h"
+#include "GameFramework/Pawn.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraSystem.h"
 
@@ -49,7 +50,20 @@ ADoor::ADoor()
 	LightB->SetLightColor(FLinearColor(0.8f, 0.8f, 0.3f));
 	LightA->CastShadows = false;
 	LightB->CastShadows = false;
-
+	LockMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Lock Mesh"));
+	LockMesh->SetupAttachment(RootComponent);
+	LockMesh->SetRelativeLocation(FVector(0.f, 0.f, 110.f));
+	LockMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	LockMesh->SetVisibility(false);
+	LockedTrigger = CreateDefaultSubobject<UBoxComponent>(TEXT("Locked Trigger"));
+	LockedTrigger->SetupAttachment(RootComponent);
+	LockedTrigger->SetBoxExtent(FVector(110.f, 100.f, 100.f));
+	LockedTrigger->SetRelativeLocation(FVector(0.f, 0.f, 100.f));
+	LockedTrigger->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
+	LockedTrigger->SetCollisionResponseToChannel(ECollisionChannel::ECC_Pawn, ECollisionResponse::ECR_Overlap);
+	LockedTrigger->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	LockedTrigger->SetCanEverAffectNavigation(false);
+	LockedTrigger->OnComponentBeginOverlap.AddDynamic(this, &ADoor::OnLockedTrigger);
 }
 
 // Called when the game starts or when spawned
@@ -71,26 +85,49 @@ void ADoor::Tick(float DeltaTime)
 
 void ADoor::OpenDoor()
 {
-	if (bIsDoorOpen) return;
-	bIsDoorOpen = true;
-	BoxCollision->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	DoorMesh->AddLocalOffset(FVector(0.f, 0.f, 150.f));
-	// DoorMesh->SetWorldScale3D(FVector(1.f, 1.f, 0.f));
-	// DoorMesh->SetRelativeScale3D(FVector(1.f, 1.f, 0.f));
-	OnOpenDoorBP();
-	UE_LOG(LogTemp, Warning, TEXT("Opening Door"));
+	bWantsOpen = true;
+	Update();
 }
 
 void ADoor::CloseDoor()
 {
-	if (!bIsDoorOpen) return;
-	bIsDoorOpen = false;
-	UE_LOG(LogTemp, Warning, TEXT("Closing Door"));
-	BoxCollision->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
-	// DoorMesh->SetRelativeScale3D(FVector(1.f, 1.f, 1.f));
-	DoorMesh->AddLocalOffset(FVector(0.f, 0.f, -150.f));
+	bWantsOpen = false;
+	Update();
+}
 
-	OnCloseDoorBP();
+void ADoor::Lock()
+{
+	bIsLocked = true;
+	Update();
+}
+
+void ADoor::Unlock()
+{
+	bIsLocked = false;
+	Update();
+}
+
+void ADoor::Update()
+{
+	LockMesh->SetVisibility(bIsLocked);
+	LockedTrigger->SetCollisionEnabled(bIsLocked ? ECollisionEnabled::QueryOnly : ECollisionEnabled::NoCollision);
+	const bool bOpen = bWantsOpen && !bIsLocked;
+	if (bOpen == bIsDoorOpen) return;
+	bIsDoorOpen = bOpen;
+	BoxCollision->SetCollisionEnabled(bOpen ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryAndPhysics);
+	DoorMesh->AddLocalOffset(FVector(0.f, 0.f, bOpen ? 150.f : -150.f));
+	if (bOpen) OnOpenDoorBP();
+	else OnCloseDoorBP();
+	UE_LOG(LogTemp, Warning, TEXT("%s Door"), bOpen ? TEXT("Opening") : TEXT("Closing"));
+}
+
+void ADoor::OnLockedTrigger(UPrimitiveComponent* Overlapped, AActor* Other, UPrimitiveComponent* OtherComp, int32 BodyIndex, bool bFromSweep, const FHitResult& Sweep)
+{
+	const APawn* Pawn = Cast<APawn>(Other);
+	// the text takes 3 s to come and go: one at a time
+	if (!bIsLocked || !Pawn || !Pawn->IsPlayerControlled() || GetWorld()->GetTimeSeconds() - LastTextTime < 3.0) return;
+	LastTextTime = GetWorld()->GetTimeSeconds();
+	AWidgetActor::Show(this, LockedTextActor, Pawn->GetActorLocation(), LockedTitle, LockedText);
 }
 
 void ADoor::SetSymbol(ETileType SymbolType)

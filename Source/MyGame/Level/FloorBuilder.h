@@ -166,6 +166,9 @@ public:
 	TArray<TObjectPtr<class UTileTemplate>> TileTemplates;
 	UPROPERTY()
 	TArray<TObjectPtr<class ADoor>> DoorList;
+	// The doors into the boss's room
+	UPROPERTY()
+	TArray<TObjectPtr<class ADoor>> BossDoors;
 	UPROPERTY()
 	TArray<TObjectPtr<class ATileDressing>> Dressings;
 
@@ -252,6 +255,11 @@ private:
 	bool bTilesReady = false;
 	// Puts the enemies the floor's boss brings (UTileTemplate::FloorEnemies) among the regular ones of its fight tiles
 	void PlaceFloorEnemies();
+	// The boss's door stays locked until the player has the key, when this floor holds one: a pickup whose item's Fact
+	// is Fact_BossKey, placed in the treasure room's map. With none on the floor it isn't locked, so no floor can be a
+	// dead end
+	void LockBossRoom();
+	void OnFact(FGameplayTag Fact, int32 Count);
 	void DressTile(const FTileCoord& Coord, const FTileState& Room);
 	// A core ticker, not a world timer: world timers run on dilated time, and the world is frozen while rooms stream
 	FTSTicker::FDelegateHandle LoadingTimeout;

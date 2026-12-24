@@ -29,6 +29,9 @@ public:
 	bool bIsConsumable = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item")
 	uint8 MaxStacks = 1;
+	// What the floor remembers once it's picked up (URunSubsystem's facts, gone with the floor): the boss's key is one
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item", meta = (Categories = "fact"))
+	FGameplayTag Fact;
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="Item")
 	TSubclassOf<class APickup> PickupActor;

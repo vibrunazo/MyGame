@@ -9,6 +9,8 @@
 
 class AFloorBuilder;
 
+DECLARE_MULTICAST_DELEGATE_TwoParams(FFactSignature, FGameplayTag /*Fact*/, int32 /*its new count*/);
+
 UCLASS()
 class MYGAME_API URunSubsystem : public UWorldSubsystem
 {
@@ -33,6 +35,9 @@ public:
 	// Forgets every fact, as a new floor starts with none
 	UFUNCTION(BlueprintCallable, Category = "Run", meta = (WorldContext = "WorldContextObject"))
 	static void ClearFacts(const UObject* WorldContextObject);
+
+	// A fact's count changed (AddFact)
+	FFactSignature OnFact;
 
 private:
 	static URunSubsystem* Get(const UObject* WorldContextObject);

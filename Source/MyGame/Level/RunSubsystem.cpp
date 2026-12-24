@@ -31,7 +31,9 @@ int32 URunSubsystem::AddFact(const UObject* WorldContextObject, FGameplayTag Fac
 	if (!Run || !Fact.IsValid()) return 0;
 	int32& Now = Run->Facts.FindOrAdd(Fact);
 	Now = FMath::Max(0, Now + Count);
-	return Now;
+	const int32 Result = Now;  // a listener may add a fact of its own, which can move the map's entries
+	Run->OnFact.Broadcast(Fact, Result);
+	return Result;
 }
 
 void URunSubsystem::ClearFacts(const UObject* WorldContextObject)

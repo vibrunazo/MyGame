@@ -233,7 +233,7 @@ def doors(check):
     last = next(c for c in rooms[at] if c["kind"])
     beside(last, at, 300.0)
     wait_game(1.0)
-    opened = lambda: [door["open"] for door in tool("level_state")["doors"]]
+    opened = lambda: [door["open"] for door in tool("level_state")["doors"] if not door["locked"]]  # the boss's waits for its key
     for c in rooms[at]:
         if c is not last:
             tool("kill_character", actor_path=c["path"])

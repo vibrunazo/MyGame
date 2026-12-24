@@ -34,6 +34,11 @@ kind = "pie"
 run = "Tests/loop_regression.py:suite"
 
 [[suite]]
+name = "boss-key"
+kind = "pie"
+run = "Tests/boss_key.py:suite"     # the boss's door: locked until the player has the key from the treasure room
+
+[[suite]]
 name = "camera"
 kind = "pie"
 run = "Tests/camera_regression.py:suite"

@@ -725,7 +725,8 @@ class MyGameTools(unreal.ToolsetDefinition):
         walls = [{"at": [round(w.get_actor_location().x), round(w.get_actor_location().y)], "doored": w.get_editor_property("is_doored"),
                   "height": w.get_editor_property("height")} for w in actors("/Script/MyGame.Wall")]
         doors = [{"at": [round(d.get_actor_location().x), round(d.get_actor_location().y)],
-                  "open": d.get_editor_property("box_collision").get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION}
+                  "open": d.get_editor_property("box_collision").get_collision_enabled() == unreal.CollisionEnabled.NO_COLLISION,
+                  "locked": d.get_editor_property("is_locked")}
                  for d in actors("/Script/MyGame.Door")]
         masters = [{"coord": coord(m.get_actor_location()), "chars": len(m.get_editor_property("chars_to_kill"))}
                    for m in actors("/Script/MyGame.TileMaster")]
@@ -1219,6 +1220,59 @@ class MyGameTools(unreal.ToolsetDefinition):
             i = sp.get_editor_property("index_to_spawn")
             out.append(_vec(sp.get_actor_location()) + [chars[i].get_name() if i < len(chars) and chars[i] else None])
         return json.dumps(sorted(out))
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def pickups() -> str:
+        """Every pickup lying in the PIE world and the item it gives.
+
+        Returns:
+            JSON list of {"item": item asset name or null, "at": [x, y, z]}, sorted by place.
+        """
+        world = _pie_world()
+        if not world:
+            raise RuntimeError("PIE is not running")
+        out = []
+        for p in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.load_class(None, "/Script/MyGame.Pickup")):
+            item = p.get_editor_property("item_data")
+            out.append({"item": item.get_name() if item else None, "at": _vec(p.get_actor_location())})
+        return json.dumps(sorted(out, key=lambda p: p["at"]))
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def world_texts() -> str:
+        """The short texts over the PIE world now (an item just picked up, a locked door).
+
+        Returns:
+            JSON list of [title, text].
+        """
+        world = _pie_world()
+        if not world:
+            raise RuntimeError("PIE is not running")
+        out = []
+        for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.WidgetActor):
+            w = a.get_editor_property("widget_comp").get_user_widget_object()
+            if isinstance(w, unreal.PickupTextWidget):
+                out.append([str(w.get_editor_property(n).get_text()) for n in ("item_name_text", "description_text")])
+        return json.dumps(out)
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def set_item_fact(item_asset_path: str, tag: str) -> str:
+        """Sets the floor fact an item adds when it's picked up, in memory only (never saved): without its fact, the
+        boss's key is no key. Put it back afterwards.
+
+        Args:
+            item_asset_path: An ItemDataAsset.
+            tag: The fact's gameplay tag, or "" for none.
+
+        Returns:
+            JSON {"was": the tag before}.
+        """
+        item = unreal.load_asset(item_asset_path)
+        was = unreal.GameplayTagLibrary.get_tag_name(item.get_editor_property("fact"))
+        item.set_editor_property("fact", _tag(tag) if tag else unreal.GameplayTag())
+        return json.dumps({"was": "" if str(was) == "None" else str(was)})
 
     @toolset_registry.tool_call
     @staticmethod

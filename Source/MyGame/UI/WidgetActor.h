@@ -21,8 +21,8 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Abilities)
 	class UWidgetComponent* WidgetComp;
 
-	UFUNCTION(BlueprintCallable, Category = Abilities)
-	void SetWidgetText(class UItemDataAsset* NewItem);
+	// Shows a title and a line of text over the world at a place, for a few seconds
+	static void Show(AActor* Owner, TSubclassOf<AWidgetActor> Class, const FVector& Where, const FText& Title, const FText& Text);
 
 protected:
 	// Called when the game starts or when spawned

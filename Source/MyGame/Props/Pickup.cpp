@@ -10,6 +10,7 @@
 #include "../Abilities/IGetHit.h"
 #include "../Abilities/MyCombatAttributes.h"
 #include "../Abilities/LootComponent.h"
+#include "../Level/RunSubsystem.h"
 #include "../Player/MyCharacter.h"
 #include "../UI/WidgetActor.h"
 
@@ -139,18 +140,9 @@ void APickup::OnPickupBeginOverlap(AActor* OverlappingActor, AActor* OtherActor)
 	if (ItemData)
 	{
 		Char->AddItemToInventory(ItemData);
+		if (ItemData->Fact.IsValid()) URunSubsystem::AddFact(this, ItemData->Fact);
 		// The UI Widget that shows in the world letting player know he picked up this item
-		if (UClass* WidgetClass = WidgetActorClass)
-		{
-			FVector Loc = GetActorLocation();
-			FActorSpawnParameters params;
-			params.Owner = this;
-			AWidgetActor* NewWidget = GetWorld()->SpawnActor<AWidgetActor>(WidgetClass, Loc, FRotator::ZeroRotator, params);
-			if (NewWidget)
-			{
-				NewWidget->SetWidgetText(ItemData);
-			}
-		}
+		AWidgetActor::Show(this, WidgetActorClass, GetActorLocation(), ItemData->ItemName, ItemData->Description);
 	}
 	if (PickupSound) ASS_TEST_PROBE(this, "sound", nullptr, PickupSound->GetPathName());
 	if (PickupParticles) ASS_TEST_PROBE(this, "particles", nullptr, PickupParticles->GetPathName());

@@ -36,4 +36,6 @@ namespace MyGameplayTags
 
 	// A fact a floor counts (URunSubsystem's facts): how often the music box played there. A boss's pattern reads it
 	MYGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Fact_MusicBox);
+	// The player has the boss's key: his door opens (AFloorBuilder::LockBossRoom)
+	MYGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Fact_BossKey);
 }

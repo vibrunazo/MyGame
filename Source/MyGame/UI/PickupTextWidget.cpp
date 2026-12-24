@@ -1,10 +1,8 @@
-// Fill out your copyright notice in the Description page of Project Settings.
-
-
 #include "PickupTextWidget.h"
-// #include "../Props/ItemDataAsset.h"
+#include "Components/TextBlock.h"
 
-// void UPickupTextWidget::SetWidgetText(UItemDataAsset* NewItem)
-// {
-
-// }
+void UPickupTextWidget::SetTexts(const FText& Title, const FText& Text)
+{
+	ItemNameText->SetText(Title);
+	DescriptionText->SetText(Text);
+}

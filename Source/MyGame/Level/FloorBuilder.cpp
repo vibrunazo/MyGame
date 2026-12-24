@@ -8,7 +8,10 @@
 #include "RunSubsystem.h"
 #include "TileDressing.h"
 #include "../MyGameInstance.h"
+#include "../MyGameplayTags.h"
 #include "../Player/EnemyCharBase.h"
+#include "../Props/ItemDataAsset.h"
+#include "../Props/Pickup.h"
 
 #include "Components/BillboardComponent.h"
 #include "Components/BoxComponent.h"
@@ -16,6 +19,7 @@
 #include "Engine/LevelStreamingDynamic.h"
 #include "Engine/AssetManager.h"
 #include "Engine/StaticMeshActor.h"
+#include "EngineUtils.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/WorldSettings.h"
 #include "Math/RandomStream.h"
@@ -170,6 +174,7 @@ void AFloorBuilder::OnTilesReady()
 	if (bTilesReady) return;
 	bTilesReady = true;
 	PlaceFloorEnemies();
+	LockBossRoom();
 	GetWorldSettings()->SetTimeDilation(1.0f);
 	UE_LOG(LogTemp, Display, TEXT("Tiles ready: %d tiles streamed in, the game unfrozen"), Tiles.Num());
 	for (auto&& Tile : Tiles) DressTile(Tile.Key, Tile.Value);
@@ -224,6 +229,29 @@ void AFloorBuilder::PlaceFloorEnemies()
 		UE_LOG(LogTemp, Display, TEXT("Floor enemy: %s in place of %s, tile %s"), *Kinds[Pick.Kind]->GetName(), *OldClass,
 			*GetTileFromLoc(Masters[Pick.Tile]->GetActorLocation()).ToString());
 	}
+}
+
+void AFloorBuilder::LockBossRoom()
+{
+	const APickup* Key = nullptr;
+	for (TActorIterator<APickup> It(GetWorld()); It && !Key; ++It)
+	{
+		if (It->ItemData && It->ItemData->Fact == MyGameplayTags::Fact_BossKey) Key = *It;
+	}
+	if (!Key)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("No boss key on this floor: the boss's door isn't locked"));
+		return;
+	}
+	for (ADoor* Door : BossDoors) Door->Lock();
+	GetWorld()->GetSubsystem<URunSubsystem>()->OnFact.AddUObject(this, &AFloorBuilder::OnFact);
+	UE_LOG(LogTemp, Display, TEXT("Boss room locked: %d door(s), the key is on tile %s"), BossDoors.Num(), *GetTileFromLoc(Key->GetActorLocation()).ToString());
+}
+
+void AFloorBuilder::OnFact(FGameplayTag Fact, int32 Count)
+{
+	if (Fact != MyGameplayTags::Fact_BossKey || Count <= 0) return;
+	for (ADoor* Door : BossDoors) Door->Unlock();
 }
 
 // Props go along the room's solid walls, except the bottom one (the camera's side), and never in a doorway or on an
@@ -429,6 +457,7 @@ ADoor* AFloorBuilder::SpawnDoor(FTileCoord Where, ETileSide Dir)
 	if (IsTileOfType(Where, ETileType::Boss) || IsTileOfType(GetNeighbor(Where, Dir), ETileType::Boss))
 	{
 		NewDoor->SetSymbol(ETileType::Boss);
+		BossDoors.Add(NewDoor);
 	}
 	return NewDoor;
 }

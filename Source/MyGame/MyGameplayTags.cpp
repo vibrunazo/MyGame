@@ -23,4 +23,5 @@ namespace MyGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Data_Speed, "data.speed");
 
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Fact_MusicBox, "fact.musicbox", "A floor's fact: how often the music box played there");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(Fact_BossKey, "fact.bosskey", "A floor's fact: the player has the boss's key");
 }

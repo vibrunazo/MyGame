@@ -24,7 +24,8 @@ def room_of(at, size):
 
 
 def doored_flow(state):
-    """Walk into an uncleared doored room with enemies; doors must lock. Kill them; doors must open, a reward drop."""
+    """Walk into an uncleared doored room with enemies; doors must lock. Kill them; doors must open (all but the boss's,
+    which waits for its key), a reward drop."""
     size = state["tile_size"]
     # walled tiles get a door on every edge that faces another tile (outer edges keep their solid wall); the
     # treasure room is walled too but has no enemies, so a door plus enemies means a doored fight room
@@ -55,7 +56,7 @@ def doored_flow(state):
     wait_game(2.0)
     after = tool("level_state")
     return {"room": room, "locked_on_entry": all(locked) and bool(locked),
-            "open_after_clear": all(d["open"] for d in after["doors"]),
+            "open_after_clear": all(d["open"] or d["locked"] for d in after["doors"]),
             "reward_drops": len(objects("Pickup")) - pickups_before}
 
 

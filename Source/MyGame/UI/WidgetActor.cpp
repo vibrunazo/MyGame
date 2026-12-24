@@ -4,7 +4,6 @@
 #include "WidgetActor.h"
 #include "Components/WidgetComponent.h"
 #include "PickupTextWidget.h"
-#include "../Props/ItemDataAsset.h"
 #include "Components/SceneComponent.h"
 
 // Sets default values
@@ -31,19 +30,14 @@ void AWidgetActor::BeginPlay()
 	
 }
 
-void AWidgetActor::SetWidgetText(UItemDataAsset* NewItem)
+void AWidgetActor::Show(AActor* Owner, TSubclassOf<AWidgetActor> Class, const FVector& Where, const FText& Title, const FText& Text)
 {
-	if (WidgetComp)
-	{
-		UUserWidget* UW = WidgetComp->GetUserWidgetObject();
-		UPickupTextWidget* PuW = Cast<UPickupTextWidget>(UW);
-		if (PuW)
-		{
-			PuW->SetWidgetText(NewItem);
-		}
-	}
-	else
-	{
-		UE_LOG(LogTemp, Warning, TEXT("No Widget Comp on widget actor"));
-	}
+	if (!Class) return;
+	FActorSpawnParameters Params;
+	Params.Owner = Owner;
+	AWidgetActor* Shown = Owner->GetWorld()->SpawnActor<AWidgetActor>(Class, Where, FRotator::ZeroRotator, Params);
+	if (!Shown) return;
+	// its widget fades out after 2.5 s
+	Shown->SetLifeSpan(5.f);
+	if (UPickupTextWidget* Widget = Cast<UPickupTextWidget>(Shown->WidgetComp->GetUserWidgetObject())) Widget->SetTexts(Title, Text);
 }

@@ -117,7 +117,7 @@ def summon_doored(state):
     for c in summons:
         tool("kill_character", actor_path=c)
     wait_game(2.0)
-    opened = all(d["open"] for d in tool("level_state")["doors"])
+    opened = all(d["open"] or d["locked"] for d in tool("level_state")["doors"])  # the boss's waits for its key
     tool("destroy_actor", actor_path=boss)  # a boss spawned in no room
     return {"room": room, "own": len(own), "summoned": len(summons), "locked_on_entry": locked,
             "held_by_summons": held, "open_after_summons": opened}

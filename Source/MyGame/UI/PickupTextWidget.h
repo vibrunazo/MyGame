@@ -7,14 +7,18 @@
 #include "PickupTextWidget.generated.h"
 
 /**
- * 
+ * A short text over the world that comes and goes: the item just picked up, why a door won't open
  */
 UCLASS()
 class MYGAME_API UPickupTextWidget : public UMyUserWidget
 {
 	GENERATED_BODY()
 public:
-	UFUNCTION(BlueprintImplementableEvent, BlueprintCallable, Category="Pickup")
-	void SetWidgetText(class UItemDataAsset* NewItem);
+	void SetTexts(const FText& Title, const FText& Text);
+
+	UPROPERTY(BlueprintReadOnly, Category = "Pickup", meta = (BindWidget))
+	class UTextBlock* ItemNameText;
+	UPROPERTY(BlueprintReadOnly, Category = "Pickup", meta = (BindWidget))
+	class UTextBlock* DescriptionText;
 
 };
