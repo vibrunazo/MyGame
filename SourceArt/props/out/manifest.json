@@ -372,6 +372,221 @@
     1,
     250
    ]
+  },
+  "SM_BossKey.fbx": {
+   "tool": "3d.build.blender",
+   "model": null,
+   "license": "GPL (the program); your models and renders are yours",
+   "created": "2026-12-24T09:55:02",
+   "params": {
+    "kind": "key"
+   },
+   "objects": 1,
+   "triangles": 948,
+   "vertices": 496,
+   "size_m": [
+    0.12,
+    0.41,
+    0.935
+   ],
+   "bounds_min": [
+    -0.06,
+    -0.205,
+    -0.46
+   ],
+   "materials": [
+    "M_KeyDark",
+    "M_KeyGold"
+   ],
+   "animations": [],
+   "frame_range": [
+    1,
+    250
+   ],
+   "check": {
+    "overlaps": [],
+    "floating": []
+   }
+  },
+  "SM_BossKey.blend": {
+   "tool": "3d.build.blender",
+   "model": null,
+   "license": "GPL (the program); your models and renders are yours",
+   "created": "2026-12-24T09:55:02",
+   "params": {
+    "kind": "key"
+   },
+   "objects": 1,
+   "triangles": 948,
+   "vertices": 496,
+   "size_m": [
+    0.12,
+    0.41,
+    0.935
+   ],
+   "bounds_min": [
+    -0.06,
+    -0.205,
+    -0.46
+   ],
+   "materials": [
+    "M_KeyDark",
+    "M_KeyGold"
+   ],
+   "animations": [],
+   "frame_range": [
+    1,
+    250
+   ],
+   "check": {
+    "overlaps": [],
+    "floating": []
+   }
+  },
+  "SM_BossKey_preview.png": {
+   "tool": "3d.build.blender",
+   "model": null,
+   "license": "GPL (the program); your models and renders are yours",
+   "created": "2026-12-24T09:55:04",
+   "params": {
+    "kind": "key"
+   },
+   "views": 4,
+   "objects": 1,
+   "triangles": 948,
+   "vertices": 496,
+   "size_m": [
+    0.12,
+    0.41,
+    0.935
+   ],
+   "bounds_min": [
+    -0.06,
+    -0.205,
+    -0.46
+   ],
+   "materials": [
+    "M_KeyDark",
+    "M_KeyGold"
+   ],
+   "animations": [],
+   "frame_range": [
+    1,
+    250
+   ],
+   "check": {
+    "overlaps": [],
+    "floating": []
+   }
+  },
+  "SM_BossLock.fbx": {
+   "tool": "3d.build.blender",
+   "model": null,
+   "license": "GPL (the program); your models and renders are yours",
+   "created": "2026-12-24T09:55:06",
+   "params": {
+    "kind": "lock"
+   },
+   "objects": 1,
+   "triangles": 2908,
+   "vertices": 1464,
+   "size_m": [
+    0.445,
+    0.52,
+    0.645
+   ],
+   "bounds_min": [
+    -0.222,
+    -0.26,
+    -0.31
+   ],
+   "materials": [
+    "M_KeyDark",
+    "M_KeyGold",
+    "M_PropMetal"
+   ],
+   "animations": [],
+   "frame_range": [
+    1,
+    250
+   ],
+   "check": {
+    "overlaps": [],
+    "floating": []
+   }
+  },
+  "SM_BossLock.blend": {
+   "tool": "3d.build.blender",
+   "model": null,
+   "license": "GPL (the program); your models and renders are yours",
+   "created": "2026-12-24T09:55:06",
+   "params": {
+    "kind": "lock"
+   },
+   "objects": 1,
+   "triangles": 2908,
+   "vertices": 1464,
+   "size_m": [
+    0.445,
+    0.52,
+    0.645
+   ],
+   "bounds_min": [
+    -0.222,
+    -0.26,
+    -0.31
+   ],
+   "materials": [
+    "M_KeyDark",
+    "M_KeyGold",
+    "M_PropMetal"
+   ],
+   "animations": [],
+   "frame_range": [
+    1,
+    250
+   ],
+   "check": {
+    "overlaps": [],
+    "floating": []
+   }
+  },
+  "SM_BossLock_preview.png": {
+   "tool": "3d.build.blender",
+   "model": null,
+   "license": "GPL (the program); your models and renders are yours",
+   "created": "2026-12-24T09:55:07",
+   "params": {
+    "kind": "lock"
+   },
+   "views": 4,
+   "objects": 1,
+   "triangles": 2908,
+   "vertices": 1464,
+   "size_m": [
+    0.445,
+    0.52,
+    0.645
+   ],
+   "bounds_min": [
+    -0.222,
+    -0.26,
+    -0.31
+   ],
+   "materials": [
+    "M_KeyDark",
+    "M_KeyGold",
+    "M_PropMetal"
+   ],
+   "animations": [],
+   "frame_range": [
+    1,
+    250
+   ],
+   "check": {
+    "overlaps": [],
+    "floating": []
+   }
   }
  },
  "generator": "D:\\docs\\assets\\generator"
