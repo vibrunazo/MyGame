@@ -36,6 +36,13 @@ def _char(path):
     return unreal.find_object(None, path)
 
 
+def _loose(char):
+    """Which of a character's body parts the physics moves: some limbs in a knockdown, all of them once it is dead."""
+    mesh = char.get_editor_property("mesh") if char else None
+    parts = ("pelvis", "spine_03", "head", "thigh_l", "thigh_r", "upperarm_l", "upperarm_r", "calf_l", "calf_r")
+    return [part for part in parts if mesh and mesh.is_simulating_physics(part)]
+
+
 def _tl_start(world):
     """Starts an armed timeline: the seeds, the recorder and the clock, between two world ticks."""
     sp = _tl["spec"]
@@ -146,7 +153,7 @@ def _tl_tick(delta_seconds):
                                                 round(loc.x, 1), round(loc.y, 1), round(loc.z, 2),
                                                 bool(player.get_movement_component().is_falling())])
         for path in spec.get("watch", []):
-            # one row per frame per watched character, unrounded: [t, x, y, z, yaw, montage:section, health]
+            # one row per frame per watched character, unrounded: [t, x, y, z, yaw, montage:section, health, loose limbs]
             c = _char(path)
             ca = c.get_editor_property("mesh").get_anim_instance() if c else None
             cm = ca.get_current_active_montage() if ca else None
@@ -154,7 +161,7 @@ def _tl_tick(delta_seconds):
             rec.setdefault("watch", {}).setdefault(path, []).append(
                 [now, l.x, l.y, l.z, c.get_actor_rotation().yaw if c else 0.0,
                  f"{cm.get_name()}:{ca.montage_get_current_section(cm)}" if cm else "",
-                 json.loads(MyGameTools.character_state(path))["health"] if c else 0.0])
+                 json.loads(MyGameTools.character_state(path))["health"] if c else 0.0, _loose(c)])
         if now >= spec["duration"]:
             _tl["phase"], _tl["settle_from"] = "settle", now
     elif _tl["phase"] == "settle":
@@ -933,7 +940,7 @@ class MyGameTools(unreal.ToolsetDefinition):
             spec: JSON {"dummy": actor path or null, "duration": game seconds, "trace": true for a per-frame trace
                 [t, montage section, dummy health, player-dummy distance,
                 player time dilation, montage position], "watch": [actor paths] recorded every frame unrounded
-                ([t, x, y, z, yaw, montage:section, health]), "seed": seed_random's seed, set as the
+                ([t, x, y, z, yaw, montage:section, health, bones the physics moves]), "seed": seed_random's seed, set as the
                 timeline starts and again at the start of every tick from the seed and the tick's number
                 (SeedEveryTickForTest), and the current state of the run's shared stream, which loot draws from,
                 "step_seed": the uneven fixed step in force (PushFixedStep with longFrameEvery) restarts its pattern

@@ -5,6 +5,9 @@ Every enemy is a fresh one of its class, frozen; the scenario starts its moves. 
 Fall, Land (it lies in its last pose), then GetUp, Attack or Roll.
 
   enemy_knocked     the player's kick knocks an enemy down: it falls, lies there and stands up, its Poise full again
+  loose             from the fall until it gets up its arms and lower legs hang loose, moved by the physics, and nothing else of
+                    it; back on its feet nothing is; one that dies meanwhile goes limp all over; a move to get up with
+                    starts with no loose limb, or its hits would come later in the frame than any other move's
   meter             an enemy's plain punches knock the player down on the fourth stun in a row, not before; back on his
                     feet he can be stunned again at once (no immunity)
   meter_empties     three, a rest and three more never do
@@ -88,7 +91,7 @@ def play(inputs, duration, *enemies):
 
 
 class Watched:
-    """A character's frames: [t, x, y, z, yaw, montage:section, health]."""
+    """A character's frames: [t, x, y, z, yaw, montage:section, health, bones the physics moves]."""
 
     def __init__(self, rows):
         self.rows = rows
@@ -119,6 +122,10 @@ class Watched:
         a, b = self.phases[0][1], self.phases[-1][2]
         return sorted({r[5].split(":")[0] for r in self.rows if a <= r[0] <= b and r[5] and not r[5].startswith("AM_Knockdown_")})
 
+    def loose(self, a, b):
+        """The different sets of its body parts the physics moved between two times."""
+        return sorted({tuple(r[7]) for r in self.rows if a <= r[0] <= b})
+
     def moved(self, a, b):
         p, q = self.row(a), self.row(b)
         return [round(q[1] - p[1]), round(q[2] - p[2])]
@@ -134,6 +141,18 @@ def knocked(check):
     flew = e.moved(0, 4)[0]
     check("enemy_knocked", e.names() == PLAIN and e.lost() > 0 and after["knockdown"] == "NONE" and after["poise"] == 5.0,
           dict(phases=e.phases, flew=flew, lost=e.lost(), after=[after["knockdown"], after["poise"]]))
+
+    fall, up = e.span("Fall")[0], e.span("GetUp")[0]
+    seen = dict(before=e.loose(0, fall), down=e.loose(fall + 0.1, up - 0.02), after=e.loose(up + 0.2, 4.0))
+    tool("destroy_actor", actor_path=enemy)
+    enemy = spawn(PUNCHER[0], x + 95, y, 180.0)
+    setup()
+    items = set(tool("actors_of_class", class_path=PICKUP))
+    _, e = play(tap("Kick", 0.0) + [at(fall + 0.3, "kill_character", actor_path=enemy)], 2.0, enemy)
+    for path in set(tool("actors_of_class", class_path=PICKUP)) - items:  # its loot, which would heal the player later
+        tool("destroy_actor", actor_path=path)
+    seen["dead"] = e.loose(fall + 0.4, 2.0)
+    check("loose", seen["before"] == seen["after"] == [()] and seen["down"] == [LIMBS] and len(seen["dead"]) == 1 and {"pelvis", "head", *LIMBS} <= set(seen["dead"][0]), seen)
 
     def punches(times, end):
         """The puncher hits him at each time, put back in reach before every punch."""
@@ -209,7 +228,7 @@ def rise(check):
     up = player.span("Attack") or [0, 0]
     flew = [e.moved(0, 3.8) for e in rest]  # away from the player: one ahead, one behind, one beside
     away = flew[0][0] > 150 and flew[1][0] < -150 and flew[2][1] > 150
-    check("rise_attack", away and player.names() == ["Fall", "Land", "Attack"] and 0.25 < up[0] - KICK["lands"] < 0.4 and player.lost() == KICK["lost"] and all(e.names() == PLAIN and e.lost() > 0 for e in rest),
+    check("rise_attack", away and player.loose(*up) == [()] and player.names() == ["Fall", "Land", "Attack"] and 0.25 < up[0] - KICK["lands"] < 0.4 and player.lost() == KICK["lost"] and all(e.names() == PLAIN and e.lost() > 0 for e in rest),
           dict(phases=player.phases, lost=player.lost(), around=[e.names() for e in rest], flew=flew))
 
     for name, inputs, way in (("held", lambda t: go(t, right=1.0) + tap("Jump", t + 0.1) + go(t + 0.6), (0, 1)), ("a dash", lambda t: [at(t + 0.1, "dash_player", forward=0.0, right=-1.0)], (0, -1)),
@@ -220,7 +239,7 @@ def rise(check):
         roll = player.span("Roll") or [0, 0]
         went = player.moved(roll[0] - 0.02, roll[1])
         along, aside = went[0] * way[0] + went[1] * way[1], abs(went[0] * way[1]) + abs(went[1] * way[0])
-        check(f"rise_roll: direction {name}", player.names() == ["Fall", "Land", "Roll"] and 280 < along < 400 and aside < 40 and player.lost() == KICK["lost"],
+        check(f"rise_roll: direction {name}", player.loose(*roll) == [()] and player.names() == ["Fall", "Land", "Roll"] and 280 < along < 400 and aside < 40 and player.lost() == KICK["lost"],
               dict(phases=player.phases, went=went, lost=player.lost()))
 
     player, _ = felled(lambda t: [at(0.0, "press_input", button="Punch", pressed=True), at(2.9, "press_input", button="Punch", pressed=False)], 3.0)
@@ -276,6 +295,8 @@ def limits(check):
 
 
 PLAIN = ["Fall", "Land", "GetUp"]
+PICKUP = "/Script/MyGame.Pickup"
+LIMBS = ("upperarm_l", "upperarm_r", "calf_l", "calf_r")
 GROUPS = dict(knocked=knocked, floor=floor, rise=rise, limits=limits)
 
 

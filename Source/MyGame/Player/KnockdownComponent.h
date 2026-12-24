@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Engine/EngineTypes.h"
 #include "GameplayAbilitySpecHandle.h"
 #include "GameplayTagContainer.h"
 #include "KnockdownComponent.generated.h"
@@ -87,6 +88,20 @@ public:
 	/** A button pressed this many seconds before it landed still counts. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Knockdown, meta = (ClampMin = "0.0"))
 	float PressMemory = 0.25f;
+	/** The limbs that hang loose from the fall until it gets up (a move to get up with starts with none): each of these
+	 *  bones and all below it is moved by the physics, the rest of the body by the animation. Only for looks: a hit measures
+	 *  the capsule. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Knockdown|Loose limbs")
+	TArray<FName> LooseBones = { TEXT("upperarm_l"), TEXT("upperarm_r"), TEXT("calf_l"), TEXT("calf_r") };
+	/** The parts of a loose limb that keep the animation's angle to it: loose ankles roll the feet's toes into the floor. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Knockdown|Loose limbs")
+	TArray<FName> StiffBones = { TEXT("foot_l"), TEXT("foot_r") };
+	/** How much of a loose limb's pose is the physics', the rest the animation's. 0: no limb hangs loose. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Knockdown|Loose limbs", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float LooseWeight = 1.f;
+	/** Seconds from the animation's pose to the loose one, and back as it gets up. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Knockdown|Loose limbs", meta = (ClampMin = "0.01"))
+	float LooseBlendTime = 0.15f;
 
 	/** Grants the moves and listens for the hits that knock down. */
 	void Begin(UAssAbilitySystemComponent* InAbilitySystem);
@@ -121,6 +136,8 @@ private:
 	void SetOutOfReach();
 	void Give(const FGameplayTag& Tag);
 	void Face(const FVector& Direction) const;
+	/** How loose its limbs hang: 0 the animation's pose, 1 all of LooseWeight. */
+	void SetLoose(float Amount);
 	float Play(UAnimMontage* Montage) const;
 	AMyCharacter* GetChar() const;
 
@@ -140,6 +157,9 @@ private:
 	FGameplayAbilitySpecHandle RisingMove;
 	float StandUpTime = 0.f;
 	FTimerHandle RecoverTimer;
+	// How loose the limbs hang now, and the mesh's own collision, which the physics needs changed meanwhile
+	float Loose = 0.f;
+	TEnumAsByte<ECollisionEnabled::Type> MeshCollision = ECollisionEnabled::QueryOnly;
 	// The status tags this component gave
 	FGameplayTagContainer Given;
 };

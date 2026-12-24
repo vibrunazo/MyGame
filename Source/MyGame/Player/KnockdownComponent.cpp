@@ -8,6 +8,7 @@
 #include "AssTestProbe.h"
 #include "Abilities/GameplayAbilityTypes.h"
 #include "Animation/AnimMontage.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "GameplayEffectTypes.h"
@@ -22,6 +23,9 @@ namespace
 	// More than any stun's power: no stun lands on a body that was knocked down. Not Ass.Status.StunImmune, which makes
 	// every hit on it look blocked
 	constexpr float KnockedStunArmor = 1.0e6f;
+	// Seconds into the fall before the limbs hang loose: by then the turn to fall on its back, made in one frame, is over,
+	// or the arms would be whipped around by it
+	constexpr float LooseDelay = 0.05f;
 }
 
 UKnockdownComponent::UKnockdownComponent()
@@ -103,6 +107,10 @@ void UKnockdownComponent::Advance(float DeltaTime)
 	const AMyCharacter* Char = GetChar();
 	StateTime += DeltaTime;
 	KnockedTime += DeltaTime;
+	// back to the animation in time for a move to get up with (GetUp says why)
+	const bool bRises = Wanted.IsSet() && Wanted.GetValue() != EGetUp::Plain && StateTime >= MinDownTime - LooseBlendTime;
+	const bool bLoose = State == EKnockdownState::Falling ? StateTime >= LooseDelay : State == EKnockdownState::Down && !bRises;
+	SetLoose(FMath::FInterpConstantTo(Loose, bLoose ? 1.f : 0.f, DeltaTime, 1.f / LooseBlendTime));
 	switch (State)
 	{
 	case EKnockdownState::None:
@@ -167,6 +175,9 @@ void UKnockdownComponent::GetUp()
 		const FVector2D Held = Char->GetHeldDirection();
 		FVector Direction(Held.IsNearlyZero() ? WantedDirection : Held, 0.f);
 		if (Direction.IsNearlyZero() && How == EGetUp::Roll) Direction = -Char->GetActorForwardVector();
+		// a move starts with no loose limb: with one, the engine finishes the whole body's pose after the physics, and the
+		// move's hits, which are sampled then, would come later in the frame than any other move's
+		SetLoose(0.f);
 		if (!Direction.IsNearlyZero()) Face(Direction);
 		const FGameplayAbilitySpecHandle Move = Char->FindGrant(How == EGetUp::Attack ? RisingAttack : RisingRoll);
 		if (Move.IsValid() && AbilitySystem->TryActivateGrant(Move)) RisingMove = Move;
@@ -179,11 +190,33 @@ void UKnockdownComponent::Stop()
 	const bool bWasDown = IsKnockedDown();
 	State = EKnockdownState::None;
 	bRefused = false;
+	SetLoose(0.f);
 	if (!AbilitySystem) return;
 	if (bWasDown) AbilitySystem->ApplyModToAttribute(UAssAttributeSet::GetStunArmorAttribute(), EGameplayModOp::Additive, -KnockedStunArmor);
 	AbilitySystem->RemoveLooseGameplayTags(Given);
 	Given.Reset();
 	EndStagger();
+}
+
+void UKnockdownComponent::SetLoose(float Amount)
+{
+	Amount = LooseWeight > 0.f ? Amount : 0.f;
+	if (Amount == Loose) return;
+	USkeletalMeshComponent* Mesh = GetChar()->GetMesh();
+	const bool bStarts = Loose == 0.f, bEnds = Amount == 0.f;
+	Loose = Amount;
+	if (bStarts)
+	{
+		MeshCollision = Mesh->GetCollisionEnabled();
+		Mesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	}
+	for (const FName& Bone : LooseBones)
+	{
+		if (bStarts || bEnds) Mesh->SetAllBodiesBelowSimulatePhysics(Bone, bStarts, true);
+		Mesh->SetAllBodiesBelowPhysicsBlendWeight(Bone, Amount * LooseWeight, false, true);
+	}
+	for (const FName& Bone : StiffBones) Mesh->SetAllBodiesBelowPhysicsBlendWeight(Bone, 0.f, false, true);
+	if (bEnds) Mesh->SetCollisionEnabled(MeshCollision);
 }
 
 void UKnockdownComponent::EndStagger()
