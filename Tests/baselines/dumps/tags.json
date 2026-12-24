@@ -1808,9 +1808,27 @@
  "fact": {
   "assets": [],
   "children": [
+   "fact.bosskey",
    "fact.musicbox"
   ],
-  "code": [],
+  "code": [
+   "Source/MyGame/Props/ItemDataAsset.h: UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = \"Item\", meta = (Categories = \"fact\"))"
+  ],
+  "owner": null,
+  "source": "MyGame"
+ },
+ "fact.bosskey": {
+  "assets": [
+   "/Game/Blueprints/Items/DA_BossKey"
+  ],
+  "children": [],
+  "code": [
+   "Source/MyGame/Level/FloorBuilder.h: // is Fact_BossKey, placed in the treasure room's map. With none on the floor it isn't locked, so no floor can be a",
+   "Source/MyGame/MyGameplayTags.h: MYGAME_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Fact_BossKey);",
+   "Source/MyGame/Level/FloorBuilder.cpp: if (It->ItemData && It->ItemData->Fact == MyGameplayTags::Fact_BossKey) Key = *It;",
+   "Source/MyGame/Level/FloorBuilder.cpp: if (Fact != MyGameplayTags::Fact_BossKey || Count <= 0) return;",
+   "Source/MyGame/MyGameplayTags.cpp: UE_DEFINE_GAMEPLAY_TAG_COMMENT(Fact_BossKey, \"fact.bosskey\", \"A floor's fact: the player has the boss's key\");"
+  ],
   "owner": null,
   "source": "MyGame"
  },

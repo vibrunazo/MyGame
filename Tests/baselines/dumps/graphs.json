@@ -398,6 +398,13 @@
   "kind": "Blueprint",
   "parent": "/Game/Blueprints/Items/BP_PickupMeshActor.BP_PickupMeshActor_C"
  },
+ "/Game/Blueprints/Items/BP_PickupMeshActor_BossKey": {
+  "graphs": {
+   "UserConstructionScript": "(fn `UserConstructionScript`)\n"
+  },
+  "kind": "Blueprint",
+  "parent": "/Script/MyGame.PickupMeshActor"
+ },
  "/Game/Blueprints/Items/BP_PickupMeshActor_FireHands": {
   "graphs": {
    "UserConstructionScript": "(fn `UserConstructionScript`\n  (`parent.UserConstructionScript`))\n"
@@ -713,7 +720,7 @@
  },
  "/Game/UI/WBP_PickupText": {
   "graphs": {
-   "EventGraph": "(event `self.PreConstruct`\n  (params (IsDesignTime :type Boolean))\n  (`self.PlayAnimation` (`self.Intro`))\n  (`KismetSystemLibrary.Delay` 2.5)\n  (`self.PlayAnimation` (`self.Outro`)))\n\n(event `self.SetWidgetText`\n  (params (NewItem :type \"ItemDataAsset Object Reference\"))\n  (`TextBlock.SetText` (`self.ItemNameText`) (`|FormatText` \"{item}\" (`ItemDataAsset.ItemName` NewItem)))\n  (`TextBlock.SetText` (`self.DescriptionText`) (`ItemDataAsset.Description` NewItem)))\n"
+   "EventGraph": "(event `self.PreConstruct`\n  (params (IsDesignTime :type Boolean))\n  (`self.PlayAnimation` (`self.Intro`))\n  (`KismetSystemLibrary.Delay` 2.5)\n  (`self.PlayAnimation` (`self.Outro`)))\n"
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.PickupTextWidget"
