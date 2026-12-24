@@ -1700,6 +1700,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -1717,6 +1725,10 @@
     "recoverTime": 2,
     "risingAttack": "/Game/Abilities/Knockdown/AT_Rise_Attack.AT_Rise_Attack",
     "risingRoll": "/Game/Abilities/Knockdown/AT_Rise_Roll.AT_Rise_Roll",
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -4584,6 +4596,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -4601,6 +4621,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -10000,6 +10024,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -10017,6 +10049,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -13247,6 +13283,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -13264,6 +13308,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -16454,6 +16502,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -16471,6 +16527,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -19655,6 +19715,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -19672,6 +19740,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -22856,6 +22928,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -22873,6 +22953,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -26057,6 +26141,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -26074,6 +26166,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -28957,6 +29053,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -28974,6 +29078,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -31869,6 +31977,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -31886,6 +32002,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -34781,6 +34901,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -34798,6 +34926,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -37994,6 +38126,14 @@
     "getUpMontage": "/Game/Abilities/Knockdown/AM_Knockdown_GetUp.AM_Knockdown_GetUp",
     "landMontage": "/Game/Abilities/Knockdown/AM_Knockdown_Land.AM_Knockdown_Land",
     "landSound": "/Game/Audio/punch01verylowpitch_Cue1.punch01verylowpitch_Cue1",
+    "looseBlendTime": 0.15000000596046448,
+    "looseBones": [
+     "upperarm_l",
+     "upperarm_r",
+     "calf_l",
+     "calf_r"
+    ],
+    "looseWeight": 1,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -38011,6 +38151,10 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
+    "stiffBones": [
+     "foot_l",
+     "foot_r"
+    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
