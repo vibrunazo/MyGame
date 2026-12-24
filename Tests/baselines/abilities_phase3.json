@@ -93,8 +93,10 @@
    "dummy_damage": 15.0,
    "dummy_tags": [
     "Ass.Status.Airborne",
-    "Ass.Status.HitStun",
-    "Ass.Status.NoControl"
+    "Ass.Status.NoControl",
+    "Ass.Status.NoPawnBlock",
+    "Ass.Status.Staggered",
+    "Ass.Status.Unpushable"
    ],
    "dummy_rise": 45.7,
    "dummy_pushed": 343.3,
@@ -131,8 +133,10 @@
    "dummy_damage": 15.0,
    "dummy_tags": [
     "Ass.Status.Airborne",
-    "Ass.Status.HitStun",
-    "Ass.Status.NoControl"
+    "Ass.Status.NoControl",
+    "Ass.Status.NoPawnBlock",
+    "Ass.Status.Staggered",
+    "Ass.Status.Unpushable"
    ],
    "dummy_rise": 45.7,
    "dummy_pushed": 343.3,
@@ -164,8 +168,10 @@
    "dummy_damage": 15.0,
    "dummy_tags": [
     "Ass.Status.Airborne",
-    "Ass.Status.HitStun",
-    "Ass.Status.NoControl"
+    "Ass.Status.NoControl",
+    "Ass.Status.NoPawnBlock",
+    "Ass.Status.Staggered",
+    "Ass.Status.Unpushable"
    ],
    "dummy_rise": 81.6,
    "dummy_pushed": 343.7,
@@ -313,8 +319,10 @@
    "dummy_damage": 30.0,
    "dummy_tags": [
     "Ass.Status.Airborne",
-    "Ass.Status.HitStun",
-    "Ass.Status.NoControl"
+    "Ass.Status.NoControl",
+    "Ass.Status.NoPawnBlock",
+    "Ass.Status.Staggered",
+    "Ass.Status.Unpushable"
    ],
    "dummy_rise": 81.6,
    "dummy_pushed": 343.7,
@@ -382,8 +390,8 @@
    "dummy_damage": 15.0,
    "dummy_tags": [
     "Ass.Status.Airborne",
-    "Ass.Status.HitStun",
-    "Ass.Status.NoControl"
+    "Ass.Status.NoControl",
+    "Ass.Status.Staggered"
    ],
    "dummy_rise": 326.5,
    "dummy_pushed": 288.0,
