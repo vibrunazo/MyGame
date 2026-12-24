@@ -882,7 +882,7 @@
      "animTrack": {
       "animSegments": [
        {
-        "animEndTime": 0.6000000238418579,
+        "animEndTime": 1.2000000476837158,
         "animPlayRate": 1,
         "animReference": "/Game/Anims/Knockdown/KD_GetUp.KD_GetUp",
         "animStartTime": 0,
@@ -897,7 +897,7 @@
    ],
    "bEnableAutoBlendOut": true,
    "curves": {},
-   "length": 0.6000000238418579,
+   "length": 1.2000000476837158,
    "notifies": [],
    "sections": [
     {
@@ -6852,8 +6852,8 @@
   },
   "/Game/Anims/Knockdown/KD_GetUp": {
    "curves": {},
-   "frames": 18,
-   "length": 0.6000000238418579,
+   "frames": 36,
+   "length": 1.2000000476837158,
    "notifies": [],
    "root_motion": false
   },
