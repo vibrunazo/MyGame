@@ -1704,8 +1704,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -1725,10 +1725,6 @@
     "recoverTime": 2,
     "risingAttack": "/Game/Abilities/Knockdown/AT_Rise_Attack.AT_Rise_Attack",
     "risingRoll": "/Game/Abilities/Knockdown/AT_Rise_Roll.AT_Rise_Roll",
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -4600,8 +4596,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -4621,10 +4617,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -10028,8 +10020,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -10049,10 +10041,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -13287,8 +13275,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -13308,10 +13296,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -16506,8 +16490,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -16527,10 +16511,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -19719,8 +19699,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -19740,10 +19720,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -22932,8 +22908,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -22953,10 +22929,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -26145,8 +26117,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -26166,10 +26138,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -29057,8 +29025,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -29078,10 +29046,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -31981,8 +31945,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -32002,10 +31966,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -34905,8 +34865,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -34926,10 +34886,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
@@ -38130,8 +38086,8 @@
     "looseBones": [
      "upperarm_l",
      "upperarm_r",
-     "calf_l",
-     "calf_r"
+     "thigh_l",
+     "thigh_r"
     ],
     "looseWeight": 1,
     "maxDownTime": 1,
@@ -38151,10 +38107,6 @@
     "recoverTime": 2,
     "risingAttack": null,
     "risingRoll": null,
-    "stiffBones": [
-     "foot_l",
-     "foot_r"
-    ],
     "subobject": "KnockdownComponent",
     "throwBack": {
      "x": 300,
