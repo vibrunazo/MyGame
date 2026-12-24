@@ -266,7 +266,7 @@ B2 = dict(
 
 
 class _Boss2Moves(_Builder):
-    """A pattern on the second boss's moves (their slots): his own, and those of the enemies that introduce him, who
+    """A pattern on the second boss's moves (their slots): his own, and those of the enemies he brings to his floors, who
     answer the player as he does."""
     settings = dict(Seed=BOSS2_SEED, bCentreDistances=False, bCapZeroTimeFollowUpsOnly=False, bDrawsCarryOn=True)
 
@@ -383,7 +383,7 @@ def boss2():
     return b
 
 
-# The three enemies that introduce him (boss2_intro.py), one lesson each: one tactic, its first combo whose conditions hold.
+# The three enemies he brings to his floors (boss2_enemies.py), one lesson each: one tactic, its first combo whose conditions hold.
 # After its move each stands open for a while, longer than he ever does
 
 def gunner():
@@ -485,6 +485,6 @@ def write(name, b):
 
 
 def build():
-    """Writes the tree's pattern assets (the second boss's is boss2.build_pattern's, his introductions'
-    boss2_intro.build_pattern's); returns their paths."""
+    """Writes the tree's pattern assets (the second boss's is boss2.build_pattern's, his floors' enemies'
+    boss2_enemies.build_pattern's); returns their paths."""
     return [write(name, make()) for name, make in [(n, (lambda r=r: melee(*r))) for n, r in KINDS.items()] + [("PA_Boss", boss)]]

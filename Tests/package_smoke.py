@@ -5,8 +5,8 @@ three times through ctx.run_game (its own executable, offscreen, a saved folder 
   menu       the main menu map loads
   run        a seeded run straight into LevelPersistent: the level builds (the Tiles line), every room streams in
              (Tiles ready) and every room's room master registers
-  floor2     the same run's second floor (-Floor=2 -Room=boss): it builds, ends in the second boss's room with the three
-             that introduce him right before it, in order, and the player starts in his
+  floor2     the same run's second floor (-Floor=2 -Room=boss): it builds, ends in the second boss's room, the three
+             enemies he brings stand in its fight rooms (none on the first floor), and the player starts in his room
   assets     no package missing from the build (a path the cooker couldn't see: SkipPackage / Failed to find)
   clean      no Error / Fatal / Ensure lines (minus known engine noise)
   ai         every enemy is possessed by the game's AI controller (AMyCharacter::PossessedBy logs "has no game AI"
@@ -20,7 +20,7 @@ import re
 NOISE = re.compile(r"Wintab|aqProf|PixGpu|Vtune|UnifiedError|Error test|Error with|FError")
 
 
-INTRODUCTIONS = ["TileIntroShot", "TileIntroLeap", "TileIntroEscape"]  # the rooms before the second boss's, in order
+FLOOR_ENEMIES = {"BP_EnemyGunner_C", "BP_EnemyLeaper_C", "BP_EnemyBreaker_C"}  # the second boss's, on his floors (AFloorBuilder::PlaceFloorEnemies logs each)
 
 
 def suite(ctx):
@@ -32,8 +32,7 @@ def suite(ctx):
     menu_log, run_log, floor2_log = (r.log.read_text(errors="replace") for r in (menu, run, floor2))
     rooms2, grid2 = re.findall(r"Room Level: (\w[\w-]*)", floor2_log), re.search(r"Warning: Tiles: (.*)", floor2_log)
     planned2 = grid2.group(1).count("Coord:") if grid2 else 0
-    walk2 = re.findall(r"Room: ([\w-]+)", grid2.group(1)) if grid2 else []  # in the walk's order, a treasure room after it
-    before_boss = walk2[:walk2.index("TileBoss02")][-3:] if "TileBoss02" in walk2 else []
+    brought, brought2 = (re.findall(r"Floor enemy: (\w+) in place of", log) for log in (run_log, floor2_log))
     started = re.search(r"Moved the player to room \d+, tile [-\d]+,[-\d]+", floor2_log)  # -Room=boss
     rooms = len(re.findall(r"Room Level:", run_log))
     grid = re.search(r"Warning: Tiles: (.*)", run_log)
@@ -45,8 +44,8 @@ def suite(ctx):
         "menu": ("LoadMap(/Game/Maps/MainMenu)" in menu_log, f"menu run: {menu.outcome}"),
         "run": (bool(grid) and "Tiles ready: " in run_log and rooms == planned, f"rooms {rooms}/{planned}, run: {run.outcome}"),
         "floor2": ("Tiles ready: " in floor2_log and len(rooms2) == planned2 and "TileBoss02" in rooms2 and "TileBoss01" not in rooms2
-                   and before_boss == INTRODUCTIONS and set(INTRODUCTIONS) <= set(rooms2) and bool(started),
-                   f"rooms {len(rooms2)}/{planned2}, boss rooms {[r for r in rooms2 if 'Boss' in r]}, before his {before_boss}, "
+                   and set(brought2) == FLOOR_ENEMIES and not brought and bool(started),
+                   f"rooms {len(rooms2)}/{planned2}, boss rooms {[r for r in rooms2 if 'Boss' in r]}, his enemies {brought2} (floor 1: {brought}), "
                    f"started in {started.group(0) if started else 'no room'}, run: {floor2.outcome}"),
         "assets": (not missing, f"missing {missing[:10]}"),
         "clean": (not bad, f"{len(bad)} error lines: {[l[:160] for l in bad[:5]]}"),

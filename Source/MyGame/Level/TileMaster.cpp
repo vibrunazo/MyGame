@@ -68,6 +68,20 @@ void ATileMaster::AddNewCharToTile(AMyCharacter* Char)
 	Char->OnDieDelegate.AddUObject(this, &ATileMaster::OnCharDied);
 }
 
+AMyCharacter* ATileMaster::ReplaceChar(AMyCharacter* Old, TSubclassOf<AMyCharacter> NewClass)
+{
+	const FVector Location = Old->GetActorLocation();
+	const FRotator Rotation = Old->GetActorRotation();
+	CharsToKill.Remove(Old);
+	Old->Destroy();
+	FActorSpawnParameters Params;
+	Params.bNoFail = true;
+	Params.OverrideLevel = GetLevel();
+	AMyCharacter* New = GetWorld()->SpawnActor<AMyCharacter>(NewClass, Location, Rotation, Params);
+	AddNewCharToTile(New);
+	return New;
+}
+
 // Called every frame
 void ATileMaster::Tick(float DeltaTime)
 {

@@ -50,9 +50,9 @@ kind = "pie"
 run = "Tests/boss2.py:suite"       # the second boss: its pattern's phases, reactions and moves, in play
 
 [[suite]]
-name = "boss2-intro"
+name = "boss2-enemies"
 kind = "pie"
-run = "Tests/boss2_intro.py:suite" # the three enemies that introduce him, and their rooms before his on floor 2
+run = "Tests/boss2_enemies.py:suite" # the three enemies he brings to his floors, among the regular ones
 
 [[suite]]
 name = "dumps"

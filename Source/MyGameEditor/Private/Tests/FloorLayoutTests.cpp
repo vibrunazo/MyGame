@@ -166,55 +166,49 @@ bool FFloorLayoutBossByFloorTest::RunTest(const FString& Parameters)
 	return true;
 }
 
-// The tiles that introduce the second boss stand right before its room, in their order, on its first floor (2) and on no
-// other; every other tile, and every other floor, is as it is without them
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFloorLayoutBossIntroductionsTest, "MyGame.Layout.BossIntroductions", EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
-bool FFloorLayoutBossIntroductionsTest::RunTest(const FString& Parameters)
+// The enemies a floor's boss brings take a share of each fight tile's places, rounded up, all of them turn up before any
+// comes a second time, and a seed always deals them the same way
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFloorLayoutFloorEnemiesTest, "MyGame.Layout.FloorEnemies", EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+bool FFloorLayoutFloorEnemiesTest::RunTest(const FString& Parameters)
 {
-	TArray<UTileTemplate*> Plain = MakeCatalogue();
-	UTileTemplate* Second = MakeTemplate(ETileType::Boss, 9, true);
-	Second->BossNumber = 2;
-	Plain.Add(Second);
-	TArray<UTileTemplate*> Intros;
-	for (int32 i = 0; i < 3; i++)
-	{
-		UTileTemplate* Intro = MakeTemplate(ETileType::Enemies, 1, true);
-		Intro->IntroducesBoss = 2;
-		Intro->IntroOrder = i + 1;
-		Intros.Add(Intro);
-	}
-	// among the others in the catalogue, and not in their order: neither decides anything
-	TArray<UTileTemplate*> Catalogue = Plain;
-	Catalogue.Insert(Intros[2], 0);
-	Catalogue.Insert(Intros[0], 4);
-	Catalogue.Add(Intros[1]);
+	const TArray<int32> Enemies = { 1, 3, 2, 0, 3, 5 }, Wanted = { 1, 1, 1, 0, 1, 2 };
+	const int32 NumKinds = 3;
 	int32 Failures = 0;
-	auto Fail = [&](int32 Seed, int32 Floor, const TCHAR* What)
+	auto Fail = [&](int32 Seed, const TCHAR* What)
 	{
-		if (Failures++ < 20) AddError(FString::Printf(TEXT("seed %d, floor %d: %s"), Seed, Floor, What));
+		if (Failures++ < 20) AddError(FString::Printf(TEXT("seed %d: %s"), Seed, What));
 	};
+	TSet<int32> FirstKinds;
 	for (int32 Seed = 1; Seed <= 500; Seed++)
 	{
-		for (int32 Floor = 1; Floor <= 5; Floor++)
+		FRandomStream Stream(Seed), Again(Seed);
+		const TArray<FFloorEnemyPick> Picks = FFloorLayoutGenerator::DealFloorEnemies(Enemies, NumKinds, 0.33f, Stream);
+		const TArray<FFloorEnemyPick> Repeat = FFloorLayoutGenerator::DealFloorEnemies(Enemies, NumKinds, 0.33f, Again);
+		TArray<int32> PerTile, PerKind;
+		PerTile.Init(0, Enemies.Num());
+		PerKind.Init(0, NumKinds);
+		TSet<FIntPoint> Places;
+		for (int32 i = 0; i < Picks.Num(); i++)
 		{
-			const int32 NumTiles = 5 + Floor, FirstIntro = NumTiles - 1 - Intros.Num();
-			const FFloorLayout With = Generate(Seed, NumTiles, Catalogue, Floor), Without = Generate(Seed, NumTiles, Plain, Floor);
-			if (With.Tiles.Num() != Without.Tiles.Num())
+			const FFloorEnemyPick& Pick = Picks[i];
+			if (!Enemies.IsValidIndex(Pick.Tile) || Pick.Enemy < 0 || Pick.Enemy >= Enemies[Pick.Tile] || !PerKind.IsValidIndex(Pick.Kind))
 			{
-				Fail(Seed, Floor, TEXT("another number of tiles"));
+				Fail(Seed, TEXT("a pick of no enemy or no kind"));
 				continue;
 			}
-			for (int32 i = 0; i < With.Tiles.Num(); i++)
-			{
-				const FPlannedTile& A = With.Tiles[i];
-				const FPlannedTile& B = Without.Tiles[i];
-				const bool bIntro = Floor == 2 && i >= FirstIntro && i < NumTiles - 1;
-				if (A.Coord != B.Coord || A.bMinibossReward != B.bMinibossReward) Fail(Seed, Floor, TEXT("the floor's shape or its reward room changed"));
-				if (A.Template != (bIntro ? Intros[i - FirstIntro] : B.Template.Get())) Fail(Seed, Floor, bIntro ? TEXT("an introduction isn't in its place") : TEXT("another tile changed"));
-			}
+			PerTile[Pick.Tile]++;
+			PerKind[Pick.Kind]++;
+			Places.Add(FIntPoint(Pick.Tile, Pick.Enemy));
+			if (FMath::Max(PerKind) - FMath::Min(PerKind) > 1) Fail(Seed, TEXT("a kind came again before all had come"));
+			if (!Repeat.IsValidIndex(i) || Repeat[i].Tile != Pick.Tile || Repeat[i].Enemy != Pick.Enemy || Repeat[i].Kind != Pick.Kind) Fail(Seed, TEXT("dealt twice, two deals"));
 		}
+		if (PerTile != Wanted) Fail(Seed, TEXT("not a third of each tile's enemies, rounded up"));
+		if (Places.Num() != Picks.Num()) Fail(Seed, TEXT("one enemy picked twice"));
+		if (Picks.Num()) FirstKinds.Add(Picks[0].Kind);
 	}
-	ReleaseCatalogue(Catalogue);
+	TestEqual(TEXT("any of the kinds can be the floor's first"), FirstKinds.Num(), NumKinds);
+	FRandomStream Stream(1);
+	TestEqual(TEXT("a boss that brings none changes nothing"), FFloorLayoutGenerator::DealFloorEnemies(Enemies, 0, 0.33f, Stream).Num(), 0);
 	return true;
 }
 

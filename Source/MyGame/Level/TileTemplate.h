@@ -37,14 +37,14 @@ public:
 	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (ClampMin = "1", EditCondition = "TileType == ETileType::Boss"))
 	int32 BossNumber = 1;
 
-	// An enemies tile that introduces a boss: that boss's number (0: an ordinary tile). It's never picked at random: on
-	// the first floor that ends in that boss, these tiles take the walk's last places before its room
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (ClampMin = "0", EditCondition = "TileType == ETileType::Enemies"))
-	int32 IntroducesBoss = 0;
+	// A boss tile: the enemies that stand among the regular ones on the floors that end in this boss (his moves, one
+	// each, so the player has met them before he uses them). They take the places of some of each fight tile's enemies
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (EditCondition = "TileType == ETileType::Boss"))
+	TArray<TSoftClassPtr<class AEnemyCharBase>> FloorEnemies;
 
-	// Which of a boss's introductions comes first: the lowest, the highest right before the boss
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (EditCondition = "IntroducesBoss > 0"))
-	int32 IntroOrder = 0;
+	// How many of a fight tile's enemies they replace: this share of them, rounded up (so at least one in every tile)
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, meta = (ClampMin = "0", ClampMax = "1", EditCondition = "TileType == ETileType::Boss"))
+	float FloorEnemyShare = 0.33f;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere)
 	bool bIsWalled = false;
 	UPROPERTY(BlueprintReadOnly, EditAnywhere)

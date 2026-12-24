@@ -1,6 +1,5 @@
 #include "FloorLayout.h"
 #include "TileTemplate.h"
-#include "Algo/StableSort.h"
 
 namespace
 {
@@ -15,13 +14,12 @@ namespace
 
 		bool IsFree(FIntPoint Coord) const { return !Layout.Find(Coord); }
 
-		// Tiles of a type, and of a difficulty unless it's negative, and doored or not unless IsDoored is negative. Never
-		// the ones that introduce a boss: those have places of their own (AddIntroductions)
+		// Tiles of a type, and of a difficulty unless it's negative, and doored or not unless IsDoored is negative
 		TArray<UTileTemplate*> TemplatesOfType(ETileType Type, int32 Difficulty = -1, int8 IsDoored = -1) const
 		{
 			return Catalogue.FilterByPredicate([&](const UTileTemplate* Room)
 			{
-				return Room && Room->TileType == Type && Room->IntroducesBoss == 0 && (Difficulty < 0 || Room->Difficulty == Difficulty)
+				return Room && Room->TileType == Type && (Difficulty < 0 || Room->Difficulty == Difficulty)
 					&& (IsDoored < 0 || Room->bIsDoored == (IsDoored != 0));
 			});
 		}
@@ -121,27 +119,6 @@ namespace
 			}
 		}
 
-		// The tiles that introduce the floor's boss take the walk's last places before its room, on that boss's first floor
-		// of the run. They replace what the walk picked there and draw nothing, so the floor keeps its shape, and a floor
-		// with none is exactly as it was. The start room keeps its place; a miniboss reward stays where the walk put it
-		void AddIntroductions(const FFloorLayoutParams& Params)
-		{
-			const int32 BossIndex = Params.NumTiles - 1;
-			if (!Layout.Tiles.IsValidIndex(BossIndex) || Params.Floor > BossNumbers(TemplatesOfType(ETileType::Boss)).Num()) return;
-			const UTileTemplate* Boss = Layout.Tiles[BossIndex].Template;
-			if (!Boss || Boss->TileType != ETileType::Boss) return;
-			TArray<UTileTemplate*> Introductions = Catalogue.FilterByPredicate([Boss](const UTileTemplate* Tile)
-			{
-				return Tile && Tile->TileType == ETileType::Enemies && Tile->IntroducesBoss == Boss->BossNumber;
-			});
-			Algo::StableSortBy(Introductions, &UTileTemplate::IntroOrder);
-			for (int32 i = 0; i < Introductions.Num(); i++)
-			{
-				const int32 Place = BossIndex - Introductions.Num() + i;
-				if (Place > 0) Layout.Tiles[Place].Template = Introductions[i];
-			}
-		}
-
 		// The treasure room: next to a random room between the second and the one before the boss, on its first free
 		// side, never next to the boss. Up to 20 tries; the level can end up without one
 		void AddTreasure(const FFloorLayoutParams& Params)
@@ -173,7 +150,35 @@ FFloorLayout FFloorLayoutGenerator::Generate(const FFloorLayoutParams& Params, c
 {
 	FLayoutBuild Build{ Catalogue, Stream, {} };
 	Build.Walk(Params);
-	Build.AddIntroductions(Params);
 	Build.AddTreasure(Params);
 	return MoveTemp(Build.Layout);
+}
+
+TArray<FFloorEnemyPick> FFloorLayoutGenerator::DealFloorEnemies(const TArray<int32>& EnemiesPerTile, int32 NumKinds, float Share, FRandomStream& Stream)
+{
+	TArray<FFloorEnemyPick> Picks;
+	if (NumKinds <= 0) return Picks;
+	auto Draw = [&Stream](TArray<int32>& From)
+	{
+		const int32 At = Stream.RandRange(0, From.Num() - 1), Drawn = From[At];
+		From.RemoveAt(At);
+		return Drawn;
+	};
+	auto Fill = [](TArray<int32>& Numbers, int32 Num) { for (int32 i = 0; i < Num; i++) Numbers.Add(i); };
+	TArray<int32> Bag;
+	for (int32 Tile = 0; Tile < EnemiesPerTile.Num(); Tile++)
+	{
+		TArray<int32> Enemies;
+		Fill(Enemies, EnemiesPerTile[Tile]);
+		const int32 Wanted = FMath::Min(FMath::CeilToInt32(Enemies.Num() * Share), Enemies.Num());
+		for (int32 i = 0; i < Wanted; i++)
+		{
+			if (Bag.Num() == 0) Fill(Bag, NumKinds);
+			FFloorEnemyPick& Pick = Picks.AddDefaulted_GetRef();
+			Pick.Tile = Tile;
+			Pick.Enemy = Draw(Enemies);
+			Pick.Kind = Draw(Bag);
+		}
+	}
+	return Picks;
 }

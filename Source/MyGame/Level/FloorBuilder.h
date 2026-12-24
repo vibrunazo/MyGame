@@ -250,6 +250,8 @@ private:
 	// Every room is in (or loading gave up): unfreeze and dress the rooms
 	void OnTilesReady();
 	bool bTilesReady = false;
+	// Puts the enemies the floor's boss brings (UTileTemplate::FloorEnemies) among the regular ones of its fight tiles
+	void PlaceFloorEnemies();
 	void DressTile(const FTileCoord& Coord, const FTileState& Room);
 	// A core ticker, not a world timer: world timers run on dilated time, and the world is frozen while rooms stream
 	FTSTicker::FDelegateHandle LoadingTimeout;

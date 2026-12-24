@@ -8,6 +8,7 @@
 #include "RunSubsystem.h"
 #include "TileDressing.h"
 #include "../MyGameInstance.h"
+#include "../Player/EnemyCharBase.h"
 
 #include "Components/BillboardComponent.h"
 #include "Components/BoxComponent.h"
@@ -168,6 +169,7 @@ void AFloorBuilder::OnTilesReady()
 {
 	if (bTilesReady) return;
 	bTilesReady = true;
+	PlaceFloorEnemies();
 	GetWorldSettings()->SetTimeDilation(1.0f);
 	UE_LOG(LogTemp, Display, TEXT("Tiles ready: %d tiles streamed in, the game unfrozen"), Tiles.Num());
 	for (auto&& Tile : Tiles) DressTile(Tile.Key, Tile.Value);
@@ -180,6 +182,47 @@ void AFloorBuilder::OnTilesReady()
 		{
 			if (!MoveToRoom(StartRoom)) UE_LOG(LogTemp, Error, TEXT("-Room=%d: no such room, or no free spot in it"), StartRoom);
 		}));
+	}
+}
+
+// Some of each fight tile's enemies, placed or spawned, give their places to the ones the floor's boss brings. Done once
+// every tile is in, in the walk's order, so it doesn't depend on the order they streamed in; the draws come from a stream
+// of their own, so the floor, its spawners and its loot are what they are without them.
+void AFloorBuilder::PlaceFloorEnemies()
+{
+	const FPlannedTile* Boss = Layout.Tiles.FindByPredicate([](const FPlannedTile& Tile) { return Tile.Template && Tile.Template->TileType == ETileType::Boss; });
+	if (!Boss || !RandomStream) return;
+	TArray<TSubclassOf<AEnemyCharBase>> Kinds;
+	for (const TSoftClassPtr<AEnemyCharBase>& Kind : Boss->Template->FloorEnemies)
+	{
+		if (UClass* Loaded = Kind.LoadSynchronous()) Kinds.Add(Loaded);
+		else UE_LOG(LogTemp, Error, TEXT("Floor enemy %s of %s didn't load"), *Kind.ToString(), *Boss->Template->GetName());
+	}
+	TArray<ATileMaster*> Masters;
+	TArray<TArray<AMyCharacter*>> Enemies;
+	TArray<int32> Counts;
+	for (const FPlannedTile& Planned : Layout.Tiles)
+	{
+		const FTileState* Tile = GetTileAt(FTileCoord(Planned.Coord.X, Planned.Coord.Y));
+		if (!Tile || !Tile->TileMasterRef || !Tile->Template || Tile->Template->TileType != ETileType::Enemies) continue;
+		TArray<AMyCharacter*> Chars = Tile->TileMasterRef->GetChars();
+		Chars.Sort([](const AMyCharacter& A, const AMyCharacter& B)
+		{
+			const FVector First = A.GetActorLocation(), Second = B.GetActorLocation();
+			return First.X != Second.X ? First.X < Second.X : First.Y < Second.Y;
+		});
+		Masters.Add(Tile->TileMasterRef);
+		Counts.Add(Chars.Num());
+		Enemies.Add(MoveTemp(Chars));
+	}
+	FRandomStream Stream((int32)HashCombine(GetTypeHash(RandomStream->GetInitialSeed()), FCrc::StrCrc32(TEXT("FloorEnemies"))));
+	for (const FFloorEnemyPick& Pick : FFloorLayoutGenerator::DealFloorEnemies(Counts, Kinds.Num(), Boss->Template->FloorEnemyShare, Stream))
+	{
+		AMyCharacter* Old = Enemies[Pick.Tile][Pick.Enemy];
+		const FString OldClass = Old->GetClass()->GetName();
+		Masters[Pick.Tile]->ReplaceChar(Old, Kinds[Pick.Kind]);
+		UE_LOG(LogTemp, Display, TEXT("Floor enemy: %s in place of %s, tile %s"), *Kinds[Pick.Kind]->GetName(), *OldClass,
+			*GetTileFromLoc(Masters[Pick.Tile]->GetActorLocation()).ToString());
 	}
 }
 

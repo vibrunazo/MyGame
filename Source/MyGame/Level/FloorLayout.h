@@ -61,8 +61,21 @@ struct FFloorLayout
 	const FPlannedTile* Find(FIntPoint Coord) const { return Tiles.FindByPredicate([Coord](const FPlannedTile& R) { return R.Coord == Coord; }); }
 };
 
+// One of a fight tile's enemies that gives its place to one of the floor's own (UTileTemplate::FloorEnemies)
+struct FFloorEnemyPick
+{
+	int32 Tile = 0;
+	int32 Enemy = 0;
+	int32 Kind = 0;
+};
+
 struct MYGAME_API FFloorLayoutGenerator
 {
 	// Same params, catalogue (in the same order) and stream state give the same layout
 	static FFloorLayout Generate(const FFloorLayoutParams& Params, const TArray<UTileTemplate*>& Catalogue, FRandomStream& Stream);
+
+	// Which enemies of each fight tile (their number per tile, in the walk's order) become which of the floor's own kinds:
+	// Share of each tile's, rounded up. The kinds are dealt from a bag that is filled again once it's empty, so all of them
+	// turn up before any comes a second time
+	static TArray<FFloorEnemyPick> DealFloorEnemies(const TArray<int32>& EnemiesPerTile, int32 NumKinds, float Share, FRandomStream& Stream);
 };

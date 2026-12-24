@@ -1,8 +1,9 @@
-"""The three enemies that introduce the second boss, each with one of his moves, and the closed rooms they wait in. Run
-`build()` in the editor to write their assets again; the assets are committed, this script is how they were made.
+"""The three enemies the second boss brings to his floors, each with one of his moves. Run `build()` in the editor to write
+their assets again; the assets are committed, this script is how they were made.
 
-Each stands alone in a closed room right before the boss's, on the first floor that ends in him (floor 2), so the player
-learns one move at a time (UTileTemplate::IntroducesBoss and IntroOrder place the rooms, in the order of ENEMIES):
+They stand among the regular enemies of every fight room on the floors that end in him (floor 2 first), so the player has
+met each move before he uses it: his tile template names them (UTileTemplate::FloorEnemies), and AFloorBuilder deals them
+over the rooms, in the places of a third of each room's enemies.
 
   enemy    the boss's move   what it teaches
   Gunner   Shot              an attack in his reach, or a straight retreat, is answered with the shot; after a shot he
@@ -19,17 +20,14 @@ import unreal
 from mygame_tools import boss2, patterns
 
 CHARS = "/Game/Blueprints/Chars"
-TILES = "/Game/Maps/Tiles"
-BOSS_NUMBER = 2
+BOSS_TILE = "/Game/Maps/Tiles/DA_TileBoss02"
+SHARE = 0.33  # of each fight room's enemies, rounded up
 MESH_SCALE = (1.0, 1.0, 1.1)
 ATTACK = 0.6
-# a room is a copy of `room` without what's in `cleared` (and without its spawners and enemies)
-OPEN_ROOM = dict(room="Tile01-01", cleared=("SM_Floor2", "SM_Floor3", "SM_Floor4"))  # a flat floor, nothing on it
 ENEMIES = (
-    dict(name="Gunner", moves=("Shot",), health=120.0, color=(0.85, 0.5, 0.08), tile="TileIntroShot", place=(0.0, 450.0),
-         room="Tile02-03", cleared=()),  # four pillars to hide behind
-    dict(name="Leaper", moves=("Lunge",), health=150.0, color=(0.45, 0.1, 0.55), tile="TileIntroLeap", place=(0.0, 450.0), **OPEN_ROOM),
-    dict(name="Breaker", moves=("Swipe", "Escape"), health=200.0, color=(0.1, 0.5, 0.5), tile="TileIntroEscape", place=(0.0, 450.0), **OPEN_ROOM),
+    dict(name="Gunner", moves=("Shot",), health=120.0, color=(0.85, 0.5, 0.08)),
+    dict(name="Leaper", moves=("Lunge",), health=150.0, color=(0.45, 0.1, 0.55)),
+    dict(name="Breaker", moves=("Swipe", "Escape"), health=200.0, color=(0.1, 0.5, 0.5)),
 )
 
 
@@ -85,40 +83,17 @@ def build_character(enemy):
     return path
 
 
-def build_tile(order, enemy):
-    """The enemy's closed room and its data asset."""
-    tile, library = enemy["tile"], unreal.EditorLoadingAndSavingUtils
-    if not unreal.EditorAssetLibrary.does_asset_exist(f"{TILES}/{tile}"):
-        # saved under the new name: a copied world asset can't be opened in the session that copied it
-        library.load_map(f"{TILES}/{enemy['room']}")
-        if not library.save_map(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), f"{TILES}/{tile}"):
-            raise RuntimeError(f"{tile} didn't save")
-    library.load_map(f"{TILES}/{tile}")
-    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-    if world.get_name() != tile:
-        raise RuntimeError(f"{tile} isn't the open map, {world.get_name()} is")
-    actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    for actor in actors.get_all_level_actors():
-        if isinstance(actor, (unreal.Spawner, unreal.EnemyCharBase)) or actor.get_actor_label() in enemy["cleared"]:
-            actors.destroy_actor(actor)
-    name = f"BP_Enemy{enemy['name']}"
-    # facing the side the walk mostly comes from (-Y)
-    new = actors.spawn_actor_from_class(unreal.load_class(None, f"{character_path(enemy['name'])}.{name}_C"),
-                                        unreal.Vector(*enemy["place"], 96.0), unreal.Rotator(yaw=-90.0))
-    new.set_actor_label(name)
-    if not unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level():
-        raise RuntimeError(f"{tile} didn't save with its enemy")
-    data = boss2._duplicate(f"{TILES}/DA_{enemy['room']}", f"{TILES}/DA_{tile}")
-    for prop, value in (("level", unreal.load_asset(f"{TILES}/{tile}")), ("introduces_boss", BOSS_NUMBER), ("intro_order", order)):
-        data.set_editor_property(prop, value)
-    boss2._save(data)
-    return [tile, sorted(a.get_actor_label() for a in actors.get_all_level_actors())]
+def name_on_floor():
+    """The boss's tile template names them: his floors have them."""
+    tile = unreal.load_asset(BOSS_TILE)
+    tile.set_editor_property("floor_enemies", [unreal.load_class(None, f"{character_path(e['name'])}.BP_Enemy{e['name']}_C") for e in ENEMIES])
+    tile.set_editor_property("floor_enemy_share", SHARE)
+    boss2._save(tile)
+    return [str(kind) for kind in tile.get_editor_property("floor_enemies")]
 
 
 def build():
     """Everything, in the order the assets need each other; returns what was written."""
-    out = []
-    for order, enemy in enumerate(ENEMIES, 1):
-        # the pattern before the controller that names it, the controller before the character, the character before its room
-        out.append([build_pattern(enemy), build_controller(enemy), build_character(enemy), build_tile(order, enemy)])
-    return out
+    # the pattern before the controller that names it, the controller before the character, the characters before the tile
+    out = [[build_pattern(enemy), build_controller(enemy), build_character(enemy)] for enemy in ENEMIES]
+    return out + [name_on_floor()]

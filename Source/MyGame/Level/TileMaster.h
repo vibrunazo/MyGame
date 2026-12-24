@@ -19,6 +19,8 @@ public:
 	TArray<class AMyCharacter*> GetChars();
 	void AggroAll(APawn* PlayerRef);
 	void AddNewCharToTile(AMyCharacter* Char);
+	// Another enemy in the place of one of this tile's, which is gone; returns the new one
+	AMyCharacter* ReplaceChar(AMyCharacter* Old, TSubclassOf<AMyCharacter> NewClass);
 	UFUNCTION()
 	void OnCharDied(class AMyCharacter* WhoDied);
 
