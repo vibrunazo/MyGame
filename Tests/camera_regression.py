@@ -17,6 +17,9 @@ Scenarios (each starts from the same spot, enemies frozen):
   dashes       dash right, dash left
   tile_change  walk right into the next tile
 
+And through a door (door_check, no baseline): the camera is on the new room soon after the player crosses the wall's
+line, and pacing in the doorway doesn't flip it.
+
 Per scenario: how far the camera travelled (xy and z separately), how far the player did, the camera's travel while
 the player stood still, its yaw/pitch/FoV range, "busy-ness" (camera direction reversals per second), and the sideways
 look-ahead (camera Y minus player Y: positive looks right) at the end and its range.
@@ -35,7 +38,7 @@ BASELINE = Path(__file__).resolve().parent / "baselines" / "camera_room.json"
 
 def freeze_enemies():
     for c in tool("list_characters"):
-        if c["team"] == 1:
+        if c["team"] == 1 and c.get("health", 0) > 0:
             tool("set_ai_enabled", actor_path=c["path"], enabled=False, show_player=False)
 
 
@@ -129,13 +132,17 @@ def suite(ctx):
     for name, m in expected.items():
         got = numbers.get(name, {})
         problems += [f"{name}.{k}: {v} -> {got.get(k)}" for k, v in m.items() if got.get(k) != v]
+    door = door_check()
+    print(f"  door {door}")
+    if not door["pass"]:
+        problems.append(f"door: {door}, expected the camera on the new room within 0.4 s of the wall, and still while pacing")
     cut = cutaway_check()
     (ctx.out / "cutaway.json").write_text(json.dumps(cut, indent=1))
     for room, r in cut.items():
         print(f"  cutaway {room}: " + ("ok" if r["pass"] else f"lowered {r['lowered']}, expected {r['expected']}"))
         if not r["pass"]:
             problems.append(f"cutaway {room}: lowered {r['lowered']}, expected {r['expected']}")
-    return {"ok": not problems, "checks": 3 + len(expected) + len(cut), "problems": problems,
+    return {"ok": not problems, "checks": 4 + len(expected) + len(cut), "problems": problems,
             "files": {"camera.json": None, BASELINE.name: "Tests/baselines/" + BASELINE.name, "cutaway.json": None}}
 
 
@@ -150,6 +157,34 @@ def run_all():
         results[name] = {"metrics": metrics(samples), "samples": samples}
         print(name, results[name]["metrics"])
     return results
+
+
+def door_check():
+    """MyGame#49. Into the doored room beyond (700, 2000), where the game puts the player 64 cm past the wall: the camera
+    waited for 150 and stayed on the old room until he walked on. Then, the room cleared and its doors open, in the doorway."""
+    x, y = 700.0, 2000.0
+    tool("teleport_player", x=x - 160.0, y=y, z=floor_z(x - 160.0, y) + 100)
+    wait_game(1.5)
+    s = play([at(0.1, "move_input", forward=0.45, right=0.0), at(1.6, "move_input", forward=0.0, right=0.0)], 3.0)
+    cross = next((i for i, r in enumerate(s) if r[7] >= x), None)
+    out = {"crossed": cross is not None}
+    if cross is not None:
+        end = s[-1][1:4]
+        way = math.dist(s[cross][1:4], end)
+        there = next(i for i in range(cross, len(s)) if math.dist(s[i][1:4], end) <= 0.05 * way)
+        out.update(camera_cm=round(way), there_s=round(s[there][0] - s[cross][0], 2), there_cm=round(s[there][7] - x))
+    # pacing 30 cm to each side of the wall's line
+    size = tool("level_state")["tile_size"]
+    for c in tool("list_characters"):
+        if c["team"] == 1 and c.get("health", 0) > 0 and [round(c["location"][k] / size[k]) for k in (0, 1)] == [1, 1]:
+            tool("kill_character", actor_path=c["path"])
+    z = floor_z(x + 160.0, y) + 100
+    tool("teleport_player", x=x + 160.0, y=y, z=z)
+    wait_game(2.0)
+    s = play([at(0.1 + 0.25 * k, "teleport_player", x=x + (30.0 if k % 2 else -30.0), y=y, z=z) for k in range(8)], 2.3)
+    out["paced_cm"] = round(max(math.dist(r[1:4], s[0][1:4]) for r in s))
+    out["pass"] = out["crossed"] and out["camera_cm"] > 1000 and out["there_s"] <= 0.4 and out["paced_cm"] < 100
+    return out
 
 
 def cutaway_check():

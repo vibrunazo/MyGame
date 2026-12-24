@@ -47,10 +47,11 @@ public:
 	float FollowSmoothTime = 0.45f;
 	// Seconds to ease over into another room
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Framing")
-	float TransitionTime = 0.5f;
-	// How far into another room's tile the player must be before the camera switches (no flip-flopping in a doorway)
+	float TransitionTime = 0.35f;
+	// How far past the wall's line the player must be before the camera switches to the room beyond it. Going back it's as
+	// far past it the other way, so standing in a doorway doesn't flip the camera
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Framing")
-	float SwitchMargin = 150.f;
+	float SwitchMargin = 40.f;
 
 	// Darkens everything outside the current room (set on BP_RoomCamera); none when unset
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Darkness")

@@ -149,9 +149,11 @@ FIntPoint ARoomCamera::TileOfPlayer()
 	const FVector P = PlayerRef->GetActorLocation();
 	const FIntPoint Tile(FMath::RoundToInt(P.X / Size.X), FMath::RoundToInt(P.Y / Size.Y));
 	if (!bStarted || Tile == CurrentTile || FloorBuilderRef->GetRoomOfTile(Tile) < 0) return bStarted ? CurrentTile : Tile;
-	// switch only once the player is well inside the new tile
+	// switch only once the player is past the edge it crossed (how near it is to the new tile's other sides doesn't matter)
+	const FIntPoint Moved = Tile - CurrentTile;
 	const float LocalX = FMath::Abs(P.X - Tile.X * Size.X), LocalY = FMath::Abs(P.Y - Tile.Y * Size.Y);
-	return LocalX <= Size.X / 2 - SwitchMargin && LocalY <= Size.Y / 2 - SwitchMargin ? Tile : CurrentTile;
+	const bool bPastX = Moved.X == 0 || LocalX <= Size.X / 2 - SwitchMargin, bPastY = Moved.Y == 0 || LocalY <= Size.Y / 2 - SwitchMargin;
+	return bPastX && bPastY ? Tile : CurrentTile;
 }
 
 // The room's spine: its tile centers, the lines between joined neighbors, and the squares of 2 x 2 blocks. The focus
