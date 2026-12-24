@@ -484,14 +484,37 @@ def same_speed(x, y, bases):
     return all(abs(new - old * base) <= 1e-6 * max(1.0, abs(new)) * 8 for old, new in ((x[5], y[5]), (x[6], y[6])))
 
 
+DASH, CONTROL_LOCK = "/Game/Abilities/AT_Abilities_Dash", "/Script/AssCombat.AssNoControlEffect"
+
+
+def dash_ends_settled(events):
+    """The events of one record with the dash's end before its control lock's, when both come in one frame. Both last the
+    dash's 0.5 s, and the engine's timers don't say which of two equal ones ends first (it changes with what ran before).
+    Only these two blocks, next to each other in one frame of one role, are put in order; nothing else moves."""
+    out = list(events)
+    for i, e in enumerate(out):
+        if not (e[2] == "removed" and e[4] == CONTROL_LOCK):
+            continue
+        frame, role = e[0], e[3]
+        off = lambda k, tags: out[k][0] == frame and out[k][2] == "tag" and out[k][3] == role and out[k][4].startswith(tags) and out[k][5] == 0
+        start, end = i, i + 1
+        while start > 0 and off(start - 1, "Ass"):
+            start -= 1
+        while end < len(out) and off(end, "activate"):
+            end += 1
+        if end < len(out) and out[end][0] == frame and out[end][2:6] == ["ability", role, "ended", DASH]:
+            out[start:end + 1] = out[i + 1:end + 1] + out[start:i + 1]
+    return out
+
+
 def first_difference(a, b, tolerant=False, worst=None):
     """Where two records of one scenario part: the first frame row or event that differs (events compared by_role, in
-    the plugin's names: step11_names, same_speed).
+    the plugin's names: step11_names, same_speed; the dash's two ends in either order: dash_ends_settled).
     tolerant: positions within TOLERANCE_CM count as equal, and worst (a dict) gathers the largest distances."""
     worst = {} if worst is None else worst
     if a.get("roles") != b.get("roles"):
         return f"roles {a.get('roles')} -> {b.get('roles')}"
-    ea, eb = by_role(folded_bt(step11_names(a["events"]))), by_role(folded_bt(step11_names(b["events"])))
+    ea, eb = (by_role(dash_ends_settled(folded_bt(step11_names(r["events"])))) for r in (a, b))
     bases = {}
     for i, (x, y) in enumerate(zip(ea, eb)):
         if not (_same(x, y, worst, tolerant) or same_speed(x, y, bases)):
