@@ -144,8 +144,7 @@ def enemy_attacks():
 
 def mechanics():
     hurt = {"Defense": 1.0}
-    # every third stun that lands makes the player stun-immune for 2 s (only the player counts stuns); the fourth hit
-    # comes inside the immunity
+    # the fourth stun that lands knocks the player down (its Max Poise, issue #52): the fourth hit is the last here
     hits = activate(0.0, "enemy", "enemy1")
     for t in (1.6, 3.2, 4.8):
         hits += again(t, "enemy", "enemy1")

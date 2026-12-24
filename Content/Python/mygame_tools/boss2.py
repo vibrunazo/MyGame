@@ -132,13 +132,18 @@ def cut_time(move, seconds):
     raise RuntimeError(f"{move}: {seconds:.3f} s of its sequence is outside its cuts")
 
 
+# a payload's Poise part that takes all there is: the hit knocks down whoever can be (issue #52, knockdown.py)
+KNOCKS_DOWN = dict(bEnabled=True, bHasAmount=True, amount=1000.0)
+
+
 def _hit(d, damage, stun, push, launch=None):
-    """The move's one payload: its damage, stun time, push and launch."""
+    """The move's one payload: its damage, stun time, push and launch. One that launches knocks down."""
     p = d["payloads"][0]
     p["damage"]["magnitude"] = damage
     p["stun"].update(bEnabled=True, bHasTime=True, time=stun)
     p["push"].update(bEnabled=True, vector=dict(x=push, y=0.0, z=0.0))
     p["launch"].update(bEnabled=launch is not None, velocity=dict(x=launch[0] if launch else 0.0, y=0.0, z=launch[1] if launch else 0.0))
+    p["poise"] = dict(KNOCKS_DOWN) if launch else dict(bEnabled=False, bHasAmount=False, amount=0.0)
 
 
 def _speed(d, speed):
@@ -256,11 +261,41 @@ def _definition(path):
     return json.loads(unreal.AssTemplateJson.export_templates([asset]))[0]
 
 
+def cut_montage(path, sequence, spans):
+    """The montage at path, made or emptied, playing sequence's spans (from, to, rate; in its seconds) one after the
+    other in the default slot, with no notifies. Returns it and its length."""
+    lib, eal, text = unreal.AnimationLibrary, unreal.EditorAssetLibrary, unreal.MyGameEditorLibrary
+    if eal.does_asset_exist(path):
+        montage = unreal.load_asset(path)
+        lib.remove_all_animation_notify_tracks(montage)
+        unreal.AssImportLibrary.set_montage_sections(montage, ["Default"], [0.0])
+    else:
+        factory = unreal.AnimMontageFactory()
+        factory.set_editor_property("source_animation", sequence)
+        folder, name = path.rsplit("/", 1)
+        montage = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.AnimMontage, factory)
+    if not montage:
+        raise RuntimeError(f"{path} wasn't made")
+    # the spans, as the property's text (a segment's start can't be set from Python), then the length they add up to
+    segments, at = [], 0.0
+    reference = f"/Script/Engine.AnimSequence'{sequence.get_path_name()}'"
+    for a, b, rate in spans:
+        segments.append(f'(AnimReference="{reference}",StartPos={at:.6f},AnimStartTime={a:.6f},AnimEndTime={b:.6f},'
+                        f'AnimPlayRate={rate:.6f},LoopingCount=1)')
+        at += (b - a) / rate
+    if not (text.set_property_text_for_test(montage, "SlotAnimTracks", f"((AnimTrack=(AnimSegments=({','.join(segments)}))))")
+            and text.set_property_text_for_test(montage, "SequenceLength", f"{at:.6f}")):
+        raise RuntimeError(f"{path}: its spans didn't import")
+    if abs(montage.get_play_length() - at) > 1e-3:
+        raise RuntimeError(f"{path} is {montage.get_play_length():.3f} s long, its spans {at:.3f}")
+    return montage, at
+
+
 def build_montages():
     """Each cut move's own montage, AM_Boss2_<Move>: its imported sequence in the spans of CUTS, with the imported
     montage's notifies (its hit window, its events) at the times the spans give, the sections Active and Recovery at the
     window's begin and end, and its blends."""
-    lib, eal, text = unreal.AnimationLibrary, unreal.EditorAssetLibrary, unreal.MyGameEditorLibrary
+    lib = unreal.AnimationLibrary
     out = {}
     for move in CUTS:
         source = unreal.load_asset(f"{BASES[move]}_Montage")
@@ -268,30 +303,9 @@ def build_montages():
         if not source or not sequence:
             raise RuntimeError(f"{move}: {BASES[move]} isn't imported")
         path = montage_path(move)
-        if eal.does_asset_exist(path):
-            montage = unreal.load_asset(path)
-            lib.remove_all_animation_notify_tracks(montage)
-            unreal.AssImportLibrary.set_montage_sections(montage, ["Default"], [0.0])
-        else:
-            factory = unreal.AnimMontageFactory()
-            factory.set_editor_property("source_animation", sequence)
-            montage = unreal.AssetToolsHelpers.get_asset_tools().create_asset(path.rsplit("/", 1)[1], FOLDER, unreal.AnimMontage, factory)
-        if not montage:
-            raise RuntimeError(f"{path} wasn't made")
-        # the spans, as the property's text (a segment's start can't be set from Python), then the length they add up to
-        segments, at = [], 0.0
-        reference = f"/Script/Engine.AnimSequence'{sequence.get_path_name()}'"
-        for a, b, rate in _spans(move):
-            segments.append(f'(AnimReference="{reference}",StartPos={at:.6f},AnimStartTime={a:.6f},AnimEndTime={b:.6f},'
-                            f'AnimPlayRate={rate:.6f},LoopingCount=1)')
-            at += (b - a) / rate
-        if not (text.set_property_text_for_test(montage, "SlotAnimTracks", f"((AnimTrack=(AnimSegments=({','.join(segments)}))))")
-                and text.set_property_text_for_test(montage, "SequenceLength", f"{at:.6f}")):
-            raise RuntimeError(f"{path}: its spans didn't import")
+        montage, at = cut_montage(path, sequence, _spans(move))
         for prop in ("blend_in", "blend_out", "blend_out_trigger_time"):
             montage.set_editor_property(prop, source.get_editor_property(prop))
-        if abs(montage.get_play_length() - at) > 1e-3:
-            raise RuntimeError(f"{path} is {montage.get_play_length():.3f} s long, its spans {at:.3f}")
         lib.add_animation_notify_track(montage, "Ass")
         placed, window = [], None
         for event in lib.get_animation_notify_events(source):

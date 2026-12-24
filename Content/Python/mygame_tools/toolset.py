@@ -558,7 +558,7 @@ class MyGameTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
     def character_state(actor_path: str) -> str:
-        """Location, current montage, health and mana of any PIE character (owned tags: GASToolsets GetActiveTags).
+        """Location, current montage, health, mana, Poise and knockdown state of any PIE character (owned tags: GASToolsets GetActiveTags).
 
         Args:
             actor_path: Full path of a PIE character (see list_characters).
@@ -578,6 +578,8 @@ class MyGameTools(unreal.ToolsetDefinition):
             state["health"] = attributes.get_editor_property("health").get_editor_property("current_value")
             state["mana"] = attributes.get_editor_property("mana").get_editor_property("current_value")
             state["defense"] = attributes.get_editor_property("defense").get_editor_property("current_value")
+            state["poise"] = attributes.get_editor_property("poise").get_editor_property("current_value")
+        state["knockdown"] = char.get_editor_property("knockdown").get_state().name  # NONE, FALLING, DOWN, GETTING_UP
         asc = char.get_editor_property("ability_system")
         return json.dumps(state)
 
@@ -1468,8 +1470,8 @@ class MyGameTools(unreal.ToolsetDefinition):
     @toolset_registry.tool_call
     @staticmethod
     def reset_stun_count(actor_path: str) -> str:
-        """Test setup: a character's landed stuns counted towards stun immunity go back to none (they never decay): the
-        combat component's count, and its Poise refilled to Max Poise (Ass Step 11).
+        """Test setup: a character's landed stuns go back to none: the combat component's count (it never decays), and
+        its Poise, the stuns left before it is knocked down, refilled to Max Poise.
 
         Args:
             actor_path: Full path of a PIE character.

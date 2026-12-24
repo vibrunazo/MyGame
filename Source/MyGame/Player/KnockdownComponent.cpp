@@ -1,0 +1,221 @@
+#include "KnockdownComponent.h"
+#include "MyCharacter.h"
+#include "AssAbilitySystemComponent.h"
+#include "AssAbilityTemplate.h"
+#include "AssAttributeSet.h"
+#include "AssCombatComponent.h"
+#include "AssTags.h"
+#include "AssTestProbe.h"
+#include "Abilities/GameplayAbilityTypes.h"
+#include "Animation/AnimMontage.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/Controller.h"
+#include "GameplayEffectTypes.h"
+#include "TimerManager.h"
+#include "Kismet/GameplayStatics.h"
+
+namespace
+{
+	// A hit's launch starts 0.05 s after it (UAssCombatComponent::ApplyLaunchBack); a body still on the floor well after
+	// that wasn't thrown, and lies down where it stands
+	constexpr float LaunchWait = 0.2f;
+	// More than any stun's power: no stun lands on a body that was knocked down. Not Ass.Status.StunImmune, which makes
+	// every hit on it look blocked
+	constexpr float KnockedStunArmor = 1.0e6f;
+}
+
+UKnockdownComponent::UKnockdownComponent()
+{
+	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bStartWithTickEnabled = false;
+}
+
+AMyCharacter* UKnockdownComponent::GetChar() const
+{
+	return GetOwner<AMyCharacter>();
+}
+
+void UKnockdownComponent::Begin(UAssAbilitySystemComponent* InAbilitySystem)
+{
+	AbilitySystem = InAbilitySystem;
+	if (!AbilitySystem) return;
+	AbilitySystem->GenericGameplayEventCallbacks.FindOrAdd(AssTags::Event_Staggered).AddUObject(this, &UKnockdownComponent::OnStaggered);
+	AbilitySystem->GetGameplayAttributeValueChangeDelegate(UAssAttributeSet::GetPoiseAttribute()).AddUObject(this, &UKnockdownComponent::OnPoiseChanged);
+	for (const TSoftObjectPtr<UAssAbilityTemplate>& Template : { RisingAttack, RisingRoll })
+	{
+		if (Template.IsNull()) continue;
+		// no slot: only this component starts them
+		FAssAbilityGrant Grant;
+		Grant.Template = Template;
+		Grant.SlotKey = -1;
+		GetChar()->GiveGrant(Grant);
+	}
+}
+
+void UKnockdownComponent::OnPoiseChanged(const FOnAttributeChangeData& Change)
+{
+	FTimerManager& Timers = GetWorld()->GetTimerManager();
+	// at 0 it is knocked down, and the stagger's end brings Poise back
+	if (Change.NewValue <= 0.f || Change.NewValue >= AbilitySystem->GetNumericAttribute(UAssAttributeSet::GetMaxPoiseAttribute())) Timers.ClearTimer(RecoverTimer);
+	else if (Change.NewValue < Change.OldValue) Timers.SetTimer(RecoverTimer, this, &UKnockdownComponent::Recover, RecoverTime);
+}
+
+void UKnockdownComponent::Recover()
+{
+	AbilitySystem->SetNumericAttributeBase(UAssAttributeSet::GetPoiseAttribute(), AbilitySystem->GetNumericAttribute(UAssAttributeSet::GetMaxPoiseAttribute()));
+}
+
+void UKnockdownComponent::OnStaggered(const FGameplayEventData* Event)
+{
+	AMyCharacter* Char = GetChar();
+	if (!Char || !Char->IsAlive() || IsKnockedDown()) return;
+	SetComponentTickEnabled(true);
+	// a move no stun stops isn't stopped by a knockdown either: the next tick only fills Poise again (the plugin binds
+	// that to the stagger's end after this event)
+	if (AbilitySystem->HasMatchingGameplayTag(AssTags::Status_StunImmune)) return;
+
+	State = EKnockdownState::Falling;
+	StateTime = KnockedTime = 0.f;
+	bThrown = false;
+	Wanted.Reset();
+	Give(AssTags::Status_NoControl);
+	AbilitySystem->ApplyModToAttribute(UAssAttributeSet::GetStunArmorAttribute(), EGameplayModOp::Additive, KnockedStunArmor);
+	AbilitySystem->CancelAbilities();
+	Char->SetRunning(false);
+
+	// it's thrown the way the attacker faces, or backwards with none; a rising attack hits all around it, so away from it
+	const AActor* Attacker = Event ? Event->Instigator.Get() : nullptr;
+	FVector Away = Attacker ? Attacker->GetActorForwardVector() : -Char->GetActorForwardVector();
+	if (const AMyCharacter* Rising = Cast<AMyCharacter>(Attacker); Rising && Rising->Knockdown->IsKnockedDown())
+	{
+		Away = (Char->GetActorLocation() - Rising->GetActorLocation()).GetSafeNormal2D(UE_SMALL_NUMBER, Away);
+	}
+	// the launch goes along the forward of the actor it's given; then it turns, to fall on its back. This hit's own launch,
+	// if it has one, takes this one's place
+	Face(Away);
+	UAssCombatComponent::Find(Char)->ApplyLaunchBack(Char, ThrowBack);
+	Face(-Away);
+	Play(FallMontage);
+}
+
+void UKnockdownComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	const AMyCharacter* Char = GetChar();
+	StateTime += DeltaTime;
+	KnockedTime += DeltaTime;
+	switch (State)
+	{
+	case EKnockdownState::None:
+		Stop();
+		break;
+	case EKnockdownState::Falling:
+	{
+		if (StateTime >= AirHitTime) SetOutOfReach();
+		const bool bFalling = Char->GetCharacterMovement()->IsFalling();
+		bThrown |= bFalling;
+		if (bThrown ? !bFalling : StateTime > LaunchWait) Land();
+		break;
+	}
+	case EKnockdownState::Down:
+		if (StateTime >= (Wanted.IsSet() ? MinDownTime : MaxDownTime)) GetUp();
+		break;
+	case EKnockdownState::GettingUp:
+	{
+		const FGameplayAbilitySpec* Move = RisingMove.IsValid() ? AbilitySystem->FindAbilitySpecFromHandle(RisingMove) : nullptr;
+		if (Move ? !Move->IsActive() : StateTime >= StandUpTime) Stop();
+		break;
+	}
+	}
+}
+
+void UKnockdownComponent::Land()
+{
+	State = EKnockdownState::Down;
+	StateTime = 0.f;
+	if (Wanted.IsSet() && KnockedTime - WantedAt > PressMemory) Wanted.Reset();
+	SetOutOfReach();
+	// others walk over it
+	Give(AssTags::Status_NoPawnBlock);
+	Play(LandMontage);
+	if (LandSound)
+	{
+		ASS_TEST_PROBE(GetOwner(), "sound", nullptr, LandSound->GetPathName());
+		UGameplayStatics::PlaySoundAtLocation(this, LandSound, GetOwner()->GetActorLocation());
+	}
+}
+
+bool UKnockdownComponent::RequestGetUp(EGetUp How, FVector2D Direction)
+{
+	if (State == EKnockdownState::Falling || State == EKnockdownState::Down)
+	{
+		Wanted = How;
+		WantedAt = KnockedTime;
+		WantedDirection = Direction;
+	}
+	return IsKnockedDown();
+}
+
+void UKnockdownComponent::GetUp()
+{
+	AMyCharacter* Char = GetChar();
+	const EGetUp How = Wanted.Get(EGetUp::Plain);
+	State = EKnockdownState::GettingUp;
+	StateTime = 0.f;
+	RisingMove = FGameplayAbilitySpecHandle();
+	if (How != EGetUp::Plain)
+	{
+		const FVector2D Held = Char->GetHeldDirection();
+		FVector Direction(Held.IsNearlyZero() ? WantedDirection : Held, 0.f);
+		if (Direction.IsNearlyZero() && How == EGetUp::Roll) Direction = -Char->GetActorForwardVector();
+		if (!Direction.IsNearlyZero()) Face(Direction);
+		const FGameplayAbilitySpecHandle Move = Char->FindGrant(How == EGetUp::Attack ? RisingAttack : RisingRoll);
+		if (Move.IsValid() && AbilitySystem->TryActivateGrant(Move)) RisingMove = Move;
+	}
+	if (!RisingMove.IsValid()) StandUpTime = Play(GetUpMontage);
+}
+
+void UKnockdownComponent::Stop()
+{
+	const bool bWasDown = IsKnockedDown();
+	State = EKnockdownState::None;
+	SetComponentTickEnabled(false);
+	if (!AbilitySystem) return;
+	if (bWasDown) AbilitySystem->ApplyModToAttribute(UAssAttributeSet::GetStunArmorAttribute(), EGameplayModOp::Additive, -KnockedStunArmor);
+	AbilitySystem->RemoveLooseGameplayTags(Given);
+	Given.Reset();
+	EndStagger();
+}
+
+void UKnockdownComponent::EndStagger()
+{
+	AbilitySystem->RemoveActiveEffectsWithGrantedTags(FGameplayTagContainer(AssTags::Status_Staggered));
+}
+
+void UKnockdownComponent::SetOutOfReach()
+{
+	Give(AssTags::Layer_Down);
+	Give(AssTags::Status_Unpushable);
+}
+
+void UKnockdownComponent::Give(const FGameplayTag& Tag)
+{
+	if (Given.HasTagExact(Tag)) return;
+	Given.AddTag(Tag);
+	AbilitySystem->AddLooseGameplayTag(Tag);
+}
+
+void UKnockdownComponent::Face(const FVector& Direction) const
+{
+	const FRotator Yaw(0.f, Direction.Rotation().Yaw, 0.f);
+	GetChar()->SetActorRotation(Yaw);
+	if (AController* Controller = GetChar()->GetController()) Controller->SetControlRotation(Yaw);
+}
+
+float UKnockdownComponent::Play(UAnimMontage* Montage) const
+{
+	if (!Montage) return 0.f;
+	// the one it blends out of may sit in another slot
+	GetChar()->StopAnimMontage();
+	return GetChar()->PlayAnimMontage(Montage) - Montage->GetDefaultBlendOutTime();
+}

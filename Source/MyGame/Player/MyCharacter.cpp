@@ -2,10 +2,12 @@
 
 #include "MyCharacter.h"
 #include "AssAttributeSettings.h"
+#include "AssStandardAttributeEffects.h"
 #include "../MyGameplayTags.h"
 #include "AssTags.h"
 #include "AssTestProbe.h"
 #include "EnemyCharBase.h"
+#include "KnockdownComponent.h"
 #include "MyPlayerController.h"
 #include "MyAIController.h"
 #include "../MyGameInstance.h"
@@ -115,6 +117,7 @@ AMyCharacter::AMyCharacter()
 	AttributeSetBase = CreateDefaultSubobject<UMyAttributeSet>(TEXT("AttributeSetBase"));
 	LootComponent = CreateDefaultSubobject<ULootComponent>(TEXT("Loot Component"));
 	Combat = CreateDefaultSubobject<UAssCombatComponent>(TEXT("Combat"));
+	Knockdown = CreateDefaultSubobject<UKnockdownComponent>(TEXT("Knockdown"));
 
 
 	SetDefaultProperties();
@@ -241,6 +244,7 @@ void AMyCharacter::BeginPlay()
 	{
 		GiveGrant(Grant);
 	}
+	Knockdown->Begin(AbilitySystem);
 	if (AMyPlayerController* MyCont = GetController<AMyPlayerController>()) MyCont->RefreshHUDAbilities(this);
 	if (!ensure(Attributes != nullptr && AttributeSetBase != nullptr)) return;
 	if (!ensure(GetCharacterMovement() != nullptr)) return;
@@ -338,6 +342,7 @@ void AMyCharacter::UpdateRun(float DeltaSeconds)
 
 void AMyCharacter::Dash(FVector2D Direction)
 {
+	if (Knockdown->RequestGetUp(EGetUp::Roll, Direction)) return;
 	// ground only, like its old ability entry (ground yes, air no)
 	if (!HasControl() || !AbilitySystem || GetCharacterMovement()->IsFalling()) return;
 	if (GetController() && !Direction.IsNearlyZero()) GetController()->SetControlRotation(FVector(Direction, 0.f).Rotation());
@@ -370,6 +375,7 @@ float AMyCharacter::GetInputAngle()
 
 void AMyCharacter::Jump()
 {
+	if (Knockdown->RequestGetUp(EGetUp::Roll)) return;
 	if (!HasControl()) return;
 	SetIsInCombat(true);
 	Super::Jump();
@@ -524,6 +530,8 @@ void AMyCharacter::SetAbilityKeyDown(uint8 Index, bool IsKeyDown)
 {
 	if (Index >= IsAbilityKeyDown.Num()) return;
 	IsAbilityKeyDown[Index] = IsKeyDown;
+	// an attack button gets a player up with the rising attack; an enemy's pattern holds these too
+	if (IsKeyDown && Index != (uint8)EInput::Jump && IsPlayerControlled()) Knockdown->RequestGetUp(EGetUp::Attack);
 }
 
 EAssSlotStart AMyCharacter::StartSlot(int32 Slot)
@@ -682,6 +690,8 @@ void AMyCharacter::OnEffectApplied(UAbilitySystemComponent* SourceComp, const FG
 	if (!ActiveEffect) return;
 	float Duration = ActiveEffect->GetDuration();
 	//UE_LOG(LogTemp, Warning, TEXT("On Effect Applied of duration: %f"), Duration);
+	// a knockdown's stagger has no bar: it lasts until the character is up (issue #52)
+	if (EffectSpec.Def->IsA<UAssStaggerEffect>()) return;
 	if (Duration > 1.f) AddDurationToHealthBar(Duration, EffectSpec, ActiveEffectHandle);
 
 	auto ContextHandle = EffectSpec.GetEffectContext();
@@ -768,6 +778,7 @@ void AMyCharacter::OnDie()
 		GetWorldTimerManager().SetTimer(Handle, this, &AMyCharacter::OnDelayedDeath, 5.0f, false);
 		GetWorldTimerManager().SetTimer(Handle2, this, &AMyCharacter::OnDelayedLaunch2, .05f, false);
 	}
+	Knockdown->Stop();
 	Combat->SetControlEnabled(false);
 	DisableInput(nullptr);
 	if (HealthBarComp) HealthBarComp->SetVisibility(false);
@@ -1025,6 +1036,12 @@ void AMyCharacter::PlayHitStunMontage()
 bool AMyCharacter::HasControl()
 {
 	return Combat->HasControl();
+}
+
+void AMyCharacter::FaceRotation(FRotator NewControlRotation, float DeltaTime)
+{
+	// lying or rolling, it doesn't turn with whoever its controller looks at
+	if (!Knockdown->IsKnockedDown()) Super::FaceRotation(NewControlRotation, DeltaTime);
 }
 
 bool AMyCharacter::HasMoveControl()

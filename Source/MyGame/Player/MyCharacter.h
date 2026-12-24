@@ -82,6 +82,8 @@ public:
 	void ActivateAbilityByInput(uint8 Index);
 	// Movement input for this frame from the controller's move action: X = forward (world +X), Y = right (world +Y)
 	void SetMoveInput(FVector2D Value);
+	/** The direction held on the keys or the stick, in the world: zero with none. */
+	FVector2D GetHeldDirection() const { return FVector2D(ForwardAxis, RightAxis); }
 	// Dashes towards Direction (world X/Y; zero keeps the current facing) by sending event.dash to the ability system
 	UFUNCTION(BlueprintCallable, Category = Abilities)
 	void Dash(FVector2D Direction);
@@ -99,6 +101,7 @@ public:
 	bool HasControl() override;
 	UFUNCTION(BlueprintCallable, Category = Abilities)
 	bool HasMoveControl() override;
+	void FaceRotation(FRotator NewControlRotation, float DeltaTime = 0.f) override;
 	void PlayHitCameraShake(float Strength) override;
 	void PlayHitStunMontage() override;
 	UFUNCTION(BlueprintCallable, Category = Abilities)
@@ -186,6 +189,9 @@ public:
 	// The combat mechanics (UAssCombatComponent; COMBAT.md)
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Combat, meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<class UAssCombatComponent> Combat;
+	// Knocked down, lying and getting up (issue #52)
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Combat, meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<class UKnockdownComponent> Knockdown;
 	// UPROPERTY(BlueprintReadOnly, Category = Abilities)
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Abilities)
@@ -205,7 +211,8 @@ public:
 	float Attack = 1.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Abilities)
 	float Defense = 1.0f;
-	// Max Poise (Ass Step 11): stuns that land before 2 s of stun immunity (the rules asset), 0 for no count
+	// Max Poise: the stuns that knock it down (issue #52), when they land less than Knockdown's Recover Time apart; a
+	// knockdown move takes them all at once. 0: it can't be knocked down
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Abilities)
 	float MaxPoise = 0.0f;
 	// the walk speed at BeginPlay: Move Speed's base value

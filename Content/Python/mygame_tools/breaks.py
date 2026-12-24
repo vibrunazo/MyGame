@@ -114,7 +114,7 @@ def _step_speeds(value):
 
 
 def _player_max_poise(value):
-    """BP_Char's Max Poise (the landed stuns before stun immunity, Ass Step 11) on the class and the PIE player, and the
+    """BP_Char's Max Poise (the landed stuns that knock the player down, issue #52) on the class and the PIE player, and the
     player's Max Poise attribute, which the character took from it at BeginPlay; the strict runner refills Poise to it
     before each scenario (reset_stun_count)."""
     objects = _targets(BP_CHAR, True)
@@ -216,7 +216,7 @@ BREAKS = {
     # the stun's own time takes its place
     "stun_time": ("enemy1_attack", "AT_EMelee1_DamageEnemy1: the stun 0.35 s -> 0.6 s",
                   lambda: _edit_template(AT_ENEMY1, _payload("stun.time", 0.6))),
-    "nth_stun": ("nth_stun", "the player's Max Poise 3 -> 4", lambda: _player_max_poise(4.0)),
+    "nth_stun": ("nth_stun", "the player's Max Poise 4 -> 5", lambda: _player_max_poise(5.0)),
     "stun_immune_target": ("stun_immune_boss", "AT_Boss1_BossSelfDebuff no longer applies GE_StunImmune",
                            lambda: _edit_template(AT_DEBUFF, _without_self_effect("/Game/Abilities/GE_StunImmune.GE_StunImmune_C"))),
     "kill": ("kill", "AT_Abilities_BasicPunches: damage 15 -> 4 (the dummy, at 5 health, survives)",
