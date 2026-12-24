@@ -119,7 +119,7 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   Place" ticked where offered) into `X:/assets/mixamo/ybot`, outside git (the second boss's are in
   `D:/docs/assets/mixamo/ybot`), and send its path to the Ass repo's session: it retargets once, releases, and every
   game imports the same result (from PowerShell: `python <pinned plugin>/Tools/ass_import.py --animations <Set> --mesh
-  /Game/Characters/Mannequins/Meshes/SKM_Manny_Simple`). The second boss's eight are in `/Game/Abilities/Imported/Ass_Mixamo` (`MIGRATION.md` has their Mixamo names).
+  /Game/Characters/Mannequins/Meshes/SKM_Manny_Simple`). The second boss's eight are in `/Game/Abilities/Imported/Ass_Mixamo` (`MIGRATION.md` has their Mixamo names), the knockdown's in `Ass_MixamoKnockdown`: the fall uses one.
 - **Known state:** `Tests/mygame.py` holds MyGame's own test helpers. `reset(ctx)` (named in `unreal-agent.toml`)
   starts seed 6032; `start_run(seed)` starts a run through `UMyGameInstance::StartNewRun` and fails when the floor
   built isn't the seed's baseline floor.

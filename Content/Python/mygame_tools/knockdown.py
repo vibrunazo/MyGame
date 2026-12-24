@@ -33,10 +33,13 @@ EVERY_LAYER = dict(gameplayTags=[dict(tagName="Ass.Layer")])
 ON_THE_FLOOR = dict(gameplayTags=[dict(tagName="Ass.Layer.Down")])  # what the ways up need to start
 # the falls and ways up: the sequence, its spans (from, to, rate; None is its end), blend in and out, and whether its last
 # pose holds until something else plays
-# KD_Fall, KD_Land, KD_GetUp and KD_Roll are stand-ins, posed by a script until real clips take their place here
+# The fall is Mixamo's (Ass's set Ass_MixamoKnockdown), from the kick's push to lying flat in the air: after it the clip bounces
+# and turns onto its side. KD_Land takes over there and ends lying as KD_GetUp starts. KD_GetUp is posed; KD_Roll is a stand-in,
+# posed by a script until a real clip takes its place here
 ANIMS = "/Game/Anims/Knockdown"
+MIXAMO = "/Game/Abilities/Imported/Ass_MixamoKnockdown"
 MONTAGES = dict(
-    Fall=(f"{ANIMS}/KD_Fall", [(0.0, None, 1.0)], 0.05, 0.1, True),
+    Fall=(f"{MIXAMO}/Ass_FlyingBackFall", [(2 / 30, 20 / 30, 18 / 14)], 0.05, 0.1, True),
     Land=(f"{ANIMS}/KD_Land", [(0.0, None, 1.0)], 0.05, 0.1, True),
     GetUp=(f"{ANIMS}/KD_GetUp", [(0.0, None, 1.0)], 0.1, 0.15, False),
     Roll=(f"{ANIMS}/KD_Roll", [(0.0, None, 1.0)], 0.08, 0.12, False),
