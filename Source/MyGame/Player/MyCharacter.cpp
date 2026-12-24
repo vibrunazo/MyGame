@@ -288,6 +288,7 @@ void AMyCharacter::BeginPlay()
 void AMyCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	Knockdown->Advance(DeltaSeconds);
 	// Held slots retry every frame (player buttons and AI presses alike): holding a button repeats the
 	// move, and a press during another attack fires as soon as that attack can be cancelled
 	if (InputEnabled())

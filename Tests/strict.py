@@ -244,6 +244,14 @@ def immunity_ends():
                    setup=[["apply_effect", {"actor_path": "@dummy", "effect_class_path": IMMUNE_TO_PROJECTILES}]])
 
 
+def ways_up():
+    """The player knocked down by the kicker, up with the rising attack beside an enemy, then with the roll (issue #52)."""
+    lies = CLOSE - 472  # where that kick throws it
+    for name, inputs in (("rise_attack", tap("Punch", 0.9)), ("rise_roll", move(0.8, 0.0, 1.0) + tap("Jump", 0.9) + move(1.4, 0.0))):
+        yield scenario(name, activate(0.0, "enemy", "kicker") + inputs, 4.0, player={"Defense": 1.0}, setup=[target_player("enemy")],
+                       enemies=[enemy("enemy", "kicker"), enemy("beside", x=lies + 95)])
+
+
 def scenarios():
     ar.DUMMY[0] = {"path": DUMMY_PATH}
     yield from player_moves()
@@ -255,6 +263,7 @@ def scenarios():
     yield from second_boss()
     yield from shot_during_punch()
     yield from immunity_ends()
+    yield from ways_up()
 
 
 def resolve(value, paths):

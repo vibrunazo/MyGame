@@ -26,8 +26,7 @@ namespace
 
 UKnockdownComponent::UKnockdownComponent()
 {
-	PrimaryComponentTick.bCanEverTick = true;
-	PrimaryComponentTick.bStartWithTickEnabled = false;
+	PrimaryComponentTick.bCanEverTick = false;
 }
 
 AMyCharacter* UKnockdownComponent::GetChar() const
@@ -69,10 +68,10 @@ void UKnockdownComponent::OnStaggered(const FGameplayEventData* Event)
 {
 	AMyCharacter* Char = GetChar();
 	if (!Char || !Char->IsAlive() || IsKnockedDown()) return;
-	SetComponentTickEnabled(true);
-	// a move no stun stops isn't stopped by a knockdown either: the next tick only fills Poise again (the plugin binds
+	// a move no stun stops isn't stopped by a knockdown either: the next frame only fills Poise again (the plugin binds
 	// that to the stagger's end after this event)
-	if (AbilitySystem->HasMatchingGameplayTag(AssTags::Status_StunImmune)) return;
+	bRefused = AbilitySystem->HasMatchingGameplayTag(AssTags::Status_StunImmune);
+	if (bRefused) return;
 
 	State = EKnockdownState::Falling;
 	StateTime = KnockedTime = 0.f;
@@ -98,9 +97,9 @@ void UKnockdownComponent::OnStaggered(const FGameplayEventData* Event)
 	Play(FallMontage);
 }
 
-void UKnockdownComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UKnockdownComponent::Advance(float DeltaTime)
 {
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	if (State == EKnockdownState::None && !bRefused) return;
 	const AMyCharacter* Char = GetChar();
 	StateTime += DeltaTime;
 	KnockedTime += DeltaTime;
@@ -179,7 +178,7 @@ void UKnockdownComponent::Stop()
 {
 	const bool bWasDown = IsKnockedDown();
 	State = EKnockdownState::None;
-	SetComponentTickEnabled(false);
+	bRefused = false;
 	if (!AbilitySystem) return;
 	if (bWasDown) AbilitySystem->ApplyModToAttribute(UAssAttributeSet::GetStunArmorAttribute(), EGameplayModOp::Additive, -KnockedStunArmor);
 	AbilitySystem->RemoveLooseGameplayTags(Given);

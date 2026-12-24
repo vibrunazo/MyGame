@@ -105,7 +105,9 @@ public:
 	EKnockdownState GetState() const { return State; }
 	bool IsKnockedDown() const { return State != EKnockdownState::None; }
 
-	void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	/** A frame of it, from the character's own tick: a tick of the component's, switched on and off, would come before the
+	 *  character's movement in one run and after it in another. */
+	void Advance(float DeltaTime);
 
 private:
 	void OnStaggered(const FGameplayEventData* Event);
@@ -129,6 +131,8 @@ private:
 	float StateTime = 0.f;
 	float KnockedTime = 0.f;
 	bool bThrown = false;
+	// A hit emptied the Poise of a character no stun stops: nothing happens but the refill, on the next frame
+	bool bRefused = false;
 	TOptional<EGetUp> Wanted;
 	float WantedAt = 0.f;
 	FVector2D WantedDirection = FVector2D::ZeroVector;
