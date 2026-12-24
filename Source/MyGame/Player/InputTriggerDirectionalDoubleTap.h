@@ -12,9 +12,13 @@ class MYGAME_API UInputTriggerDirectionalDoubleTap : public UInputTrigger
 	GENERATED_BODY()
 
 public:
-	// Most seconds between the starts of the two taps
+	// Most seconds between the starts of the two taps, on keys
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trigger Settings")
-	float TapWindow = 0.6f;
+	float KeyTapWindow = 0.3f;
+
+	// The same on a gamepad: a stick takes longer to flick twice
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trigger Settings")
+	float StickTapWindow = 0.45f;
 
 	// How far the stick must go (0..1) to count as a tap; keys always reach 1
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Trigger Settings")
@@ -29,8 +33,8 @@ protected:
 	virtual ETriggerState UpdateState_Implementation(const UEnhancedPlayerInput* PlayerInput, FInputActionValue ModifiedValue, float DeltaTime) override;
 
 private:
-	float Time = 0.f;
-	float LastTapTime = -990.f;
-	float LastReleaseTime = -990.f;
+	double LastTapTime = -990.0;
+	// after the last tap, so the very first press counts as one
+	double LastReleaseTime = -989.0;
 	FVector2D LastTapDirection = FVector2D::ZeroVector;
 };

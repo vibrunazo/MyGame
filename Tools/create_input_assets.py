@@ -30,7 +30,7 @@ BOOL, AXIS2D = unreal.InputActionValueType.BOOLEAN, unreal.InputActionValueType.
 move = action("IA_Move", AXIS2D)
 dash = action("IA_Dash", AXIS2D)
 double_tap = unreal.new_object(unreal.InputTriggerDirectionalDoubleTap, outer=dash)
-double_tap.set_editor_properties({"tap_window": 0.6, "tap_depth": 0.6, "max_angle": 20.0})
+double_tap.set_editor_properties({"key_tap_window": 0.3, "stick_tap_window": 0.45, "tap_depth": 0.6, "max_angle": 20.0})
 dash.set_editor_property("triggers", [double_tap])
 unreal.EditorAssetLibrary.save_loaded_asset(dash)
 buttons = {n: action(f"IA_{n}", BOOL) for n in ("Punch", "Kick", "Cast", "Jump", "SuperMod", "UltraMod", "ShowFPS")}
@@ -77,7 +77,7 @@ def add_directions(act):
 
 
 add_directions(move)
-# dash: the same directions, firing on a double tap (window and depth match BP_Char's old DoubleTapDelay / DoubleTapAxisDepth)
+# dash: the same directions, firing on a double tap (the depth is BP_Char's old DoubleTapAxisDepth; its 0.6 s window dashed by accident, #40)
 add_directions(dash)
 
 for name, keys in {

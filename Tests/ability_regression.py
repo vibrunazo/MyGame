@@ -8,6 +8,9 @@ into the start room as a still dummy in front of the player (Defense 1000).
 Per scenario it records the montage/section timeline, abilities seen active, the dummy's health
 change, tags and highest Z (launches), and the player's mana change and highest Z.
 
+Two checks have no baseline: how far apart two taps may be and still dash, on keys and on a stick (TAP_GAPS), and that
+the run punch never moves the player far in one frame when it hits an enemy beside its way (run_punch_beside).
+
 Each scenario's inputs play on the game clock inside the editor (the run_timeline hook), which also records every
 frame there, so a scenario behaves the same at any game speed or step.
 """
@@ -173,16 +176,49 @@ def pick_dummy():
 
 def run_scenarios(names):
     """Only these scenarios (no boss, sight or enemy checks): {name: dummy damage}."""
-    player = tool("pie_player_state")
-    PLAYER_PATH[0] = next(c["path"] for c in tool("list_characters") if c["actor"] == player["actor"])
-    dummy = pick_dummy()
-    DUMMY[0] = dummy
+    dummy = use_dummy()
     out = {}
     for name, inputs, duration, *start_room in scenarios():
         if name in names:
             r = run_scenario(name, inputs, duration, PLAYER_PATH[0], dummy, bool(start_room))
             out[name] = r if TRACE[0] else r["dummy_damage"]
     return out
+
+
+# seconds between the starts of two taps the same way, and whether they dash: the trigger's windows are 0.3 s on keys
+# and 0.45 s on a stick, which takes longer to flick twice. (MyGame#40: its clock stood still between the taps, so any two
+# dashed, however far apart)
+TAP_GAPS = {"keyboard": {0.25: True, 0.35: False, 2.0: False}, "gamepad": {0.4: True, 0.5: False, 2.0: False}}
+
+
+def tap_checks(dummy):
+    """Which of TAP_GAPS dash: {device: {gap: dashed}}."""
+    before = tool("hud_hotkeys")["gamepad"]
+    out = {}
+    for device, gaps in TAP_GAPS.items():
+        tool("hud_hotkeys", device=device)
+        for gap in gaps:
+            taps = move(0.0, -1.0) + move(0.06, 0.0) + move(gap, -1.0) + move(gap + 0.06, 0.0)
+            r = run_scenario(f"taps {gap} s apart, {device}", taps, gap + 0.5, None, dummy, away_from_dummy=True)
+            out.setdefault(device, {})[gap] = "AT_Abilities_Dash" in r["abilities"]
+    tool("hud_hotkeys", device="gamepad" if before else "keyboard")
+    return out
+
+
+def run_punch_beside(dummy):
+    """The run punch held, hitting an enemy 250 ahead and 45 to the side, so its body doesn't stop the player: the most
+    he moves in one frame. The hit skips the montage to its recovery; the time skipped moved him 570 cm at once
+    (MyGame#51), where a frame of the run moves him 16."""
+    x, y = DUMMY_SPOT
+    aside = [at(0.0, "teleport_actor", actor_path=dummy["path"], x=x + 155.0, y=y + 45.0, z=stand_z())]
+    trace, TRACE[0] = TRACE[0], True
+    try:
+        r = run_scenario("run_punch_beside", aside + learn(0.05, "DA_LearnRunPunch") + press("Super", 0.1) + press("Punch", 0.2)
+                         + press("Punch", 1.5, False) + press("Super", 1.6, False), 2.2, None, dummy)
+    finally:
+        TRACE[0] = trace
+    steps = [((b[6] - a[6]) ** 2 + (b[7] - a[7]) ** 2) ** 0.5 for a, b in zip(r["trace"], r["trace"][1:])]
+    return {"hit": r["dummy_damage"] >= 20.0, "biggest_step": round(max(steps), 1), "moved": r["player_moved"]}
 
 
 def suite(ctx):
@@ -198,17 +234,31 @@ def suite(ctx):
     for line in lines:
         print("  " + line)
     problems = [line for line in lines if not line.startswith("note")]
-    checks = len(expected["scenarios"]) + sum(1 for k in ("sight", "enemy_attack") if expected.get(k))
+    # a fresh run: the last step above woke the dummy, which goes on swinging at the player
+    ctx.reset()
+    dummy = use_dummy()
+    taps, beside = tap_checks(dummy), run_punch_beside(dummy)
+    print(json.dumps({"taps": taps, "run_punch_beside": beside}))
+    if taps != TAP_GAPS:
+        problems.append(f"two taps dash: {taps}, expected {TAP_GAPS}")
+    if not beside["hit"] or beside["biggest_step"] > 40.0:
+        problems.append(f"run_punch_beside: {beside}, expected a hit and no frame over 40 cm")
+    checks = 2 + len(expected["scenarios"]) + sum(1 for k in ("sight", "enemy_attack") if expected.get(k))
     return {"ok": not problems, "checks": checks, "problems": problems,
             "files": {"abilities.json": "Tests/baselines/" + BASELINE.name}}
 
 
-def run_all():
+def use_dummy():
+    """This run's player and a frozen enemy for the scenarios; returns the enemy."""
     player = tool("pie_player_state")
-    player_path = next(c["path"] for c in tool("list_characters") if c["actor"] == player["actor"])
-    PLAYER_PATH[0] = player_path
-    dummy = pick_dummy()
-    DUMMY[0] = dummy
+    PLAYER_PATH[0] = next(c["path"] for c in tool("list_characters") if c["actor"] == player["actor"])
+    DUMMY[0] = pick_dummy()
+    return DUMMY[0]
+
+
+def run_all():
+    dummy = use_dummy()
+    player_path = PLAYER_PATH[0]
     results = {"dummy": dummy["class"], "scenarios": []}
     for name, actions, duration, *start_room in scenarios():
         r = run_scenario(name, actions, duration, player_path, dummy, bool(start_room))
