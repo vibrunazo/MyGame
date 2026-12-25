@@ -263,7 +263,8 @@ def _definition(path):
 
 def cut_montage(path, sequence, spans):
     """The montage at path, made or emptied, playing sequence's spans (from, to, rate; in its seconds) one after the
-    other in the default slot, with no notifies. Returns it and its length."""
+    other in the default slot, with no notifies; a span whose from is after its to plays backwards. Returns it and its
+    length."""
     lib, eal, text = unreal.AnimationLibrary, unreal.EditorAssetLibrary, unreal.MyGameEditorLibrary
     if eal.does_asset_exist(path):
         montage = unreal.load_asset(path)
@@ -280,9 +281,9 @@ def cut_montage(path, sequence, spans):
     segments, at = [], 0.0
     reference = f"/Script/Engine.AnimSequence'{sequence.get_path_name()}'"
     for a, b, rate in spans:
-        segments.append(f'(AnimReference="{reference}",StartPos={at:.6f},AnimStartTime={a:.6f},AnimEndTime={b:.6f},'
-                        f'AnimPlayRate={rate:.6f},LoopingCount=1)')
-        at += (b - a) / rate
+        segments.append(f'(AnimReference="{reference}",StartPos={at:.6f},AnimStartTime={min(a, b):.6f},AnimEndTime={max(a, b):.6f},'
+                        f'AnimPlayRate={rate if a < b else -rate:.6f},LoopingCount=1)')
+        at += abs(b - a) / rate
     if not (text.set_property_text_for_test(montage, "SlotAnimTracks", f"((AnimTrack=(AnimSegments=({','.join(segments)}))))")
             and text.set_property_text_for_test(montage, "SequenceLength", f"{at:.6f}")):
         raise RuntimeError(f"{path}: its spans didn't import")

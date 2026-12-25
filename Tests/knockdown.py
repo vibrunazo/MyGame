@@ -23,6 +23,7 @@ Fall, Land (it lies in its last pose), then GetUp, Attack or Roll.
   not_forever       two enemies that never stop: he is back in control again and again
 """
 import json
+import math
 
 import mygame
 from mygame import floor_z, start_run, tool, wait_game, wait_until
@@ -243,8 +244,10 @@ def rise(check):
         roll = player.span("Roll") or [0, 0]
         went = player.moved(roll[0] - 0.02, roll[1])
         along, aside = went[0] * way[0] + went[1] * way[1], abs(went[0] * way[1]) + abs(went[1] * way[0])
-        check(f"rise_roll: direction {name}", player.loose(*roll) == [()] and player.names() == ["Fall", "Land", "Roll"] and 280 < along < 400 and aside < 40 and player.lost() == KICK["lost"],
-              dict(phases=player.phases, went=went, lost=player.lost()))
+        yaw = math.radians(player.row(roll[1])[4])  # it goes backwards: his back is to its way
+        back = -(math.cos(yaw) * way[0] + math.sin(yaw) * way[1])
+        check(f"rise_roll: direction {name}", player.loose(*roll) == [()] and player.names() == ["Fall", "Land", "Roll"] and 280 < along < 400 and aside < 40 and back > 0.99 and player.lost() == KICK["lost"],
+              dict(phases=player.phases, went=went, back=round(back, 3), lost=player.lost()))
 
     player, _ = felled(lambda t: [at(0.0, "press_input", button="Punch", pressed=True), at(2.9, "press_input", button="Punch", pressed=False)], 3.0)
     check("held_button", player.names()[:3] == PLAIN, dict(phases=player.phases))

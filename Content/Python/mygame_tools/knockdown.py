@@ -34,15 +34,17 @@ ON_THE_FLOOR = dict(gameplayTags=[dict(tagName="Ass.Layer.Down")])  # what the w
 # the falls and ways up: the sequence, its spans (from, to, rate; None is its end), blend in and out, and whether its last
 # pose holds until something else plays
 # The fall is Mixamo's (Ass's set Ass_MixamoKnockdown), from the kick's push to lying flat in the air: after it the clip bounces
-# and turns onto its side. KD_Land takes over there and ends lying as KD_GetUp starts. KD_GetUp is posed; KD_Roll is a stand-in,
-# posed by a script until a real clip takes its place here
+# and turns onto its side. KD_Land takes over there and ends lying as KD_GetUp starts. KD_GetUp is posed. The
+# roll is Mixamo's Run To Rolling (Ass's set Ass_MixamoRoll) played backwards: from his back over the shoulders, onto the hands
+# and a foot, and up, facing where he came from; it moves for its first 0.5 s (ROLL_TIME), then rises on the spot
 ANIMS = "/Game/Anims/Knockdown"
 MIXAMO = "/Game/Abilities/Imported/Ass_MixamoKnockdown"
+MIXAMO_ROLL = "/Game/Abilities/Imported/Ass_MixamoRoll"
 MONTAGES = dict(
     Fall=(f"{MIXAMO}/Ass_FlyingBackFall", [(2 / 30, 20 / 30, 18 / 14)], 0.05, 0.1, True),
     Land=(f"{ANIMS}/KD_Land", [(0.0, None, 1.0)], 0.05, 0.1, True),
     GetUp=(f"{ANIMS}/KD_GetUp", [(0.0, None, 1.0)], 0.1, 0.15, False),
-    Roll=(f"{ANIMS}/KD_Roll", [(0.0, None, 1.0)], 0.08, 0.12, False),
+    Roll=(f"{MIXAMO_ROLL}/Ass_RunToRoll", [(27 / 30, 12 / 30, 1.0), (12 / 30, 9 / 30, 0.5)], 0.08, 0.12, False),
     # the uppercut from its crouch: the fist goes up at once, and it comes down slower
     Attack=(f"{ANIMS}/KD_Uppercut", [(0.2, 0.4, 2.0), (0.4, 0.75, 2.5), (0.75, 1.4, 1.5)], 0.06, 0.15, False),
 )
@@ -126,8 +128,8 @@ def _write(folder, entries):
     return [t.get_path_name() for t in written]
 
 
-def _dash(**changes):
-    return dict(boss2._definition(boss2._imported("DodgeLeft"))["Definition"]["dashes"][0], angle=0.0, **changes)
+def _dash(angle=0.0, **changes):
+    return dict(boss2._definition(boss2._imported("DodgeLeft"))["Definition"]["dashes"][0], angle=angle, **changes)
 
 
 def build_rising_moves():
@@ -147,7 +149,7 @@ def build_rising_moves():
 
     roll = boss2._definition(boss2._imported("DodgeLeft"))
     d = roll["Definition"]
-    d["dashes"] = [_dash(distance=ROLL_DISTANCE, duration=ROLL_TIME)]
+    d["dashes"] = [_dash(angle=180.0, distance=ROLL_DISTANCE, duration=ROLL_TIME)]  # backwards: the component turns his back to its way
     d["selfEffects"] = [e for e in d["selfEffects"] if "startEvent" not in e or e["end"] != "Window"]
     d["steps"][0]["montage"] = unreal.load_asset(montage_path("Roll")).get_path_name()
     d["tags"].update(identity=dict(gameplayTags=[]), blocked=dict(gameplayTags=[]), required=ON_THE_FLOOR)

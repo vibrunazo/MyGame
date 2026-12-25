@@ -1,0 +1,12 @@
+{
+ "plugin": "AbilityStrategySystem",
+ "repo": "https://github.com/vibrunazo/Ass.git",
+ "ref": "5a84385577c7233bf53e7a1a4bcac6b5515fa2eb",
+ "commit": "5a84385577c7233bf53e7a1a4bcac6b5515fa2eb",
+ "animations": "Ass_MixamoRoll",
+ "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+ "anim": null,
+ "assets": {
+  "/AssAbilities/Animations/Ass_MixamoRoll/Ass_RunToRoll": "/Game/Abilities/Imported/Ass_MixamoRoll/Ass_RunToRoll"
+ }
+}

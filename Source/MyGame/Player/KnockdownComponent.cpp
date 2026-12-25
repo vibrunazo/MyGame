@@ -178,7 +178,8 @@ void UKnockdownComponent::GetUp()
 		// a move starts with no loose limb: with one, the engine finishes the whole body's pose after the physics, and the
 		// move's hits, which are sampled then, would come later in the frame than any other move's
 		SetLoose(0.f);
-		if (!Direction.IsNearlyZero()) Face(Direction);
+		// the roll goes backwards, over the shoulders
+		if (!Direction.IsNearlyZero()) Face(How == EGetUp::Roll ? -Direction : Direction);
 		const FGameplayAbilitySpecHandle Move = Char->FindGrant(How == EGetUp::Attack ? RisingAttack : RisingRoll);
 		if (Move.IsValid() && AbilitySystem->TryActivateGrant(Move)) RisingMove = Move;
 	}
