@@ -30,6 +30,8 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "My HUD")
 	// The button of this slot shows this ability's UI (its icon)
 	void BPSetupAbility(uint8 Index, const FBuffUI& UI);
+	// The bar of ability buttons, out of the way while the touch controls show the same moves
+	void ShowActionBar(bool bShow);
 	UFUNCTION(BlueprintCallable, Category = "My HUD")
 	float GetHealth();
 	UFUNCTION(BlueprintCallable, Category = "My HUD")

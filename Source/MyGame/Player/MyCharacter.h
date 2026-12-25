@@ -323,10 +323,6 @@ protected:
 	 * @param Rate	This is a normalized rate, i.e. 1.0 means 100% of desired turn rate
 	 */
 	void LookUpAtRate(float Rate);
-	/** Handler for when a touch input begins. */
-	void TouchStarted(ETouchIndex::Type FingerIndex, FVector Location);
-	/** Handler for when a touch input stops. */
-	void TouchStopped(ETouchIndex::Type FingerIndex, FVector Location);
 
 	//UPROPERTY()
 	// The plugin's attributes (Ass Step 11), with MyGame's starting values and its damage and death hooks
@@ -335,11 +331,6 @@ protected:
 	// MyGame's own: Rot Speed
 	UPROPERTY(Category=Attributes, VisibleAnywhere, BlueprintReadOnly)
 	UMyAttributeSet* AttributeSetBase;
-
-protected:
-	// APawn interface
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-	// End of APawn interface
 
 public:
 	/** Returns CameraBoom subobject **/

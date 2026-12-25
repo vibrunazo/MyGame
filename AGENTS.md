@@ -53,6 +53,7 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   | camera | `camera_regression.py` | every scenario's camera numbers, played inside the engine; the camera stays still with the player in place; it is on a new room within 0.4 s of the player crossing the wall, and pacing in the doorway doesn't flip it; each room's wall cutaway | `camera_room.json` |
   | framerate | `framerate.py` | multi-hit moves land the same hits at 1× and 3× (a 3× frame step); every abilities scenario's whole outcome is the same at 1/60, 1/30 and on a seeded uneven step, whose pattern restarts as each scenario starts (run_timeline's `step_seed`), and a second pass on it repeats exactly | none (compares) |
   | menu | `menu.py` | from the main menu map, with real keys then a gamepad: start a run, Game Only input and a held W (the stick) moves, pause and resume, back to the menu; runs last, in a rendering editor | none (asserts) |
+  | touch | `touch.py` | a phone's fingers, sent through Slate: the first touch shows the buttons and hides the keys' action bar, and touching the screen is no jump; the stick walks, turns and stops; a tap does one move and holding punch goes on; two thumbs at once; dash is its button, never a flick of the stick; a super has a button of its own; the pause button, Resume; a gamepad takes over and a touch takes it back. Needs a rendering editor | none (asserts) |
   | menu-to-run (command; also cooked) | `Source/MyGame/Dev/MenuToRunTest.cpp` | the dev command `MyGame.MenuToRunTest quit`: from the main menu, a real Enter starts a run, which is in Game Only input and a held W moves the player | none (asserts) |
   | dumps | `dumps.py` | Step 0c's content dumps, read in the editor (`dump_content`, `Content/Python/mygame_tools/dump.py`): every ability template's definition, every effect's flattened defaults, the character and controller Blueprints, montage timing and notifies, every Blueprint graph as script, referencers, the Blueprint callers of what Step 1 moves, the tag table; about 10 s | `dumps/*.json` |
   | strict | `strict.py` | Step 0c's strict recorder (`UCombatRecorder`, `Source/MyGameEditor/Public/CombatRecorder.h`, which gives the record's format): 43 scenarios on fresh spawned enemies, seeded, each recorded frame by frame and event by event inside the engine (transforms, montage sections, abilities, effects in order, tags, attributes, cues, notifies, spawns, and the observation points of the plugin's test probe (`AssTestProbe.h` in AssCore, editor builds only): hit shapes per sample, hits, effects tried, backslides, shakes, sounds); checks coverage of every granted ability and used montage; about 1 minute | `strict.json`, recorded on the UE5 mannequin after the move (exact); before it, the UE4 reference outside git (`Saved/AssReference/strict.json`) under 1.1's tolerance |
@@ -120,6 +121,12 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   `D:/docs/assets/mixamo/ybot`), and send its path to the Ass repo's session: it retargets once, releases, and every
   game imports the same result (from PowerShell: `python <pinned plugin>/Tools/ass_import.py --animations <Set> --mesh
   /Game/Characters/Mannequins/Meshes/SKM_Manny_Simple`). The second boss's eight are in `/Game/Abilities/Imported/Ass_Mixamo` (`MIGRATION.md` has their Mixamo names), the knockdown's in `Ass_MixamoKnockdown` (the fall) and `Ass_MixamoRoll` (the roll: Run To Rolling, played backwards).
+- **Touch controls:** `UTouchControlsWidget` (`Source/MyGame/UI/TouchControlsWidget.h`) draws and reads them all: a stick
+  that appears under the left thumb, and a round button on the right for each button of the HUD's action bar that shows, so
+  a new move's button comes by itself, once its place is in the widget's `Buttons` (in 1080ths of the screen's height).
+  They press the same input actions as the keys (`AMyPlayerController::HoldAction`, `HoldMove`, `HoldSlot`). The last device
+  used decides what shows (`EPlayerDevice`); on a phone the menus' buttons are taller and the start room's floor explains
+  the thumbs (`TouchInstructions`). Android's back button pauses, and so does leaving the app.
 - **Known state:** `Tests/mygame.py` holds MyGame's own test helpers. `reset(ctx)` (named in `unreal-agent.toml`)
   starts seed 6032; `start_run(seed)` starts a run through `UMyGameInstance::StartNewRun` and fails when the floor
   built isn't the seed's baseline floor.
@@ -141,6 +148,18 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   then `unreal-agent test --on packaged` (smoke, menu-to-run and menu-cooked on the cooked game). `Play.bat` runs it.
   `unreal-agent start --packaged` starts it with its bridge (port 18965): `key`, `exec`, `shot`, `status`, then `stop`.
   Development builds carry the bridge (ModelContextProtocol and AgentPlayToolset); Shipping builds don't.
+- **Android build:** `unreal-agent package` is Windows only (UnrealAgentTools issue 34); until it does Android, run the
+  engine's `RunUAT.bat BuildCookRun -platform=Android -cookflavor=ASTC -clientconfig=Shipping -build -cook -stage -pak
+  -iostore -package -archive`, with the two safeguards that `unreal-agent package` adds (the MCP server's auto-start off in
+  the cook, `UserEditorPerProjectUserSettings.ini` kept out of the stage), from Python: a shell trips on the space in the
+  engine's path. One APK holds everything (`Saved/Packaged/Android_ASTC`), signed with the debug key; a store release would
+  need a real key, never in git.
+  - What only Android does is in `Config/Android/AndroidEngine.ini`: no fog (the phone's renderer draws it as a bright cyan
+    haze over the room) and twice the sky light, which keeps the PC's mood. In a Development build, `adb shell "am broadcast
+    -a android.intent.action.RUN -e cmd 'r.Fog 1'"` runs a console command, to try such settings live.
+  - No phone at hand: the Android emulator runs the APK. Start it with `-read-only -no-snapshot`, so the virtual phone stays
+    as it was, and turn its network off (`svc wifi disable; svc data disable`), or its Play Store fills the disk. It says
+    nothing about a real phone's speed.
 - **Dev commands, launch arguments and debug keys:**
 
   | Command | Arguments | What it does | Shipping |

@@ -21,8 +21,20 @@
 #include "InputMappingContext.h"
 #include "InputKeyEventArgs.h"
 #include "../UI/ActionButtonWidget.h"
+#include "../UI/TouchControlsWidget.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Misc/CoreDelegates.h"
+#include "Widgets/Input/SVirtualJoystick.h"
 #include "UObject/UObjectIterator.h"
+#include "Components/TextRenderComponent.h"
+#include "Engine/TextRenderActor.h"
+#include "EngineUtils.h"
+
+AMyPlayerController::AMyPlayerController()
+{
+	TouchControls = UTouchControlsWidget::StaticClass();
+	TouchInstructions = NSLOCTEXT("MyPlayerController", "TouchInstructions", "Left thumb - Move\nButtons - Punch, kick, jump, dash\nA book - A new button");
+}
 
 void AMyPlayerController::OnPossess(APawn* InPawn)
 {
@@ -46,10 +58,28 @@ void AMyPlayerController::BeginPlay()
     // UI only, so a game level takes it back (the main menu has its own controller, AMenuController)
     SetInputMode(FInputModeGameOnly());
     SetShowMouseCursor(false);
-    // until the player presses something, a plugged-in gamepad is the one they'll use
-    bUsingGamepad = FSlateApplication::IsInitialized() && FSlateApplication::Get().IsGamepadAttached();
+    // until the player presses something: a plugged-in gamepad, or a phone's screen, is the one they'll use
+    if (FSlateApplication::IsInitialized())
+    {
+        if (FSlateApplication::Get().IsGamepadAttached()) Device = EPlayerDevice::Gamepad;
+        else if (SVirtualJoystick::ShouldDisplayTouchInterface()) Device = EPlayerDevice::Touch;
+    }
     ShowHUD();
     ShowLevelIntro();
+    ShowTouchControls();
+    // a call or the home button: the game waits
+    FCoreDelegates::ApplicationWillEnterBackgroundDelegate.AddUObject(this, &AMyPlayerController::OnEnterBackground);
+}
+
+void AMyPlayerController::EndPlay(const EEndPlayReason::Type Reason)
+{
+    FCoreDelegates::ApplicationWillEnterBackgroundDelegate.RemoveAll(this);
+    Super::EndPlay(Reason);
+}
+
+void AMyPlayerController::OnEnterBackground()
+{
+    if (!bIsPaused && !bIsLevelOver) OnPausePressed();
 }
 
 void AMyPlayerController::SetupInputComponent()
@@ -88,13 +118,67 @@ UEnhancedInputLocalPlayerSubsystem* AMyPlayerController::GetEnhancedInputSubsyst
     return ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(GetLocalPlayer());
 }
 
-#if WITH_EDITOR
-void AMyPlayerController::InjectTestInput(UInputAction* Action, FVector2D Value, bool bHeld)
+void AMyPlayerController::HoldAction(const UInputAction* Action, FVector2D Value, bool bHeld)
 {
     UEnhancedInputLocalPlayerSubsystem* Input = GetEnhancedInputSubsystem();
     if (!Input || !Action) return;
     if (bHeld) Input->StartContinuousInputInjectionForAction(Action, FInputActionValue(Action->ValueType, FVector(Value, 0.)), {}, {});
     else Input->StopContinuousInputInjectionForAction(Action);
+}
+
+void AMyPlayerController::HoldMove(FVector2D Value)
+{
+    HoldAction(MoveAction, Value, !Value.IsNearlyZero());
+}
+
+void AMyPlayerController::HoldSlot(EInput Slot, bool bHeld)
+{
+    // Super and Ultra slots are the plain slot plus 10 or 20, pressed with their modifier held
+    const uint8 Value = (uint8)Slot;
+    if (Value >= 30) return;
+    const EInput Plain = (EInput)(Value % 10);
+    const FAbilityInputBinding* Binding = AbilityInputs.FindByPredicate([Plain](const FAbilityInputBinding& B) { return B.Slot == Plain; });
+    if (!Binding) return;
+    if (Value >= 20) SetUltraMod(bHeld);
+    else if (Value >= 10) SetSuperMod(bHeld);
+    HoldAction(Binding->Action, FVector2D(1.0, 0.0), bHeld);
+}
+
+void AMyPlayerController::TouchDash(FVector2D Direction)
+{
+    OnDash(FInputActionValue(Direction));
+}
+
+#if WITH_EDITOR
+void AMyPlayerController::InjectTestInput(UInputAction* Action, FVector2D Value, bool bHeld)
+{
+    HoldAction(Action, Value, bHeld);
+}
+
+void AMyPlayerController::TouchForTest(int32 Finger, FVector2D Position, const FString& Phase)
+{
+    FSlateApplication& Slate = FSlateApplication::Get();
+    const FPointerEvent Touch(0u, (uint32)Finger, Position, Position, Phase == TEXT("end") ? 0.f : 1.f, true);
+    if (Phase == TEXT("start")) Slate.ProcessTouchStartedEvent(nullptr, Touch);
+    else if (Phase == TEXT("move")) Slate.ProcessTouchMovedEvent(Touch);
+    else Slate.ProcessTouchEndedEvent(Touch);
+}
+
+FVector2D AMyPlayerController::GetScreenPointForTest(const FString& WidgetName, FVector2D Part) const
+{
+    const UWidget* Widget = WidgetName.IsEmpty() ? HUDWidgetRef.Get() : nullptr;
+    for (TObjectIterator<UWidget> It; It && !Widget; ++It)
+    {
+        if (It->GetName() == WidgetName && It->GetWorld() == GetWorld() && It->GetCachedWidget()) Widget = *It;
+    }
+    if (!Widget) return FVector2D::ZeroVector;
+    const FGeometry& Geometry = Widget->GetCachedGeometry();
+    return FVector2D(Geometry.LocalToAbsolute(FVector2D(Geometry.GetLocalSize()) * Part));
+}
+
+FVector2D AMyPlayerController::GetTouchButtonForTest(EInput Slot) const
+{
+    return TouchControlsRef ? TouchControlsRef->GetButtonPosition(Slot) : FVector2D::ZeroVector;
 }
 #endif
 
@@ -159,6 +243,7 @@ void AMyPlayerController::OnPausePressed()
         if (!GetWorld()) return;
         UGameplayStatics::SetGamePaused(GetWorld(), true);
         bIsPaused = true;
+        ShowTouchControls();
     }
     else
     {
@@ -168,7 +253,7 @@ void AMyPlayerController::OnPausePressed()
         SetInputMode(FInputModeGameOnly());
         SetShowMouseCursor(false);
         bIsPaused = false;
-
+        ShowTouchControls();
     }
 }
 
@@ -266,6 +351,7 @@ void AMyPlayerController::UpdateHUDAbilityKey(EInput Index, bool IsKeyDown, floa
 void AMyPlayerController::ShowAbilityCooldown(uint8 Index, float Cooldown)
 {
     if (HUDWidgetRef) HUDWidgetRef->BPUpdateCooldown(Index, Cooldown);
+    if (TouchControlsRef) TouchControlsRef->ShowCooldown((EInput)Index, Cooldown);
 }
 
 void AMyPlayerController::UpdateHUDAbility(FAssAbilityGrant Ability, bool NewState)
@@ -313,6 +399,7 @@ void AMyPlayerController::OnCharDies(AMyCharacter* CharRef)
 {
     if (bIsLevelOver) return;
     bIsLevelOver = true;
+    ShowTouchControls();
     FVector Loc = CharRef->GetActorLocation();
     FActorSpawnParameters params;
 	AMyDefaultPawn* MyPawn = GetWorld()->SpawnActor<AMyDefaultPawn>(AMyDefaultPawn::StaticClass(), Loc, FRotator::ZeroRotator, params);
@@ -342,6 +429,7 @@ void AMyPlayerController::OnLevelWin(AMyCharacter* CharRef)
 {
     if (bIsLevelOver) return;
     bIsLevelOver = true;
+    ShowTouchControls();
     if (UAssCombatComponent* Combat = UAssCombatComponent::Find(CharRef)) Combat->SetControlEnabled(false);
 	CharRef->DisableInput(nullptr);
     FVector Loc = CharRef->GetActorLocation();
@@ -376,18 +464,55 @@ bool AMyPlayerController::InputKey(const FInputKeyEventArgs& Params)
 {
     // a pressed key or button, or a stick pushed past its dead zone (mouse movement doesn't count)
     const bool bPressed = Params.Event == IE_Pressed || (Params.Key.IsAnalog() && FMath::Abs(Params.AmountDepressed) > 0.3f);
-    if (Params.IsGamepad() && bPressed) SetUsingGamepad(true);
-    else if (Params.Event == IE_Pressed && (Params.Key.IsMouseButton() || !Params.Key.IsAnalog()) && !Params.Key.IsTouch()) SetUsingGamepad(false);
+    // Android's back button counts as a gamepad's in the engine, but every phone has it
+    if (Params.Key == EKeys::Android_Back) return Super::InputKey(Params);
+    if (Params.IsGamepad() && bPressed) SetDevice(EPlayerDevice::Gamepad);
+    else if (Params.Event == IE_Pressed && (Params.Key.IsMouseButton() || !Params.Key.IsAnalog()) && !Params.Key.IsTouch()) SetDevice(EPlayerDevice::Keyboard);
     return Super::InputKey(Params);
 }
 
-void AMyPlayerController::SetUsingGamepad(bool bGamepad)
+bool AMyPlayerController::InputTouch(const FTouchId TouchId, const ETouchType::Type Type, const FVector2D& TouchLocation, const float Force, const uint64 Timestamp)
 {
-    if (bUsingGamepad == bGamepad) return;
-    bUsingGamepad = bGamepad;
+    if (Type == ETouchType::Began) SetDevice(EPlayerDevice::Touch);
+    return Super::InputTouch(TouchId, Type, TouchLocation, Force, Timestamp);
+}
+
+void AMyPlayerController::SetDevice(EPlayerDevice NewDevice)
+{
+    if (Device == NewDevice) return;
+    Device = NewDevice;
     for (TObjectIterator<UActionButtonWidget> Button; Button; ++Button)
     {
-        if (Button->GetOwningPlayer() == this) Button->ShowInputDevice(bGamepad);
+        if (Button->GetOwningPlayer() == this) Button->ShowInputDevice(IsUsingGamepad());
+    }
+    ShowTouchControls();
+}
+
+void AMyPlayerController::ShowTouchControls()
+{
+    const bool bTouch = Device == EPlayerDevice::Touch;
+    if (bTouch && !TouchControlsRef && TouchControls)
+    {
+        TouchControlsRef = CreateWidget<UTouchControlsWidget>(this, TouchControls);
+        TouchControlsRef->AddToViewport();
+    }
+    const bool bShow = bTouch && !bIsPaused && !bIsLevelOver;
+    if (TouchControlsRef)
+    {
+        if (!bShow) TouchControlsRef->ReleaseAll();
+        TouchControlsRef->SetVisibility(bShow ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+    }
+    if (HUDWidgetRef) HUDWidgetRef->ShowActionBar(!bTouch);
+    ShowInstructions(bTouch);
+}
+
+void AMyPlayerController::ShowInstructions(bool bTouch)
+{
+    for (TActorIterator<ATextRenderActor> Text(GetWorld()); Text; ++Text)
+    {
+        if (Text->GetLevel() != GetWorld()->PersistentLevel) continue;
+        if (KeyInstructions.IsEmpty()) KeyInstructions = Text->GetTextRender()->Text;
+        Text->GetTextRender()->SetText(bTouch ? TouchInstructions : KeyInstructions);
     }
 }
 

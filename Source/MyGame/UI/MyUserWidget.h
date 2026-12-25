@@ -40,4 +40,8 @@ public:
 	 * confirm go to the game viewport and a menu only works with a mouse. */
 	UFUNCTION(BlueprintCallable, Category = "My User Widget")
 	void FocusFirstButton();
+
+protected:
+	// On a touch screen a menu's buttons are tall enough for a thumb
+	virtual void NativeConstruct() override;
 };

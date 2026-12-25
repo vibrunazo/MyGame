@@ -143,30 +143,12 @@ void AMyCharacter::SetDefaultProperties()
 }
 
 //////////////////////////////////////////////////////////////////////////
-// Input
-
-void AMyCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent)
-{
-	// Buttons and movement are Enhanced Input actions bound by AMyPlayerController; touch still jumps
-	check(PlayerInputComponent);
-	PlayerInputComponent->BindTouch(IE_Pressed, this, &AMyCharacter::TouchStarted);
-	PlayerInputComponent->BindTouch(IE_Released, this, &AMyCharacter::TouchStopped);
-}
+// Input: AMyPlayerController binds it
 
 void AMyCharacter::SetMoveInput(FVector2D Value)
 {
 	MoveForward(Value.X);
 	MoveRight(Value.Y);
-}
-
-void AMyCharacter::TouchStarted(ETouchIndex::Type FingerIndex, FVector Location)
-{
-		Jump();
-}
-
-void AMyCharacter::TouchStopped(ETouchIndex::Type FingerIndex, FVector Location)
-{
-		StopJumping();
 }
 
 void AMyCharacter::TurnAtRate(float Rate)
@@ -361,7 +343,6 @@ void AMyCharacter::TryRun(float DeltaSeconds)
 		TimeHoldingRun += DeltaSeconds;
 		if (TimeHoldingRun >= TimeRequiredToRun)
 		{
-			TimeHoldingRun = TimeHoldingRun;
 			SetRunning(true);
 		}
 	}

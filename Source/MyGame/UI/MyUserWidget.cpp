@@ -6,6 +6,8 @@
 #include "../Player/MyCharacter.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Button.h"
+#include "Components/ButtonSlot.h"
+#include "Widgets/Input/SVirtualJoystick.h"
 #include "Containers/Ticker.h"
 
 UMyGameInstance* UMyUserWidget::GetMyGameInstance()
@@ -75,6 +77,18 @@ float UMyUserWidget::GetAttackSpeedAttr()
         return MyGI->PlayerCharRef->GetAttributes()->GetAttackSpeed();
     }
     return 0.0f;
+}
+
+void UMyUserWidget::NativeConstruct()
+{
+    Super::NativeConstruct();
+    if (!WidgetTree || !SVirtualJoystick::ShouldDisplayTouchInterface()) return;
+    WidgetTree->ForEachWidget([](UWidget* Widget)
+    {
+        UButton* Button = Cast<UButton>(Widget);
+        UButtonSlot* Content = Button && Button->GetChildrenCount() ? Cast<UButtonSlot>(Button->GetChildAt(0)->Slot) : nullptr;
+        if (Content) Content->SetPadding(FMargin(40.f, 24.f));
+    });
 }
 
 void UMyUserWidget::FocusFirstButton()

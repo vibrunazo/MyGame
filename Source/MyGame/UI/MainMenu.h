@@ -16,4 +16,12 @@ class MYGAME_API UMainMenu : public UMyUserWidget
 
 protected:
 	virtual void NativeConstruct() override;
+
+	// The pause menu's: a phone has no pause key to go on with
+	UPROPERTY(BlueprintReadOnly, Category = "Main Menu", meta = (BindWidgetOptional))
+	TObjectPtr<class UButton> ResumeButton;
+
+private:
+	UFUNCTION()
+	void Resume();
 };

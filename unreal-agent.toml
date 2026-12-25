@@ -44,6 +44,12 @@ kind = "pie"
 run = "Tests/knockdown.py:suite"    # knocked down by certain moves and by too many stuns, on the floor, the ways up
 
 [[suite]]
+name = "touch"
+kind = "pie"
+run = "Tests/touch.py:suite"        # a phone's fingers: the stick, the buttons, the pause menu, the switch from other devices
+needs = ["render"]                 # touches reach the controls only through Slate
+
+[[suite]]
 name = "camera"
 kind = "pie"
 run = "Tests/camera_regression.py:suite"

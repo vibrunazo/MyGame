@@ -266,9 +266,58 @@ def _pawn_response(char):
     return str(capsule.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)).split(".")[-1].rstrip(">").split(":")[0]
 
 
+# the touch buttons by name: a slot of the action bar, or the pause button (which has none)
+_TOUCH_SLOTS = {"Punch": unreal.Input.PUNCH, "Kick": unreal.Input.KICK, "Cast": unreal.Input.CAST, "Jump": unreal.Input.JUMP,
+                "Dash": unreal.Input.DASH, "SuperPunch": unreal.Input.SUPER_PUNCH, "SuperKick": unreal.Input.SUPER_KICK,
+                "SuperCast": unreal.Input.SUPER_CAST, "SuperJump": unreal.Input.SUPER_JUMP, "Pause": unreal.Input.NONE}
+
+
 @unreal.uclass()
 class MyGameTools(unreal.ToolsetDefinition):
     """MyGame play-testing hooks: press the PIE player's ability inputs and read its state."""
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def touch(finger: int, phase: str, on: str = "", x: float = 0.0, y: float = 0.0) -> str:
+        """Puts a finger on the game's screen, moves it or lifts it, through Slate, as a phone's screen does.
+
+        Args:
+            finger: 0-9.
+            phase: start, move or end.
+            on: A touch button by its slot (Punch, SuperKick, Dash, Pause...) or a shown menu's widget by its name
+                (ResumeButton); empty for the point x, y.
+            x: The point across the screen, 0 (left) to 1.
+            y: The point down the screen, 0 (top) to 1.
+
+        Returns:
+            JSON {"at": [x, y] in the desktop's pixels}.
+        """
+        world = _pie_world()
+        pc = unreal.GameplayStatics.get_player_controller(world, 0)
+        if on in _TOUCH_SLOTS:
+            point = pc.get_touch_button_for_test(_TOUCH_SLOTS[on])
+        else:
+            point = pc.get_screen_point_for_test(on, unreal.Vector2D(0.5, 0.5) if on else unreal.Vector2D(x, y))
+        if on and not (point.x or point.y):
+            raise RuntimeError(f"no {on} on the screen")
+        pc.touch_for_test(finger, point, phase)
+        return json.dumps({"at": [round(point.x, 1), round(point.y, 1)]})
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def touch_state() -> str:
+        """What the screen offers a player: the device in use, the touch buttons and the action bar.
+
+        Returns:
+            JSON {"device": KEYBOARD|GAMEPAD|TOUCH, "buttons": [slots whose touch button shows], "action_bar": bool,
+            "paused": bool}.
+        """
+        world = _pie_world()
+        pc = unreal.GameplayStatics.get_player_controller(world, 0)
+        points = {name: pc.get_touch_button_for_test(slot) for name, slot in _TOUCH_SLOTS.items()}
+        bar = next(w for w in unreal.ObjectIterator(unreal.UserWidget) if w.get_name() == "WBP_ActionBar" and w.get_world() == world)
+        return json.dumps({"device": pc.get_device().name, "buttons": [n for n, p in points.items() if p.x or p.y],
+                           "action_bar": bar.is_visible(), "paused": unreal.GameplayStatics.is_game_paused(world)})
 
     @toolset_registry.tool_call
     @staticmethod

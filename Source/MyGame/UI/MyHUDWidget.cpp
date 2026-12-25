@@ -12,3 +12,8 @@ float UMyHUDWidget::GetMana()
 {
     return Mana;
 }
+
+void UMyHUDWidget::ShowActionBar(bool bShow)
+{
+	if (UWidget* Bar = GetWidgetFromName(TEXT("WBP_ActionBar"))) Bar->SetVisibility(bShow ? ESlateVisibility::SelfHitTestInvisible : ESlateVisibility::Hidden);
+}
