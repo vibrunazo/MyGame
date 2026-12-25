@@ -4600,7 +4600,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -10024,7 +10024,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -13279,7 +13279,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -16494,7 +16494,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -19703,7 +19703,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -22912,7 +22912,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -26121,7 +26121,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -29029,7 +29029,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -31949,7 +31949,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -34869,7 +34869,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
@@ -38090,7 +38090,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
-    "maxDownTime": 1,
+    "maxDownTime": 2,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
     "onComponentDeactivated": "()",
