@@ -23,6 +23,9 @@ RULES = "/Game/Abilities/DA_CombatRules"
 MAX_POISE = {f"{CHARS}/BP_Char": 4.0, f"{CHARS}/BP_EnemyBase": 5.0, f"{CHARS}/Boss1/BP_Boss1": 0.0, f"{CHARS}/Boss2/BP_Boss2": 0.0}
 # seconds attacks still reach a body in the air after the hit that knocked it down: an enemy can be juggled, the player can't
 AIR_HIT_TIME = {f"{CHARS}/BP_Char": 0.0, f"{CHARS}/BP_EnemyBase": 2.5}
+# seconds it lies there before it stands up on its own: an enemy long enough for a jump and the punch down from it. The
+# player's is the component's own, 1 s: he can get up sooner with a move
+DOWN_TIME = {f"{CHARS}/BP_EnemyBase": 2.0}
 # the moves that always knock down: the ones that throw their target (the second boss's two are marked in boss2.py)
 KNOCKDOWN_MOVES = ["/Game/Abilities/AT_Abilities_Kick", "/Game/Abilities/AT_Abilities_Smash", "/Game/Abilities/AT_Abilities_Upper",
                    "/Game/Abilities/AT_Abilities_Voadora", f"{CHARS}/Boss1/AT_Boss1_BossSmash1", f"{CHARS}/EKicker/AT_EKicker_KickerKick",
@@ -192,6 +195,8 @@ def build_characters():
                 knockdown.set_editor_property(prop, unreal.load_asset(montage_path(name)))
             knockdown.set_editor_property("land_sound", unreal.load_asset(LAND_SOUND))
             knockdown.set_editor_property("air_hit_time", AIR_HIT_TIME[path])
+            if path in DOWN_TIME:
+                knockdown.set_editor_property("max_down_time", DOWN_TIME[path])
             if path.endswith("BP_Char"):
                 for prop, name in (("rising_attack", "AT_Rise_Attack"), ("rising_roll", "AT_Rise_Roll")):
                     knockdown.set_editor_property(prop, unreal.load_asset(f"{FOLDER}/{name}"))
@@ -210,7 +215,7 @@ def characters():
         if isinstance(cdo, unreal.MyCharacter):
             k = cdo.get_editor_property("knockdown")
             named = [k.get_editor_property(p) for p in ("fall_montage", "land_montage", "get_up_montage", "rising_attack", "rising_roll")]
-            out[str(data.asset_name)] = dict(poise=cdo.get_editor_property("max_poise"), air=k.get_editor_property("air_hit_time"),
+            out[str(data.asset_name)] = dict(poise=cdo.get_editor_property("max_poise"), air=k.get_editor_property("air_hit_time"), down=k.get_editor_property("max_down_time"),
                                              has=[a.get_name() if a else None for a in named])
     return out
 
