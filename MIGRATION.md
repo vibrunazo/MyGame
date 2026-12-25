@@ -258,6 +258,11 @@ Ass_<Name>`, the same command with the ability's name in place of `--animations 
 moves are made from those (`mygame_tools/boss2.py`, 2026-12-06): his own montages cut from the sequences, the game's
 payloads and sounds, and Ass_BeastRun in his own blend space.
 
+Imported again from Ass 0.52 on 2026-12-25: the first eight stood 12 cm over the floor and moved 14% too far. The distances
+below are the first import's; on the new ones the root travels 1.59 m (Pounce), 1.77 m (DodgeRight) and 1.72 m (DodgeLeft).
+Names, lengths, poses and times are the same, so of his assets only the height his shots start at changed (his hand's, 14 cm
+lower). The seven abilities weren't imported again: only their own dashes' distances differ in 0.52, and every move here sets its own.
+
 | Sequence | Mixamo's name (its description) | Frames | Worst limb error | Notes |
 |---|---|---|---|---|
 | Ass_Roar | Mutant Roaring | 162 | 2.2° | sways up to 38 cm, ends where it starts |

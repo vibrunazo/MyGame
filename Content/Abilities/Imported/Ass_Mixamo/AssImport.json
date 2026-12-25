@@ -1,8 +1,8 @@
 {
  "plugin": "AbilityStrategySystem",
  "repo": "https://github.com/vibrunazo/Ass.git",
- "ref": "v0.32",
- "commit": "50df250d51fc9782228a07e33d23e7c116b06a2a",
+ "ref": "v0.52",
+ "commit": "8450df2ea95511feb5a36965cabf060651bc4f03",
  "animations": "Ass_Mixamo",
  "mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
  "anim": null,
