@@ -247,7 +247,7 @@ BEAST_EFFECT = "Beast"  # the beast's phase effect, by its name in PA_Boss2's Ph
 # the music box: the floor's fact that counts its plays, and how many turn him into the beast
 MUSIC_BOX, MUSIC_BOX_TURNS = "fact.musicbox", 3
 # measured with `MYGAME_BOSS2_REACH=1 unreal-agent test --only boss2`: a swipe lands within 80, a heavy within 120, a
-# claw within 160, a sweep within 250 (it steps 1.6 m in), a shot's five pellets within 80, three within 200, two within 400, one
+# claw within 155, a sweep within 250 (it steps 1.6 m in), a shot's five pellets within 80, four within 200, two within 400, one
 # within 800; a lunge leaps 4.2 m and lands on a player up to 500 off
 B2 = dict(
     string=90.0,       # a swipe or a heavy lands from here
