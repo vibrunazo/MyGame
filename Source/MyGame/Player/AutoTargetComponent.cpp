@@ -113,6 +113,14 @@ UAutoTargetComponent::EFloor UAutoTargetComponent::FindFloor(const AMyCharacter&
 	return Hit.bStartPenetrating ? EFloor::Wall : EFloor::Floor;
 }
 
+bool UAutoTargetComponent::HasRoom(const AMyCharacter& Player, const FVector& Point) const
+{
+	// a little smaller and higher than he is, as he may stand against a wall or on a slope
+	const UCapsuleComponent* Capsule = Player.GetCapsuleComponent();
+	const FCollisionShape Body = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius() - 2.f, Capsule->GetScaledCapsuleHalfHeight() - 2.f);
+	return !GetWorld()->OverlapAnyTestByObjectType(Point + FVector(0.0, 0.0, 5.0), FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldStatic), Body, FCollisionQueryParams(NAME_None, false, &Player));
+}
+
 TOptional<FVector> UAutoTargetComponent::FindLedge(const AMyCharacter& Player, const FVector& Direction, double& OutDistance) const
 {
 	const double Step = 25.0, Room = 2.0 * Player.GetCapsuleComponent()->GetScaledCapsuleRadius();
@@ -139,7 +147,7 @@ TOptional<FVector> UAutoTargetComponent::FindLedge(const AMyCharacter& Player, c
 		// it lands a body's width past the edge, on the same floor
 		double There = 0.0;
 		const FVector Landing = From + Direction * (Way + Room);
-		return FindFloor(Player, Landing, There) == EFloor::Floor && FMath::Abs(There - Z) < LedgeHeight.X ? TOptional<FVector>(Landing) : Edge();
+		return FindFloor(Player, Landing, There) == EFloor::Floor && FMath::Abs(There - Z) < LedgeHeight.X ? TOptional<FVector>(Landing + FVector(0.0, 0.0, There)) : Edge();
 	}
 	return Edge();
 }
@@ -163,11 +171,24 @@ FJumpOrDash UAutoTargetComponent::ChooseJumpOrDash(FVector2D Held) const
 	}
 	if (!bToward) return Out;
 	Out.bJump = true;
-	// before the enemy, if there is a floor there
-	const double Leap = FMath::Clamp(ToEnemy.Size() - LandingGap, 0.0, double(LeapReach));
-	const FVector Landing = Player->GetActorLocation() + ToEnemy.GetSafeNormal() * Leap;
-	double Z = 0.0;
-	if (FindFloor(*Player, Landing, Z) == EFloor::Floor) Out.Landing = Landing;
+	// before the enemy; not on something beside it that is higher or lower than where it stands: then next to it, the
+	// nearest side first
+	const FVector Here = Player->GetActorLocation(), Back = -ToEnemy.GetSafeNormal();
+	double Z = 0.0, Its = 0.0;
+	if (ToEnemy.Size() - LandingGap <= LeapReach && FindFloor(*Player, Here + ToEnemy, Its) == EFloor::Floor)
+	{
+		for (const double Turn : { 0.0, 45.0, -45.0, 90.0, -90.0, 135.0, -135.0, 180.0 })
+		{
+			// already nearer than that: it jumps where it is
+			const double Gap = Turn == 0.0 ? FMath::Min(double(LandingGap), ToEnemy.Size()) : LandingGap;
+			const FVector Side = Here + ToEnemy + Back.RotateAngleAxis(Turn, FVector::UpVector) * Gap;
+			if (FindFloor(*Player, Side, Z) != EFloor::Floor || FMath::Abs(Z - Its) >= LedgeHeight.X || !HasRoom(*Player, Side + FVector(0.0, 0.0, Z))) continue;
+			Out.Landing = Side + FVector(0.0, 0.0, Z);
+			return Out;
+		}
+	}
+	const FVector Landing = Here - Back * FMath::Clamp(ToEnemy.Size() - LandingGap, 0.0, double(LeapReach));
+	if (FindFloor(*Player, Landing, Z) == EFloor::Floor) Out.Landing = Landing + FVector(0.0, 0.0, Z);
 	return Out;
 }
 

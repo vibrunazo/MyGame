@@ -11,6 +11,8 @@ user's Aspect of Time. Every enemy is a fresh one of its class, frozen, in the w
                 toward it, a dash with the stick to the side or away
   leap          that jump lands just before the target, near or far, and the punch down from it hits one on the floor
   ledge         something to jump up onto ahead of the stick, and no enemy: a jump that ends on it
+  beside_a_platform  with the target on the floor close to a platform he stands on, or on one he stands before: the jump lands
+                beside it, on the same floor
   gap           a pit ahead: a jump that lands past it, or at its edge when it is too wide to clear from there
 """
 import json
@@ -178,6 +180,17 @@ def ledges(check):
 
     onto, down = press(50.0, -800.0, 1.0), press(300.0, -800.0, -1.0)
     check("ledge", onto["does"] == "jump" and 95 <= onto["rose"] <= 105 and 190 <= onto["went"][0] <= 290 and down["does"] == "dash" and -105 <= down["rose"] <= -95, dict(onto=onto, down=down))
+
+    # an enemy on the other floor, close to the platform's edge: it lands beside him there, not on the edge above or below
+    beside = {}
+    for name, x, ex, rises in (("down", 330.0, 140.0, -100), ("up", 0.0, 250.0, 100)):
+        enemy = kd.spawn(PUNCHER, ex, -800.0, 180.0, 1000.0)
+        ready(x, -800.0)
+        player, _ = kd.play([at(0.0, "jump_or_dash")], 1.6, enemy)
+        clear(enemy)
+        end = player.rows[-1]
+        beside[name] = dict(rose=round(end[3] - player.rows[0][3]), away=round(math.hypot(end[1] - ex, end[2] + 800.0)))
+    check("beside_a_platform", abs(beside["down"]["rose"] + 100) <= 5 and abs(beside["up"]["rose"] - 100) <= 5 and all(75 <= b["away"] <= 110 for b in beside.values()), beside)
 
     start_run(101)
     kd.PLAYER[0] = next(c["path"] for c in tool("list_characters") if c["team"] == 0)

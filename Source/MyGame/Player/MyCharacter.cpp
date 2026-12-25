@@ -375,9 +375,10 @@ void AMyCharacter::JumpTo(const FVector& Point)
 	const FVector Way = (Point - GetActorLocation()) * FVector(1.0, 1.0, 0.0);
 	if (!Knockdown->IsKnockedDown() && HasControl() && CanJump() && Move->GetGravityZ() < 0.f)
 	{
-		// how long it is in the air, coming down as high as it left, and the speed that covers the way meanwhile although
-		// the air slows it
-		const double Time = 2.0 * Move->JumpZVelocity / -Move->GetGravityZ();
+		// how long it is in the air until it comes down to the point's height (at most as high as the jump gets), and the
+		// speed that covers the way meanwhile although the air slows it
+		const double Up = Move->JumpZVelocity, Gravity = -Move->GetGravityZ();
+		const double Time = (Up + FMath::Sqrt(FMath::Max(Up * Up - 2.0 * Gravity * (Point.Z - GetActorLocation().Z), 0.0))) / Gravity;
 		const double Drag = (Move->bUseSeparateBrakingFriction ? Move->BrakingFriction : Move->FallingLateralFriction) * Move->BrakingFrictionFactor;
 		const double Speed = Way.Size() * (Drag > 0.0 ? Drag / (1.0 - FMath::Exp(-Drag * Time)) : 1.0 / Time);
 		const FVector Direction = Way.GetSafeNormal();

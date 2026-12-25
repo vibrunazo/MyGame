@@ -102,6 +102,8 @@ private:
 	// The floor under a point: how much higher than his, or none he could jump up onto or back from (a gap, or a wall)
 	enum class EFloor : uint8 { Floor, Gap, Wall };
 	EFloor FindFloor(const AMyCharacter& Player, const FVector& Point, double& OutZ) const;
+	// Whether he fits there, his center at Point: not half inside a wall or something high beside it
+	bool HasRoom(const AMyCharacter& Player, const FVector& Point) const;
 	// Where a jump lands past the first gap or on the first step up in Direction, or at the edge of a gap too wide for it;
 	// not set: there is neither near enough
 	TOptional<FVector> FindLedge(const AMyCharacter& Player, const FVector& Direction, double& OutDistance) const;
