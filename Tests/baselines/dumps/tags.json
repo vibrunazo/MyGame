@@ -443,11 +443,7 @@
   "source": "AssCore"
  },
  "Ass.Layer": {
-  "assets": [
-   "/Game/Abilities/AT_Abilities_AirPunch",
-   "/Game/Abilities/AT_Abilities_Smash",
-   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1"
-  ],
+  "assets": [],
   "children": [
    "Ass.Layer.Air",
    "Ass.Layer.Down",
@@ -467,8 +463,11 @@
  },
  "Ass.Layer.Down": {
   "assets": [
+   "/Game/Abilities/AT_Abilities_AirPunch",
+   "/Game/Abilities/AT_Abilities_Smash",
    "/Game/Abilities/Knockdown/AT_Rise_Attack",
-   "/Game/Abilities/Knockdown/AT_Rise_Roll"
+   "/Game/Abilities/Knockdown/AT_Rise_Roll",
+   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1"
   ],
   "children": [],
   "code": [],
@@ -527,7 +526,11 @@
   "source": "AssCore"
  },
  "Ass.Notify.Hit.Start": {
-  "assets": [],
+  "assets": [
+   "/Game/Abilities/AT_Abilities_AirPunch",
+   "/Game/Abilities/AT_Abilities_Smash",
+   "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSmash1"
+  ],
   "children": [],
   "code": [],
   "owner": null,

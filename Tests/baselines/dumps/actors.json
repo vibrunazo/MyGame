@@ -1708,6 +1708,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 1,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -4600,6 +4601,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -10024,6 +10026,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -13279,6 +13282,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -16494,6 +16498,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -19703,6 +19708,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -22912,6 +22918,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -26121,6 +26128,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -29029,6 +29037,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -31949,6 +31958,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -34869,6 +34879,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",
@@ -38090,6 +38101,7 @@
      "thigh_r"
     ],
     "looseWeight": 1,
+    "lyingHalfHeight": 36,
     "maxDownTime": 3,
     "minDownTime": 0.30000001192092896,
     "onComponentActivated": "()",

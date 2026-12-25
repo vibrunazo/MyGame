@@ -61,7 +61,40 @@
      "z": 1
     }
    },
-   "hits": [],
+   "hits": [
+    {
+     "anchor": "None",
+     "angle": 0,
+     "aoE": {
+      "bOnContact": false,
+      "bOnExpire": false,
+      "payload": "None",
+      "radius": 0
+     },
+     "bAttachedToUser": true,
+     "count": 1,
+     "event": {
+      "tagName": "Ass.Notify.Hit.Start"
+     },
+     "interval": 0,
+     "lifespan": 0.6700000166893005,
+     "maxTargets": 0,
+     "offset": {
+      "x": 65,
+      "y": 0,
+      "z": 40
+     },
+     "origin": "Actor",
+     "particles": "None",
+     "payload": "Floor",
+     "projectileClass": "None",
+     "radius": 100,
+     "sound": "None",
+     "speed": 0,
+     "spread": 0,
+     "step": 0
+    }
+   ],
    "madeOn": {
     "meshScale": {
      "x": 1,
@@ -120,13 +153,93 @@
       }
      },
      "layers": {
+      "gameplayTags": []
+     },
+     "name": "Hit",
+     "poise": {
+      "amount": 0,
+      "bEnabled": false,
+      "bHasAmount": false
+     },
+     "push": {
+      "bEnabled": true,
+      "bHasTime": false,
+      "time": 0,
+      "vector": {
+       "x": 1000,
+       "y": 0,
+       "z": 0
+      }
+     },
+     "stun": {
+      "bEnabled": true,
+      "bHasPower": false,
+      "bHasTime": true,
+      "bNeverStuns": false,
+      "power": 0,
+      "time": 0.4000000059604645
+     },
+     "threat": {
+      "flat": 0,
+      "perDamage": 1
+     }
+    },
+    {
+     "damage": {
+      "bCanCrit": true,
+      "bEnabled": true,
+      "bIgnoresArmour": false,
+      "damageKind": "Physical",
+      "magnitude": 15,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      },
+      "school": {
+       "tagName": "None"
+      }
+     },
+     "effects": [
+      {
+       "effectClass": "/Game/Abilities/GE_CamShake.GE_CamShake_C",
+       "magnitudes": [
+        {
+         "gameplayTag": {
+          "tagName": "Ass.Data.CamShake"
+         },
+         "magnitude": 30
+        }
+       ]
+      }
+     ],
+     "heal": {
+      "amount": 0,
+      "bEnabled": false,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      }
+     },
+     "launch": {
+      "bEnabled": false,
+      "bHasNoControlTime": false,
+      "noControlTime": 0,
+      "velocity": {
+       "x": 0,
+       "y": 0,
+       "z": 0
+      }
+     },
+     "layers": {
       "gameplayTags": [
        {
-        "tagName": "Ass.Layer"
+        "tagName": "Ass.Layer.Down"
        }
       ]
      },
-     "name": "Hit",
+     "name": "Floor",
      "poise": {
       "amount": 0,
       "bEnabled": false,
@@ -1825,7 +1938,40 @@
      "z": 1
     }
    },
-   "hits": [],
+   "hits": [
+    {
+     "anchor": "None",
+     "angle": 0,
+     "aoE": {
+      "bOnContact": false,
+      "bOnExpire": false,
+      "payload": "None",
+      "radius": 0
+     },
+     "bAttachedToUser": true,
+     "count": 1,
+     "event": {
+      "tagName": "Ass.Notify.Hit.Start"
+     },
+     "interval": 0,
+     "lifespan": 0.05999999865889549,
+     "maxTargets": 0,
+     "offset": {
+      "x": 0,
+      "y": 0,
+      "z": -60
+     },
+     "origin": "Actor",
+     "particles": "None",
+     "payload": "Floor",
+     "projectileClass": "None",
+     "radius": 220,
+     "sound": "None",
+     "speed": 0,
+     "spread": 0,
+     "step": 0
+    }
+   ],
    "madeOn": {
     "meshScale": {
      "x": 1,
@@ -1884,13 +2030,93 @@
       }
      },
      "layers": {
+      "gameplayTags": []
+     },
+     "name": "Hit",
+     "poise": {
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
+     },
+     "push": {
+      "bEnabled": true,
+      "bHasTime": false,
+      "time": 0,
+      "vector": {
+       "x": 1000,
+       "y": 0,
+       "z": 0
+      }
+     },
+     "stun": {
+      "bEnabled": true,
+      "bHasPower": false,
+      "bHasTime": true,
+      "bNeverStuns": false,
+      "power": 0,
+      "time": 0.3499999940395355
+     },
+     "threat": {
+      "flat": 0,
+      "perDamage": 1
+     }
+    },
+    {
+     "damage": {
+      "bCanCrit": true,
+      "bEnabled": true,
+      "bIgnoresArmour": false,
+      "damageKind": "Physical",
+      "magnitude": 30,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      },
+      "school": {
+       "tagName": "None"
+      }
+     },
+     "effects": [
+      {
+       "effectClass": "/Game/Abilities/GE_CamShake.GE_CamShake_C",
+       "magnitudes": [
+        {
+         "gameplayTag": {
+          "tagName": "Ass.Data.CamShake"
+         },
+         "magnitude": 50
+        }
+       ]
+      }
+     ],
+     "heal": {
+      "amount": 0,
+      "bEnabled": false,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      }
+     },
+     "launch": {
+      "bEnabled": true,
+      "bHasNoControlTime": false,
+      "noControlTime": 0,
+      "velocity": {
+       "x": 300,
+       "y": 0,
+       "z": 400
+      }
+     },
+     "layers": {
       "gameplayTags": [
        {
-        "tagName": "Ass.Layer"
+        "tagName": "Ass.Layer.Down"
        }
       ]
      },
-     "name": "Hit",
+     "name": "Floor",
      "poise": {
       "amount": 1000,
       "bEnabled": true,
@@ -5152,7 +5378,40 @@
      "z": 1
     }
    },
-   "hits": [],
+   "hits": [
+    {
+     "anchor": "None",
+     "angle": 0,
+     "aoE": {
+      "bOnContact": false,
+      "bOnExpire": false,
+      "payload": "None",
+      "radius": 0
+     },
+     "bAttachedToUser": true,
+     "count": 1,
+     "event": {
+      "tagName": "Ass.Notify.Hit.Start"
+     },
+     "interval": 0,
+     "lifespan": 0.05999999865889549,
+     "maxTargets": 0,
+     "offset": {
+      "x": 0,
+      "y": 0,
+      "z": -60
+     },
+     "origin": "Actor",
+     "particles": "None",
+     "payload": "Floor",
+     "projectileClass": "None",
+     "radius": 220,
+     "sound": "None",
+     "speed": 0,
+     "spread": 0,
+     "step": 0
+    }
+   ],
    "madeOn": {
     "meshScale": {
      "x": 1.100000023841858,
@@ -5211,13 +5470,93 @@
       }
      },
      "layers": {
+      "gameplayTags": []
+     },
+     "name": "Hit",
+     "poise": {
+      "amount": 1000,
+      "bEnabled": true,
+      "bHasAmount": true
+     },
+     "push": {
+      "bEnabled": true,
+      "bHasTime": false,
+      "time": 0,
+      "vector": {
+       "x": 1000,
+       "y": 0,
+       "z": 0
+      }
+     },
+     "stun": {
+      "bEnabled": true,
+      "bHasPower": false,
+      "bHasTime": true,
+      "bNeverStuns": false,
+      "power": 0,
+      "time": 0.3499999940395355
+     },
+     "threat": {
+      "flat": 0,
+      "perDamage": 1
+     }
+    },
+    {
+     "damage": {
+      "bCanCrit": true,
+      "bEnabled": true,
+      "bIgnoresArmour": false,
+      "damageKind": "Physical",
+      "magnitude": 30,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      },
+      "school": {
+       "tagName": "None"
+      }
+     },
+     "effects": [
+      {
+       "effectClass": "/Game/Abilities/GE_CamShake.GE_CamShake_C",
+       "magnitudes": [
+        {
+         "gameplayTag": {
+          "tagName": "Ass.Data.CamShake"
+         },
+         "magnitude": 50
+        }
+       ]
+      }
+     ],
+     "heal": {
+      "amount": 0,
+      "bEnabled": false,
+      "scalingStat": {
+       "attribute": "",
+       "attributeName": "",
+       "attributeOwner": "None"
+      }
+     },
+     "launch": {
+      "bEnabled": true,
+      "bHasNoControlTime": false,
+      "noControlTime": 0,
+      "velocity": {
+       "x": 300,
+       "y": 0,
+       "z": 400
+      }
+     },
+     "layers": {
       "gameplayTags": [
        {
-        "tagName": "Ass.Layer"
+        "tagName": "Ass.Layer.Down"
        }
       ]
      },
-     "name": "Hit",
+     "name": "Floor",
      "poise": {
       "amount": 1000,
       "bEnabled": true,
