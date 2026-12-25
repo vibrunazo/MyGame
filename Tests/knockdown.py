@@ -141,14 +141,14 @@ def knocked(check):
     x, y = SPOT
     enemy = spawn(PUNCHER[0], x + 95, y, 180.0)
     setup()
-    player, e = play(tap("Kick", 0.0), 5.0, enemy)
+    player, e = play(tap("Kick", 0.0), 6.0, enemy)
     after = tool("character_state", actor_path=enemy)
-    flew = e.moved(0, 5)[0]
+    flew = e.moved(0, 6)[0]
     check("enemy_knocked", e.names() == PLAIN and e.lost() > 0 and after["knockdown"] == "NONE" and after["poise"] == 5.0,
           dict(phases=e.phases, flew=flew, lost=e.lost(), after=[after["knockdown"], after["poise"]]))
 
     fall, up = e.span("Fall")[0], e.span("GetUp")[0]
-    seen = dict(before=e.loose(0, fall), down=e.loose(fall + 0.1, up - 0.02), after=e.loose(up + 0.2, 5.0), toes=e.toes(fall + 0.1, up - 0.02))
+    seen = dict(before=e.loose(0, fall), down=e.loose(fall + 0.1, up - 0.02), after=e.loose(up + 0.2, 6.0), toes=e.toes(fall + 0.1, up - 0.02))
     tool("destroy_actor", actor_path=enemy)
     enemy = spawn(PUNCHER[0], x + 95, y, 180.0)
     setup()
@@ -215,12 +215,12 @@ def floor(check):
             enemy = spawn(PUNCHER[0], x + 95, y, 180.0)
             setup()
             there = [at(0.9, "teleport_player", x=x + 95 + flew - 85, y=y, z=stand_z(x, y))] + inputs if go_there else []
-            e = play(tap(first, 0.0) + there, 6.0 if go_there else 2.5, enemy)[1]
+            e = play(tap(first, 0.0) + there, 7.0 if go_there else 2.5, enemy)[1]
             tool("destroy_actor", actor_path=enemy)
             flew = flew or e.moved(0, 2.5)[0]
         (down, _), up = e.span("Land"), e.span("GetUp")
         lost = e.lost(down - 0.02, up[1])
-        check(f"floor: {move} at an enemy there", e.names() == PLAIN and not e.reacted() and (lost > 0) == reaches and 1.9 < up[0] - down < 2.1 and max(map(abs, e.moved(down, up[1]))) < 10,
+        check(f"floor: {move} at an enemy there", e.names() == PLAIN and not e.reacted() and (lost > 0) == reaches and 2.9 < up[0] - down < 3.1 and max(map(abs, e.moved(down, up[1]))) < 10,
               dict(lost=lost, phases=e.phases, moved=e.moved(down, up[1]), reacted=e.reacted()))
 
 
@@ -229,9 +229,9 @@ def rise(check):
     x, y = SPOT
     fallen = x + KICK["flew"]
     around = [spawn(PUNCHER[0], fallen + dx, y + dy, 0.0) for dx, dy in ((95, 0), (-95, 0), (0, 95))]
-    player, _, *rest = felled(lambda t: tap("Kick", t + 0.1), 5.5, *around)
+    player, _, *rest = felled(lambda t: tap("Kick", t + 0.1), 6.5, *around)
     up = player.span("Attack") or [0, 0]
-    flew = [e.moved(0, 5.5) for e in rest]  # away from the player: one ahead, one behind, one beside
+    flew = [e.moved(0, 6.5) for e in rest]  # away from the player: one ahead, one behind, one beside
     away = flew[0][0] > 150 and flew[1][0] < -150 and flew[2][1] > 150
     check("rise_attack", away and player.loose(*up) == [()] and player.names() == ["Fall", "Land", "Attack"] and 0.25 < up[0] - KICK["lands"] < 0.4 and player.lost() == KICK["lost"] and all(e.names() == PLAIN and e.lost() > 0 for e in rest),
           dict(phases=player.phases, lost=player.lost(), around=[e.names() for e in rest], flew=flew))
@@ -272,7 +272,7 @@ def limits(check):
     # an enemy with its AI on: it lies still and comes back for the player once it is up
     enemy = spawn(PUNCHER[0], x + 95, y, 180.0)
     setup()
-    player, e = play(tap("Kick", 0.0) + [at(0.6, "set_ai_enabled", actor_path=enemy, enabled=True)], 10.0, enemy)
+    player, e = play(tap("Kick", 0.0) + [at(0.6, "set_ai_enabled", actor_path=enemy, enabled=True)], 11.0, enemy)
     down, up = e.span("Land") or [0, 0], e.span("GetUp") or [0, 0]
     check("ai_on", e.names() == PLAIN and not e.reacted() and max(map(abs, e.moved(down[0], up[1]))) < 10 and player.lost(0, up[1]) == 0 and player.lost(up[1]) > 0,
           dict(phases=e.phases, moved=e.moved(down[0], up[1]), lost=[player.lost(0, up[1]), player.lost(up[1])], reacted=e.reacted()))

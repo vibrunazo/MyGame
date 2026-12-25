@@ -84,7 +84,7 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   He also turns beast once the music box has
   played three times on his floor: a floor's facts (`URunSubsystem::AddFact`, counted by tag, gone with the floor) are
   what a pattern's World tag conditions read. No item plays the box yet: the dev command `MusicBox` does.
-- **Knockdowns** (#52): an enemy lies there for 2 s (`DOWN_TIME`), time for a jump and the punch down from it; the
+- **Knockdowns** (#52): an enemy lies there for 3 s (`DOWN_TIME`), time for a jump and the punch down from it; the
   player for 1 s, or less with a move. Streets of Rage's knockdown moves with Street Fighter's stagger. The plugin's Poise is the stagger
   meter (`MaxPoise` on the character: the stuns in a row that knock it down; 0 on the bosses, which can't be), a knockdown
   move's payload takes all of it (its Poise part), and `UKnockdownComponent` on every character plays the rest: the fall,

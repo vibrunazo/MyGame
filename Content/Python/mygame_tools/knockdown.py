@@ -25,7 +25,7 @@ MAX_POISE = {f"{CHARS}/BP_Char": 4.0, f"{CHARS}/BP_EnemyBase": 5.0, f"{CHARS}/Bo
 AIR_HIT_TIME = {f"{CHARS}/BP_Char": 0.0, f"{CHARS}/BP_EnemyBase": 2.5}
 # seconds it lies there before it stands up on its own: an enemy long enough for a jump and the punch down from it. The
 # player's is the component's own, 1 s: he can get up sooner with a move
-DOWN_TIME = {f"{CHARS}/BP_EnemyBase": 2.0}
+DOWN_TIME = {f"{CHARS}/BP_EnemyBase": 3.0}
 # the moves that always knock down: the ones that throw their target (the second boss's two are marked in boss2.py)
 KNOCKDOWN_MOVES = ["/Game/Abilities/AT_Abilities_Kick", "/Game/Abilities/AT_Abilities_Smash", "/Game/Abilities/AT_Abilities_Upper",
                    "/Game/Abilities/AT_Abilities_Voadora", f"{CHARS}/Boss1/AT_Boss1_BossSmash1", f"{CHARS}/EKicker/AT_EKicker_KickerKick",
