@@ -10,8 +10,7 @@ the run's back afterwards.
   (1/60 s with a 1/20 s frame every 7, seed 7). Tolerances: the outcome's own (its distances are thresholds, its damage
   exact except the multi-hit holds, its tags exact, a brief tag missing between samples only a note).
 - Their distances (the dummy pushed and risen, the player moved and risen) within 5% of 1/60's, or 2 units, as the 1/30
-  spike measured (2026-11-16). One measured exception: the double-tap dash moves the player 5.1% less at 1/30 (325.7 to
-  309.2, the same before Step 8), its flicks sampled on coarser frames; it is allowed 6%.
+  spike measured (2026-11-16).
 - The uneven step repeats: its pattern restarts from its seed as each scenario starts (run_timeline's step_seed), so a
   second pass of every scenario on it gives exactly the same records. Before the restart its phase depended on how
   long the calls took, and the double-tap dash's distance moved run to run (UnrealAgentTools issue #21).
@@ -31,7 +30,6 @@ STEPS = (("1/60", {"fps": 60}), ("1/30", {"fps": 30}),
          ("uneven", {"fps": 60, "longFrameEvery": 7, "longFrameSeconds": 0.05, "seed": 7}))
 DISTANCES = ("dummy_pushed", "dummy_rise", "player_moved", "player_rise")
 SHARE, FLOOR = 0.05, 2.0
-EXCEPTIONS = {("1/30", "dash_double_tap", "player_moved"): 0.06}
 
 
 def distance_problems(step, reference, run):
@@ -41,8 +39,7 @@ def distance_problems(step, reference, run):
     for x in run["scenarios"]:
         for key in DISTANCES:
             a, b = ref[x["scenario"]][key], x[key]
-            share = EXCEPTIONS.get((step, x["scenario"], key), SHARE)
-            if abs(b - a) > max(share * abs(a), FLOOR):
+            if abs(b - a) > max(SHARE * abs(a), FLOOR):
                 out.append(f"{step}: {x['scenario']}.{key} {a} at 1/60, {b}")
     return out
 
