@@ -1,5 +1,6 @@
 #include "TouchControlsWidget.h"
 #include "ActionButtonWidget.h"
+#include "../Player/AutoTargetComponent.h"
 #include "../Player/MyPlayerController.h"
 
 #include "Brushes/SlateRoundedBoxBrush.h"
@@ -31,8 +32,8 @@ UTouchControlsWidget::UTouchControlsWidget(const FObjectInitializer& ObjectIniti
 {
 	// the punch where the thumb rests, the others around it as on a gamepad, the super moves outside their plain ones
 	Buttons = {
-		At(EInput::Punch, 210, 210, 200), At(EInput::Jump, 430, 150, 150), At(EInput::Kick, 395, 335, 150),
-		At(EInput::Cast, 210, 430, 150), At(EInput::Dash, 600, 190, 130), At(EInput::SuperPunch, 560, 340, 115),
+		At(EInput::Punch, 210, 210, 200), At(EInput::Jump, 450, 150, 170), At(EInput::Kick, 395, 335, 150),
+		At(EInput::Cast, 210, 430, 150), At(EInput::SuperPunch, 560, 340, 115),
 		At(EInput::SuperKick, 500, 490, 115), At(EInput::SuperCast, 340, 560, 115), At(EInput::SuperJump, 170, 590, 115) };
 	PauseButton = At(EInput::None, 100, 100, 100);
 	PauseButton.Reach = 50.f;  // no pause by accident
@@ -99,7 +100,7 @@ FReply UTouchControlsWidget::NativeOnTouchStarted(const FGeometry& Geometry, con
 	if (Nearest)
 	{
 		Held.Add({ Nearest->Slot, Finger, GFrameCounter });
-		if (Nearest->Slot == EInput::Dash) Controller->TouchDash(StickValue);
+		if (Nearest->Slot == EInput::Jump) Controller->PressJumpOrDash(StickValue);
 		else Controller->HoldSlot(Nearest->Slot, true);
 	}
 	else if (StickFinger == INDEX_NONE && Position.X < Size.X * StickZone)
@@ -154,7 +155,8 @@ void UTouchControlsWidget::MoveStick(const FVector2D& Position, double Unit)
 void UTouchControlsWidget::LetGo(EInput Input)
 {
 	AMyPlayerController* Controller = GetController();
-	if (Controller && Input != EInput::Dash) Controller->HoldSlot(Input, false);
+	if (Controller && Input == EInput::Jump) Controller->StopJump();
+	else if (Controller) Controller->HoldSlot(Input, false);
 }
 
 void UTouchControlsWidget::ReleaseAll()
@@ -175,6 +177,7 @@ void UTouchControlsWidget::ShowCooldown(EInput Input, float Duration)
 void UTouchControlsWidget::NativeTick(const FGeometry& Geometry, float DeltaTime)
 {
 	Super::NativeTick(Geometry, DeltaTime);
+	if (const AMyPlayerController* Controller = GetController()) bJumps = Controller->GetAutoTarget()->ChooseJumpOrDash(StickValue).bJump;
 	for (int32 i = Held.Num() - 1; i >= 0; --i)
 	{
 		// the game has read the press once a whole frame has passed since
@@ -198,14 +201,16 @@ int32 UTouchControlsWidget::NativePaint(const FPaintArgs& Args, const FGeometry&
 	};
 	for (const FTouchButton& Button : Buttons)
 	{
-		const UActionButtonWidget* Shown = FindShownButton(Button.Slot);
+		// the jump's button is the dash's too, and shows the one it would do
+		const EInput Does = Button.Slot == EInput::Jump && !bJumps && FindShownButton(EInput::Dash) ? EInput::Dash : Button.Slot;
+		const UActionButtonWidget* Shown = FindShownButton(Does);
 		if (!Shown) continue;
 		const FVector2D Center = GetCenter(Button, Size);
 		const FVector2D Extent(Button.Diameter * Unit);
 		const bool bHeld = Held.ContainsByPredicate([&](const FHeldButton& Other) { return Other.Slot == Button.Slot; });
 		Box(LayerId, Center, Extent, Disc, bHeld ? Pressed : Idle);
 		// cooling down: a dimmed icon and a disc that grows back to the button's size
-		const FVector2D* Cooldown = Cooldowns.Find(Button.Slot);
+		const FVector2D* Cooldown = Cooldowns.Find(Does);
 		const double Left = Cooldown && Cooldown->Y > Now ? (Cooldown->Y - Now) / FMath::Max(Cooldown->Y - Cooldown->X, 0.01) : 0.0;
 		if (Left > 0.0) Box(LayerId + 1, Center, Extent * (1.0 - Left), Ring, FLinearColor::Transparent);
 		if (const UImage* Icon = Cast<UImage>(Shown->GetWidgetFromName(TEXT("Icon"))))

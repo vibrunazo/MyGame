@@ -1,16 +1,18 @@
 """The touch controls (a phone's): fingers sent through Slate to the game's screen, as Android sends them.
 
   first_touch   a touch anywhere switches the HUD from the keyboard: the touch buttons show for the moves the player has,
-                Pause and Dash included and no super move he hasn't learned, and the action bar goes
+                Pause included, jump and dash on one, and no super move he hasn't learned; the action bar goes
   no_jump       that touch, on nothing, does nothing
   stick         a thumb pushed up from anywhere on the left walks the player away from the camera; pushed right after that, to the
                 right; lifted, he stops
-  tap           the shortest tap (down and up in one frame) on Punch, Kick and Jump is still a punch, a kick and a jump
+  tap           the shortest tap (down and up in one frame) on Punch, Kick and Jump is still a punch, a kick and, with no enemy
+                about, a dash
   beside        a tap well beside a button still presses it, and between two buttons the one with the nearer edge
   hold          Punch held goes on punching
   two_thumbs    a kick with the right thumb while the left one walks: both happen
-  dash          Dash with the stick pushed goes where it points; with it free, where the player looks. Two quick flicks of
-                the stick never dash
+  dash          with no enemy about, Jump with the stick pushed dashes where it points; with it free, where the player looks. Two
+                quick flicks of the stick never dash
+  jump          with an enemy ahead it jumps at him, and lands just before him; with the stick pushed to the side it dashes
   super         a move learned from a book on Super + Kick gets a button of its own, which starts it, and Kick still kicks
   pause         Pause stops the game and hides the controls; the menu's Resume, touched, goes on and brings them back; a thumb that was on
                 the stick meanwhile doesn't leave him walking
@@ -72,7 +74,7 @@ def suite(ctx):
     r = play([finger(0.0, 0, "start", x=0.6, y=0.3), finger(0.1, 0, "end")], 0.5)
     after = tool("touch_state")
     check("first_touch", before["device"] == "KEYBOARD" and before["action_bar"] and not before["buttons"] and after["device"] == "TOUCH"
-          and not after["action_bar"] and {"Punch", "Kick", "Jump", "Dash", "Pause"} <= set(after["buttons"]) and "SuperKick" not in after["buttons"],
+          and not after["action_bar"] and {"Punch", "Kick", "Jump", "Pause"} <= set(after["buttons"]) and not {"SuperKick", "Dash"} & set(after["buttons"]),
           {"before": before, "after": after})
     check("no_jump", not r["moves"] and r["up"] < 2 and abs(r["x"]) + abs(r["y"]) < 2, r)
 
@@ -85,24 +87,30 @@ def suite(ctx):
 
     seen = {on: play(tap(0.0, on), 0.6) for on in ("Punch", "Kick", "Jump")}
     check("tap", all(seen[on]["montages"] >= 1 for on in ("Punch", "Kick")) and not {"Kick"} & set(seen["Punch"]["moves"]) and "Kick" in seen["Kick"]["moves"]
-          and seen["Jump"]["up"] > 50, {on: [r["moves"], r["up"]] for on, r in seen.items()})
-    # (from the button's center, right and down, in 1080ths of the screen's height: Punch's radius is 100, the others' 75)
+          and seen["Jump"]["moves"] == ["Dash"], {on: [r["moves"], r["up"]] for on, r in seen.items()})
+    # (from the button's center, right and down, in 1080ths of the screen's height: Punch's radius is 100, Jump's 85, Kick's 75)
     beside = {n: play(tap(0.0, on, x=x, y=y), 0.6) for n, on, x, y in (("right of Punch", "Punch", 200, 0), ("up left of Kick", "Kick", -120, -120),
-                                                                      ("between Jump and Punch", "Jump", 92, -25), ("too far from Kick", "Kick", -200, -200))}
+                                                                      ("between Jump and Punch", "Jump", 105, -25), ("too far from Kick", "Kick", -200, -200))}
     did = {n: [r["moves"], r["montages"], r["up"]] for n, r in beside.items()}
-    check("beside", did["right of Punch"][0] == seen["Punch"]["moves"] and did["up left of Kick"][0] == ["Kick"] and not did["between Jump and Punch"][0]
-          and did["between Jump and Punch"][2] > 50 and did["too far from Kick"][:2] == [[], 0] and did["too far from Kick"][2] < 2, did)
+    check("beside", did["right of Punch"][0] == seen["Punch"]["moves"] and did["up left of Kick"][0] == ["Kick"] and did["between Jump and Punch"][0] == ["Dash"] and did["too far from Kick"][:2] == [[], 0] and did["too far from Kick"][2] < 2, did)
     r = play(tap(0.0, "Punch", length=2.0), 2.0)
     check("hold", r["montages"] > 1 or len(r["moves"]) > 1, {"moves": r["moves"], "montages": r["montages"]})
     r = play([finger(0.0, 0, "start", x=0.15, y=0.7), finger(0.05, 0, "move", x=0.35, y=0.7), *tap(0.3, "Kick", 0.05), finger(1.2, 0, "end")], 1.4)
     check("two_thumbs", "Kick" in r["moves"] and r["y"] > 60, r)
 
-    pushed = play([finger(0.0, 0, "start", x=0.15, y=0.7), finger(0.02, 0, "move", x=0.3, y=0.7), *tap(0.05, "Dash", 0.05), finger(0.1, 0, "end")], 0.8)
-    free = play(tap(0.0, "Dash", 0.05), 0.8)
+    pushed = play([finger(0.0, 0, "start", x=0.15, y=0.7), finger(0.02, 0, "move", x=0.3, y=0.7), *tap(0.05, "Jump", 0.05), finger(0.1, 0, "end")], 0.8)
+    free = play(tap(0.0, "Jump", 0.05), 0.8)
     flicks = play([finger(t, 0, *p) for t, p in ((0.0, ("start", "", 0.15, 0.7)), (0.02, ("move", "", 0.3, 0.7)), (0.08, ("end",)), (0.14, ("start", "", 0.15, 0.7)),
                                                  (0.16, ("move", "", 0.3, 0.7)), (0.22, ("end",)))], 0.8)
     check("dash", "Dash" in pushed["moves"] and pushed["y"] > 150 and abs(pushed["x"]) < 30 and "Dash" in free["moves"] and free["x"] > 150 and abs(free["y"]) < 30
           and "Dash" not in flicks["moves"], {n: [r["moves"], r["x"], r["y"]] for n, r in (("pushed", pushed), ("free", free), ("flicks", flicks))})
+
+    enemy = tool("spawn_enemy", class_path="/Game/Blueprints/Chars/EMelee1/BP_Enemy1.BP_Enemy1_C", x=SPOT[0] + 350.0, y=SPOT[1], z=floor_z(*SPOT) + 100.0, yaw=180.0)["path"]
+    at_him = play(tap(0.0, "Jump", 0.05), 1.3)
+    aside = play([finger(0.0, 0, "start", x=0.15, y=0.7), finger(0.02, 0, "move", x=0.3, y=0.7), *tap(0.05, "Jump", 0.05), finger(0.1, 0, "end")], 0.8)
+    tool("destroy_actor", actor_path=enemy)
+    check("jump", not at_him["moves"] and at_him["up"] > 150 and 235 <= at_him["x"] <= 275 and abs(at_him["y"]) < 10 and "Dash" in aside["moves"] and aside["y"] > 150,
+          {n: [r["moves"], r["up"], r["x"], r["y"]] for n, r in (("at_him", at_him), ("aside", aside))})
 
     tool("learn_item_abilities", item_asset_path=BOOK)
     buttons = tool("touch_state")["buttons"]

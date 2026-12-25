@@ -82,6 +82,8 @@ public:
 	void ActivateAbilityByInput(uint8 Index);
 	// Movement input for this frame from the controller's move action: X = forward (world +X), Y = right (world +Y)
 	void SetMoveInput(FVector2D Value);
+	/** Jumps so that it lands at Point, facing it: the direction held doesn't steer it on the way. */
+	void JumpTo(const FVector& Point);
 	/** The direction held on the keys or the stick, in the world: zero with none. */
 	FVector2D GetHeldDirection() const { return FVector2D(ForwardAxis, RightAxis); }
 	// Dashes towards Direction (world X/Y; zero keeps the current facing) by sending event.dash to the ability system
@@ -297,6 +299,7 @@ private:
 	TObjectPtr<UAnimMontage> GetHitMontage;
 	float ForwardAxis = 0.0f;
 	float RightAxis = 0.0f;
+	bool bLeaping = false;  // on its way to where JumpTo lands
 	float LastInputApexTime = -990.0f;
 	float LastInputZeroTime = -990.0f;
 	FVector LastInputVector = FVector(0.0f, 0.0f, 0.0f);
@@ -313,6 +316,8 @@ protected:
 	void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	void MoveRight(float Value);
 	void MoveForward(float Value);
+	// A held direction moves it: it has control, and isn't in a jump that has its own way
+	bool CanSteer();
 	void TurnAtRate(float Rate);
 
 

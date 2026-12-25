@@ -50,6 +50,11 @@ run = "Tests/touch.py:suite"        # a phone's fingers: the stick, the buttons,
 needs = ["render"]                 # touches reach the controls only through Slate
 
 [[suite]]
+name = "auto-target"
+kind = "pie"
+run = "Tests/auto_target.py:suite"  # whom the player's moves go at, and the touch controls' one button for jump and dash
+
+[[suite]]
 name = "camera"
 kind = "pie"
 run = "Tests/camera_regression.py:suite"

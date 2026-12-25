@@ -326,6 +326,43 @@ class MyGameTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def auto_target(on: str = "") -> str:
+        """Whom the player's moves go at (UAutoTargetComponent), and turns that on or off.
+
+        Args:
+            on: "on" or "off"; empty changes nothing. Off, a move goes where the player looks.
+
+        Returns:
+            JSON {"on": bool, "target": the enemy's path or null, "ring": [x, y, z] of the ring on the floor or null}.
+        """
+        auto = unreal.GameplayStatics.get_player_controller(_pie_world(), 0).get_editor_property("auto_target")
+        if on:
+            auto.set_auto_target(on == "on")
+        target, ring = auto.get_target(), auto.get_ring_for_test()
+        return json.dumps({"on": auto.is_on(), "target": target.get_path_name() if target else None, "ring": _vec(ring) if ring.length() else None})
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def jump_or_dash(forward: float = 0.0, right: float = 0.0, press: bool = True) -> str:
+        """The touch controls' one button for jump and dash: presses it, or only says what it would do.
+
+        Args:
+            forward: The stick, away from the camera.
+            right: The stick, to the right.
+            press: Press it.
+
+        Returns:
+            JSON {"does": "dash", "jump", or "jump x y" with the point it is to land at}.
+        """
+        auto = unreal.GameplayStatics.get_player_controller(_pie_world(), 0).get_editor_property("auto_target")
+        held = unreal.Vector2D(forward, right)
+        does = auto.describe_jump_or_dash_for_test(held)
+        if press:
+            auto.press_jump_or_dash_for_test(held)
+        return json.dumps({"does": does})
+
+    @toolset_registry.tool_call
+    @staticmethod
     def pie_player_state() -> str:
         """Returns the PIE player's location, facing, movement and jump state, and attributes (owned tags: GASToolsets GetActiveTags).
 

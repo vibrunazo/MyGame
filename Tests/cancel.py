@@ -105,6 +105,7 @@ def states(record, role):
 def suite(ctx):
     mygame.use(ctx)
     ctx.reset()
+    tool("auto_target", on="off")  # the moves themselves, as the strict suite records them
     player = tool("pie_player_state")
     ar.PLAYER_PATH[0] = next(c["path"] for c in tool("list_characters") if c["actor"] == player["actor"])
     base = strict.base_attributes(player)

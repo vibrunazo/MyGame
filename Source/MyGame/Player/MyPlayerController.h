@@ -82,7 +82,10 @@ public:
 	void HoldMove(FVector2D Value);
 	// A button for a slot of the action bar: a super move's holds its modifier too
 	void HoldSlot(EInput Slot, bool bHeld);
-	void TouchDash(FVector2D Direction);
+	// The touch controls' one button for jump and dash (UAutoTargetComponent::ChooseJumpOrDash), with this direction held
+	void PressJumpOrDash(FVector2D Held);
+	void StopJump();
+	class UAutoTargetComponent* GetAutoTarget() const { return AutoTarget; }
 	// The keyboard keys that press Slot as the HUD shows them ("←", "Shift + ↑", "WASD"), from the default mapping
 	// context; empty if no key presses it
 	UFUNCTION(BlueprintPure, Category = Input)
@@ -134,6 +137,9 @@ public:
 	TSubclassOf<class UMyUserWidget> IntroWidget;
 	UPROPERTY()
 	TObjectPtr<class UMyUserWidget> IntroWidgetRef;
+	// Whom the player's moves go at
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = BaseController)
+	TObjectPtr<class UAutoTargetComponent> AutoTarget;
 	// The stick and buttons on a touch screen
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = BaseController)
 	TSubclassOf<class UTouchControlsWidget> TouchControls;
@@ -194,7 +200,6 @@ protected:
 	virtual bool InputTouch(const FTouchId TouchId, const ETouchType::Type Type, const FVector2D& TouchLocation, const float Force, const uint64 Timestamp) override;
 	void EndPlay(const EEndPlayReason::Type Reason) override;
 	void Jump();
-	void StopJump();
 	// The pawn while it takes input: null after death or the level-clear flag (both turn its combat component's control off)
 	class AMyCharacter* GetControlledChar() const;
 	void OnMove(const struct FInputActionValue& Value);

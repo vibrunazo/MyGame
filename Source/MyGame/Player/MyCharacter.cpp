@@ -8,6 +8,7 @@
 #include "AssTestProbe.h"
 #include "EnemyCharBase.h"
 #include "KnockdownComponent.h"
+#include "AutoTargetComponent.h"
 #include "MyPlayerController.h"
 #include "MyAIController.h"
 #include "../MyGameInstance.h"
@@ -163,10 +164,15 @@ void AMyCharacter::LookUpAtRate(float Rate)
 	AddControllerPitchInput(Rate * BaseLookUpRate * GetWorld()->GetDeltaSeconds());
 }
 
+bool AMyCharacter::CanSteer()
+{
+	return HasMoveControl() && !(bLeaping && GetCharacterMovement()->IsFalling());
+}
+
 void AMyCharacter::MoveForward(float Value)
 {
 	ForwardAxis = Value;
-	if ((Controller != NULL) && (Value != 0.0f) && HasMoveControl())
+	if ((Controller != NULL) && (Value != 0.0f) && CanSteer())
 	{
 		// find out which way is forward
 		// const FRotator Rotation = Controller->GetControlRotation();
@@ -184,7 +190,7 @@ void AMyCharacter::MoveForward(float Value)
 void AMyCharacter::MoveRight(float Value)
 {
 	RightAxis = Value;
-	if ( (Controller != NULL) && (Value != 0.0f)  && HasMoveControl())
+	if ( (Controller != NULL) && (Value != 0.0f) && CanSteer())
 	{
 		// find out which way is right
 		// const FRotator Rotation = Controller->GetControlRotation();
@@ -361,6 +367,29 @@ void AMyCharacter::Jump()
 	if (!HasControl()) return;
 	SetIsInCombat(true);
 	Super::Jump();
+}
+
+void AMyCharacter::JumpTo(const FVector& Point)
+{
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	const FVector Way = (Point - GetActorLocation()) * FVector(1.0, 1.0, 0.0);
+	if (!Knockdown->IsKnockedDown() && HasControl() && CanJump() && Move->GetGravityZ() < 0.f)
+	{
+		// how long it is in the air, coming down as high as it left, and the speed that covers the way meanwhile although
+		// the air slows it
+		const double Time = 2.0 * Move->JumpZVelocity / -Move->GetGravityZ();
+		const double Drag = (Move->bUseSeparateBrakingFriction ? Move->BrakingFriction : Move->FallingLateralFriction) * Move->BrakingFrictionFactor;
+		const double Speed = Way.Size() * (Drag > 0.0 ? Drag / (1.0 - FMath::Exp(-Drag * Time)) : 1.0 / Time);
+		const FVector Direction = Way.GetSafeNormal();
+		Move->Velocity = FVector(Direction.X * Speed, Direction.Y * Speed, Move->Velocity.Z);
+		bLeaping = true;
+		if (!Direction.IsZero())
+		{
+			if (GetController()) GetController()->SetControlRotation(Direction.Rotation());
+			SetActorRotation(FRotator(0.0, Direction.Rotation().Yaw, 0.0));
+		}
+	}
+	Jump();
 }
 
 void AMyCharacter::FellOutOfWorld(const UDamageType& dmgType)
@@ -574,7 +603,16 @@ void AMyCharacter::ActivateAbilityByInput(uint8 Index)
 			BestAbilityScore = Ability.SlotKey;
 		}
 	}
-	AbilitySystem->TryActivateGrant(FindGrant(BestAbility.Template));
+	// the player's move goes at his target: a move faces where its controller looks as it starts
+	UAutoTargetComponent* AutoTarget = MyCont ? MyCont->GetAutoTarget() : nullptr;
+	const FRotator Looked = GetControlRotation();
+	if (AutoTarget && AutoTarget->IsOn())
+	{
+		AMyCharacter* Enemy = AutoTarget->FindTargetFor(BestAbility.Template.LoadSynchronous()->Definition);
+		SetTargetEnemy(Enemy);
+		if (Enemy) MyCont->SetControlRotation(FRotator(0.0, (Enemy->GetActorLocation() - GetActorLocation()).Rotation().Yaw, 0.0));
+	}
+	if (!AbilitySystem->TryActivateGrant(FindGrant(BestAbility.Template)) && MyCont) MyCont->SetControlRotation(Looked);
 	if (MyCont) MyCont->UpdateHUDAbilityKey(UMyBlueprintFunctionLibrary::GetGrantInput(BestAbility), true);
 
 }
@@ -882,6 +920,7 @@ void AMyCharacter::OnMovementModeChanged(EMovementMode PrevMovementMode, uint8 P
 	// the airborne tag, the ground and air ability blocks, which of capsule and mesh generate overlaps
 	Combat->OnMovementModeChanged();
 	if (GetMovementComponent()->IsFalling()) LastGroundLocation = GetActorLocation();
+	else bLeaping = false;
 	Combat->RefreshPawnCollision();
 }
 
@@ -920,6 +959,9 @@ void AMyCharacter::SetTargetEnemy(AActor* NewTarget)
 
 UPrimitiveComponent* AMyCharacter::GetTargetDetection()
 {
+	// the player's moves take the target he already has
+	const AMyPlayerController* MyCont = GetController<AMyPlayerController>();
+	if (MyCont && MyCont->GetAutoTarget()->IsOn()) return nullptr;
 	return TargetDetection;
 }
 

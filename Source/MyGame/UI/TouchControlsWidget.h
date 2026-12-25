@@ -1,6 +1,6 @@
 // The touch controls, for a phone: a stick under the left thumb, wherever it lands, and round buttons under the right.
 // The buttons are the ones of the HUD's action bar the player's moves are on, with their icons, so a move learned from a
-// book gets its button; a super move has a button of its own, with no modifier to hold. Shown while touch is the device
+// book gets its button; jump and dash share one, which does what the moment calls for; a super move has a button of its own, with no modifier to hold. Shown while touch is the device
 // in use (AMyPlayerController::ShowTouchControls), in the action bar's place.
 
 #pragma once
@@ -100,6 +100,8 @@ private:
 	FVector2D StickCenter = FVector2D::ZeroVector;
 	FVector2D StickThumb = FVector2D::ZeroVector;
 	FVector2D StickValue = FVector2D::ZeroVector;  // X forward, Y right, as IA_Move
+
+	bool bJumps = false;  // what the jump's button would do now, else a dash
 
 	FSlateBrush Disc;
 	FSlateBrush Ring;

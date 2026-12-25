@@ -53,7 +53,8 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   | camera | `camera_regression.py` | every scenario's camera numbers, played inside the engine; the camera stays still with the player in place; it is on a new room within 0.4 s of the player crossing the wall, and pacing in the doorway doesn't flip it; each room's wall cutaway | `camera_room.json` |
   | framerate | `framerate.py` | multi-hit moves land the same hits at 1× and 3× (a 3× frame step); every abilities scenario's whole outcome is the same at 1/60, 1/30 and on a seeded uneven step, whose pattern restarts as each scenario starts (run_timeline's `step_seed`), and a second pass on it repeats exactly | none (compares) |
   | menu | `menu.py` | from the main menu map, with real keys then a gamepad: start a run, Game Only input and a held W (the stick) moves, pause and resume, back to the menu; runs last, in a rendering editor | none (asserts) |
-  | touch | `touch.py` | a phone's fingers, sent through Slate: the first touch shows the buttons and hides the keys' action bar, and touching the screen is no jump; the stick walks, turns and stops; a tap does one move, well beside its button too (between two, the nearer edge's), and holding punch goes on; two thumbs at once; dash is its button, never a flick of the stick; a super has a button of its own; the pause button, Resume; a gamepad takes over and a touch takes it back. Needs a rendering editor | none (asserts) |
+  | touch | `touch.py` | a phone's fingers, sent through Slate: the first touch shows the buttons and hides the keys' action bar, and touching the screen is no jump; the stick walks, turns and stops; a tap does one move, well beside its button too (between two, the nearer edge's), and holding punch goes on; two thumbs at once; jump and dash are one button: a dash with no enemy about, a jump at the one ahead, never a flick of the stick; a super has a button of its own; the pause button, Resume; a gamepad takes over and a touch takes it back. Needs a rendering editor | none (asserts) |
+  | auto-target | `auto_target.py` | whom the player's moves go at: the nearest enemy of his room, or the one near the point ahead of the direction held, with a ring under it; a punch turns to it, and with the auto target off doesn't; it stays through a move, and the next one is it when it dies; with it on the floor a plain punch goes at one standing; the touch controls' button for jump and dash: what it does with and without a target and by the stick, a leap that lands just before the target, the punch down from it on one lying there, up onto a platform, over a pit, and up to the edge of one too wide | none (asserts) |
   | menu-to-run (command; also cooked) | `Source/MyGame/Dev/MenuToRunTest.cpp` | the dev command `MyGame.MenuToRunTest quit`: from the main menu, a real Enter starts a run, which is in Game Only input and a held W moves the player | none (asserts) |
   | dumps | `dumps.py` | Step 0c's content dumps, read in the editor (`dump_content`, `Content/Python/mygame_tools/dump.py`): every ability template's definition, every effect's flattened defaults, the character and controller Blueprints, montage timing and notifies, every Blueprint graph as script, referencers, the Blueprint callers of what Step 1 moves, the tag table; about 10 s | `dumps/*.json` |
   | strict | `strict.py` | Step 0c's strict recorder (`UCombatRecorder`, `Source/MyGameEditor/Public/CombatRecorder.h`, which gives the record's format): 43 scenarios on fresh spawned enemies, seeded, each recorded frame by frame and event by event inside the engine (transforms, montage sections, abilities, effects in order, tags, attributes, cues, notifies, spawns, and the observation points of the plugin's test probe (`AssTestProbe.h` in AssCore, editor builds only): hit shapes per sample, hits, effects tried, backslides, shakes, sounds); checks coverage of every granted ability and used montage; about 1 minute | `strict.json`, recorded on the UE5 mannequin after the move (exact); before it, the UE4 reference outside git (`Saved/AssReference/strict.json`) under 1.1's tolerance |
@@ -128,9 +129,17 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   that appears under the left thumb, and a round button on the right for each button of the HUD's action bar that shows, so
   a new move's button comes by itself, once its place is in the widget's `Buttons` (in 1080ths of the screen's height).
   A touch counts up to `Reach` past a button's edge, and the nearest edge gets it, as in the user's Aspect of Time.
-  They press the same input actions as the keys (`AMyPlayerController::HoldAction`, `HoldMove`, `HoldSlot`). The last device
+  They press the same input actions as the keys (`AMyPlayerController::HoldAction`, `HoldMove`, `HoldSlot`). Jump and dash
+  share a button (`PressJumpOrDash`), which shows the one it would do. The last device
   used decides what shows (`EPlayerDevice`); on a phone the menus' buttons are taller and the start room's floor explains
   the thumbs (`TouchInstructions`). Android's back button pauses, and so does leaving the app.
+- **Auto target** (`UAutoTargetComponent`, on the player's controller; the rules of the user's Aspect of Time): the enemy
+  nearest to a point 3 m ahead of the direction held, else the nearest in the room, looked for again every 0.3 s and never in the middle
+  of a move. A ring on the floor shows it (`Content/Python/mygame_tools/auto_target.py` makes it), and every move started by a
+  button turns to it (`AMyCharacter::ActivateAbilityByInput`), or to another its hits reach when they don't reach it. On
+  every device. The one button for jump and dash is the touch controls' alone (`ChooseJumpOrDash`), as keys and gamepad have
+  both: up onto something ahead or over a pit first; with a target a leap at it, unless the stick points elsewhere; else a
+  dash. The `strict` and `cancel` suites turn the auto target off: they record the moves themselves, at enemies beside their way too.
 - **Known state:** `Tests/mygame.py` holds MyGame's own test helpers. `reset(ctx)` (named in `unreal-agent.toml`)
   starts seed 6032; `start_run(seed)` starts a run through `UMyGameInstance::StartNewRun` and fails when the floor
   built isn't the seed's baseline floor.
@@ -138,6 +147,7 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   `mygame.use(ctx)`.
   `ability_regression.TRACE[0] = True` records every frame of each scenario. `pattern_state` gives where an enemy's
   pattern is and what it announced (its phases, tactics, combos and commands, with why one was cut or failed);
+  `auto_target` gives the player's target and turns that on or off, `jump_or_dash` presses the touch controls' button for both;
   `check_pattern` runs the plugin's checks on a pattern asset; `add_fact` adds to one of the floor's facts, or clears them. A scenario that walks the player into a doored room
   places it twice: on entering, the game puts the player just inside the wall it came through and closes the doors.
   A timeline (`run_timeline`) fails its scenario when a hook it calls raises: inside the editor a hook's exception

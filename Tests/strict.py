@@ -553,6 +553,8 @@ def suite(ctx):
     """Coverage, then each scenario equal to the UE4 reference when there is one."""
     mygame.use(ctx)
     ctx.reset()
+    # the recordings are of the moves themselves, at enemies placed beside their way too
+    tool("auto_target", on="off")
     records = record_all()
     (ctx.out / "strict.json").write_text(json.dumps(records, sort_keys=True))
     problems = coverage(records)

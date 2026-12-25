@@ -2,6 +2,7 @@
 
 
 #include "MyPlayerController.h"
+#include "AutoTargetComponent.h"
 #include "AssCombatComponent.h"
 #include "AssTokenArbiterComponent.h"
 #include "../MyGameplayTags.h"
@@ -32,8 +33,9 @@
 
 AMyPlayerController::AMyPlayerController()
 {
+	AutoTarget = CreateDefaultSubobject<UAutoTargetComponent>(TEXT("AutoTarget"));
 	TouchControls = UTouchControlsWidget::StaticClass();
-	TouchInstructions = NSLOCTEXT("MyPlayerController", "TouchInstructions", "Left thumb - Move\nButtons - Punch, kick, jump, dash\nA book - A new button");
+	TouchInstructions = NSLOCTEXT("MyPlayerController", "TouchInstructions", "Left thumb - Move\nButtons - Punch, kick, jump or dash\nA book - A new button");
 }
 
 void AMyPlayerController::OnPossess(APawn* InPawn)
@@ -144,9 +146,14 @@ void AMyPlayerController::HoldSlot(EInput Slot, bool bHeld)
     HoldAction(Binding->Action, FVector2D(1.0, 0.0), bHeld);
 }
 
-void AMyPlayerController::TouchDash(FVector2D Direction)
+void AMyPlayerController::PressJumpOrDash(FVector2D Held)
 {
-    OnDash(FInputActionValue(Direction));
+    AMyCharacter* MyChar = GetControlledChar();
+    if (!MyChar) return;
+    const FJumpOrDash Does = AutoTarget->ChooseJumpOrDash(Held);
+    if (!Does.bJump) OnDash(FInputActionValue(Held));
+    else if (Does.Landing) MyChar->JumpTo(*Does.Landing);
+    else MyChar->Jump();
 }
 
 #if WITH_EDITOR
