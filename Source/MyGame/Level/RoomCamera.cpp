@@ -35,6 +35,10 @@ ARoomCamera::ARoomCamera()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(RootComponent);
 	FollowCamera->bUsePawnControlRotation = false;
+	// SolveFraming's FieldOfView is across the screen's width whatever its shape; the engine's default keeps the height
+	// instead, which on any screen but 16:9 (a phone's, an ultrawide) shows more or less than the tile
+	FollowCamera->bOverrideAspectRatioAxisConstraint = true;
+	FollowCamera->SetAspectRatioAxisConstraint(AspectRatio_MaintainXFOV);
 }
 
 void ARoomCamera::SetPlayerRef(AMyCharacter* NewPlayer)
@@ -124,10 +128,14 @@ void ARoomCamera::ShowDevInfo() const
 {
 #if !UE_BUILD_SHIPPING
 	if (!GEngine) return;
-	// when this game module was built: the exe in a packaged game, the module's DLL in the editor
+	// when this game module was built: the exe in a packaged game, the module's DLL in the editor (a phone has neither)
 	static const FString Built = []
 	{
+#if PLATFORM_DESKTOP
 		FString Path = FPlatformProcess::ExecutablePath();
+#else
+		FString Path;
+#endif
 #if !IS_MONOLITHIC
 		const FString Module = FModuleManager::Get().GetModuleFilename(TEXT("MyGame"));
 		if (!Module.IsEmpty()) Path = Module;
