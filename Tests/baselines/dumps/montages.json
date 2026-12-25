@@ -970,13 +970,22 @@
      "animTrack": {
       "animSegments": [
        {
-        "animEndTime": 0.699999988079071,
-        "animPlayRate": 1,
-        "animReference": "/Game/Anims/Knockdown/KD_Roll.KD_Roll",
-        "animStartTime": 0,
+        "animEndTime": 0.8999999761581421,
+        "animPlayRate": -1,
+        "animReference": "/Game/Abilities/Imported/Ass_MixamoRoll/Ass_RunToRoll.Ass_RunToRoll",
+        "animStartTime": 0.4000000059604645,
         "cachedPlayLength": 0,
         "loopingCount": 1,
         "startPos": 0
+       },
+       {
+        "animEndTime": 0.4000000059604645,
+        "animPlayRate": -0.5,
+        "animReference": "/Game/Abilities/Imported/Ass_MixamoRoll/Ass_RunToRoll.Ass_RunToRoll",
+        "animStartTime": 0.30000001192092896,
+        "cachedPlayLength": 0,
+        "loopingCount": 1,
+        "startPos": 0.4999999701976776
        }
       ]
      },
@@ -6822,6 +6831,13 @@
    "notifies": [],
    "root_motion": false
   },
+  "/Game/Abilities/Imported/Ass_MixamoRoll/Ass_RunToRoll": {
+   "curves": {},
+   "frames": 73,
+   "length": 2.433333396911621,
+   "notifies": [],
+   "root_motion": false
+  },
   "/Game/Anims/CastForward": {
    "curves": {},
    "frames": 101,
@@ -6861,13 +6877,6 @@
    "curves": {},
    "frames": 12,
    "length": 0.4000000059604645,
-   "notifies": [],
-   "root_motion": false
-  },
-  "/Game/Anims/Knockdown/KD_Roll": {
-   "curves": {},
-   "frames": 21,
-   "length": 0.699999988079071,
    "notifies": [],
    "root_motion": false
   },
