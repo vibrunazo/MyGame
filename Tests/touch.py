@@ -6,6 +6,7 @@
   stick         a thumb pushed up from anywhere on the left walks the player away from the camera; pushed right after that, to the
                 right; lifted, he stops
   tap           the shortest tap (down and up in one frame) on Punch, Kick and Jump is still a punch, a kick and a jump
+  beside        a tap well beside a button still presses it, and between two buttons the one with the nearer edge
   hold          Punch held goes on punching
   two_thumbs    a kick with the right thumb while the left one walks: both happen
   dash          Dash with the stick pushed goes where it points; with it free, where the player looks. Two quick flicks of
@@ -33,8 +34,8 @@ def finger(t, number, phase, on="", x=0.0, y=0.0):
     return at(t, "touch", finger=number, phase=phase, on=on, x=x, y=y)
 
 
-def tap(t, on, length=0.0, number=1):
-    return [finger(t, number, "start", on), finger(t + length, number, "end")]
+def tap(t, on, length=0.0, number=1, x=0.0, y=0.0):
+    return [finger(t, number, "start", on, x, y), finger(t + length, number, "end")]
 
 
 def play(inputs, duration, settle=1.5):
@@ -85,6 +86,12 @@ def suite(ctx):
     seen = {on: play(tap(0.0, on), 0.6) for on in ("Punch", "Kick", "Jump")}
     check("tap", all(seen[on]["montages"] >= 1 for on in ("Punch", "Kick")) and not {"Kick"} & set(seen["Punch"]["moves"]) and "Kick" in seen["Kick"]["moves"]
           and seen["Jump"]["up"] > 50, {on: [r["moves"], r["up"]] for on, r in seen.items()})
+    # (from the button's center, right and down, in 1080ths of the screen's height: Punch's radius is 100, the others' 75)
+    beside = {n: play(tap(0.0, on, x=x, y=y), 0.6) for n, on, x, y in (("right of Punch", "Punch", 200, 0), ("up left of Kick", "Kick", -120, -120),
+                                                                      ("between Jump and Punch", "Jump", 92, -25), ("too far from Kick", "Kick", -200, -200))}
+    did = {n: [r["moves"], r["montages"], r["up"]] for n, r in beside.items()}
+    check("beside", did["right of Punch"][0] == seen["Punch"]["moves"] and did["up left of Kick"][0] == ["Kick"] and not did["between Jump and Punch"][0]
+          and did["between Jump and Punch"][2] > 50 and did["too far from Kick"][:2] == [[], 0] and did["too far from Kick"][2] < 2, did)
     r = play(tap(0.0, "Punch", length=2.0), 2.0)
     check("hold", r["montages"] > 1 or len(r["moves"]) > 1, {"moves": r["moves"], "montages": r["montages"]})
     r = play([finger(0.0, 0, "start", x=0.15, y=0.7), finger(0.05, 0, "move", x=0.35, y=0.7), *tap(0.3, "Kick", 0.05), finger(1.2, 0, "end")], 1.4)

@@ -26,6 +26,10 @@ struct FTouchButton
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Touch")
 	float Diameter = 150.f;
+
+	// How far past the button's edge a touch still means it. Where several reach, the one with the nearest edge gets it
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Touch")
+	float Reach = 150.f;
 };
 
 UCLASS()
@@ -85,6 +89,8 @@ private:
 	class UActionButtonWidget* FindShownButton(EInput Input) const;
 	static double GetUnit(const FVector2D& Size) { return Size.Y / 1080.0; }
 	FVector2D GetCenter(const FTouchButton& Button, const FVector2D& Size) const;
+	// How far past the button's edge Position is, in 1080ths of the screen's height; negative on it
+	double GetMiss(const FTouchButton& Button, const FVector2D& Position, const FVector2D& Size) const;
 	void MoveStick(const FVector2D& Position, double Unit);
 	void LetGo(EInput Input);
 

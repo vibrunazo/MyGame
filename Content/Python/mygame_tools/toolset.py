@@ -286,8 +286,9 @@ class MyGameTools(unreal.ToolsetDefinition):
             phase: start, move or end.
             on: A touch button by its slot (Punch, SuperKick, Dash, Pause...) or a shown menu's widget by its name
                 (ResumeButton); empty for the point x, y.
-            x: The point across the screen, 0 (left) to 1.
-            y: The point down the screen, 0 (top) to 1.
+            x: The point across the screen, 0 (left) to 1; on a touch button, how far right of its center, in 1080ths of
+                the screen's height.
+            y: The point down the screen, 0 (top) to 1; on a touch button, how far below its center.
 
         Returns:
             JSON {"at": [x, y] in the desktop's pixels}.
@@ -296,6 +297,10 @@ class MyGameTools(unreal.ToolsetDefinition):
         pc = unreal.GameplayStatics.get_player_controller(world, 0)
         if on in _TOUCH_SLOTS:
             point = pc.get_touch_button_for_test(_TOUCH_SLOTS[on])
+            if point.x or point.y:
+                top, bottom = (pc.get_screen_point_for_test("", unreal.Vector2D(0.0, part)) for part in (0.0, 1.0))
+                unit = (bottom.y - top.y) / 1080.0
+                point = unreal.Vector2D(point.x + x * unit, point.y + y * unit)
         else:
             point = pc.get_screen_point_for_test(on, unreal.Vector2D(0.5, 0.5) if on else unreal.Vector2D(x, y))
         if on and not (point.x or point.y):

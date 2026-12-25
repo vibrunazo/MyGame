@@ -35,6 +35,7 @@ UTouchControlsWidget::UTouchControlsWidget(const FObjectInitializer& ObjectIniti
 		At(EInput::Cast, 210, 430, 150), At(EInput::Dash, 600, 190, 130), At(EInput::SuperPunch, 560, 340, 115),
 		At(EInput::SuperKick, 500, 490, 115), At(EInput::SuperCast, 340, 560, 115), At(EInput::SuperJump, 170, 590, 115) };
 	PauseButton = At(EInput::None, 100, 100, 100);
+	PauseButton.Reach = 50.f;  // no pause by accident
 	// it takes every touch on the screen: what isn't on a control goes on to the game
 	SetVisibility(ESlateVisibility::Visible);
 }
@@ -59,6 +60,11 @@ FVector2D UTouchControlsWidget::GetCenter(const FTouchButton& Button, const FVec
 	return FVector2D(Size.X - Offset.X, Button.Slot == EInput::None ? Offset.Y : Size.Y - Offset.Y);
 }
 
+double UTouchControlsWidget::GetMiss(const FTouchButton& Button, const FVector2D& Position, const FVector2D& Size) const
+{
+	return FVector2D::Distance(Position, GetCenter(Button, Size)) / GetUnit(Size) - Button.Diameter * 0.5;
+}
+
 FVector2D UTouchControlsWidget::GetButtonPosition(EInput Input) const
 {
 	const FTouchButton* Button = Input == EInput::None ? &PauseButton : Buttons.FindByPredicate([Input](const FTouchButton& B) { return B.Slot == Input; });
@@ -75,17 +81,20 @@ FReply UTouchControlsWidget::NativeOnTouchStarted(const FGeometry& Geometry, con
 	const FVector2D Position(Geometry.AbsoluteToLocal(Event.GetScreenSpacePosition()));
 	const double Unit = GetUnit(Size);
 	const int32 Finger = Event.GetPointerIndex();
-	// a thumb lands beside a button as often as on it: a fifth more than its circle counts, and the nearest one takes it
-	auto Miss = [&](const FTouchButton& Button) { return FVector2D::Distance(Position, GetCenter(Button, Size)) / (Button.Diameter * Unit * 0.5); };
-	if (Miss(PauseButton) <= 1.2)
+	if (GetMiss(PauseButton, Position, Size) <= PauseButton.Reach)
 	{
 		Controller->OnPausePressed();
 		return FReply::Handled();
 	}
+	// a thumb lands beside a button as often as on it, so each reaches well past its circle
 	const FTouchButton* Nearest = nullptr;
+	double NearestMiss = 0.0;
 	for (const FTouchButton& Button : Buttons)
 	{
-		if (Miss(Button) <= 1.2 && (!Nearest || Miss(Button) < Miss(*Nearest)) && FindShownButton(Button.Slot)) Nearest = &Button;
+		const double Miss = GetMiss(Button, Position, Size);
+		if (Miss > Button.Reach || (Nearest && Miss >= NearestMiss) || !FindShownButton(Button.Slot)) continue;
+		Nearest = &Button;
+		NearestMiss = Miss;
 	}
 	if (Nearest)
 	{
