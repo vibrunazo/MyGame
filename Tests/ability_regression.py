@@ -66,6 +66,8 @@ def reset(player, dummy):
     tool("move_input", forward=0.0, right=0.0)
     freeze_enemies()
     wait_game(1.5)
+    # the last scenario may have knocked it down: every scenario starts with it on its feet
+    wait_until(lambda: tool("character_state", actor_path=dummy["path"])["knockdown"] == "NONE", timeout=20, every=0.05, what="the dummy getting up")
     for a, v in (("MaxHealth", 1000), ("Health", 1000), ("Defense", 1000), ("MaxMana", 100), ("Mana", 100)):
         tool("set_player_attribute", attribute=a, value=v)
     for a in ("MaxHealth", "Health"):
