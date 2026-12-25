@@ -82,6 +82,10 @@ public:
 	/** Seconds on the floor before it stands up on its own. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Knockdown, meta = (ClampMin = "0.0"))
 	float MaxDownTime = 1.0f;
+	/** Half the height of its capsule while it lies there, no less than the capsule's radius. The capsule is what a hit
+	 *  measures, so with the standing one a punch from above would land on the head it no longer has up there. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Knockdown, meta = (ClampMin = "0.0"))
+	float LyingHalfHeight = 36.f;
 	/** The stagger meter: seconds with no stun after which all its Poise is back. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Knockdown, meta = (ClampMin = "0.0"))
 	float RecoverTime = 2.0f;
@@ -134,6 +138,8 @@ private:
 	void SetOutOfReach();
 	void Give(const FGameplayTag& Tag);
 	void Face(const FVector& Direction) const;
+	/** Its capsule as low as its body on the floor, or standing again; its feet, mesh and health bar stay where they are. */
+	void SetLying(bool bLying);
 	/** How loose its limbs hang: 0 the animation's pose, 1 all of LooseWeight. */
 	void SetLoose(float Amount);
 	float Play(UAnimMontage* Montage) const;
@@ -155,6 +161,8 @@ private:
 	FGameplayAbilitySpecHandle RisingMove;
 	float StandUpTime = 0.f;
 	FTimerHandle RecoverTimer;
+	// The capsule's half height on its feet, while it is lowered; otherwise 0
+	float StandingHalfHeight = 0.f;
 	// How loose the limbs hang now, and the mesh's own collision, which the physics needs changed meanwhile
 	float Loose = 0.f;
 	TEnumAsByte<ECollisionEnabled::Type> MeshCollision = ECollisionEnabled::QueryOnly;

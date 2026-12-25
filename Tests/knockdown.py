@@ -13,6 +13,9 @@ Fall, Land (it lies in its last pose), then GetUp, Attack or Roll.
   meter_empties     three, a rest and three more never do
   floor             on the floor and getting up, a punch misses the player; a slam and the punch from a jump reach an enemy
                     there, do damage and nothing else: it gets up when it would have
+  down_punch        the punch down from a jump meets that enemy down there, the player all but on the floor, whenever in the jump it
+                    is pressed and up to 75 cm beside it; the enemy's capsule is as low as its body while it lies there, and
+                    a whole one again on its feet, which never moved
   rise_plain        with no button he stands up on his own after a second
   rise_attack       an attack button gets him up with an uppercut that knocks down the enemies all around him, each thrown away from him
   rise_roll         dash or jump gets him up rolling: along the held direction, or away from the attacker with none
@@ -224,6 +227,25 @@ def floor(check):
               dict(lost=lost, phases=e.phases, moved=e.moved(down, up[1]), reacted=e.reacted()))
 
 
+def down_punch(check):
+    """Where the punch down from a jump meets an enemy on the floor. The kick lays it 398 cm away."""
+    x, y = SPOT
+    lies, stands = x + 95 + 398, floor_z(x, y) + 98
+    for name, gap, side, punch in (("early", 85, 0, 0.12), ("late", 85, 0, 0.7), ("beside it", 65, 75, 0.35), ("past it", 230, 0, 0.35)):
+        enemy = spawn(PUNCHER[0], x + 95, y, 180.0)
+        setup()
+        there = [at(1.2, "teleport_player", x=lies - gap, y=y + side, z=stand_z(x, y)), *tap("Jump", 1.25, 0.2), *tap("Punch", 1.25 + punch)]
+        player, e = play(tap("Kick", 0.0) + there, 5.5 if name == "early" else 2.8, enemy)
+        tool("destroy_actor", actor_path=enemy)
+        hit = next((b[0] for a, b in zip(e.rows, e.rows[1:]) if a[0] > 1.2 and b[6] < a[6]), None)
+        height = None if hit is None else round(player.row(hit)[3] - stands)
+        lying = round(e.row(2.0)[3] - stands)
+        ok = (hit is None) if name == "past it" else hit is not None and height <= 45
+        if name == "early":  # and it gets up whole
+            ok = ok and e.names() == PLAIN and abs(e.rows[-1][3] - e.rows[0][3]) < 3
+        check(f"down_punch: {name}", ok and -62 <= lying <= -56, dict(hit=hit, height=height, lying=lying, after=round(e.rows[-1][3] - stands)))
+
+
 def rise(check):
     """The ways up."""
     x, y = SPOT
@@ -304,7 +326,7 @@ def limits(check):
 PLAIN = ["Fall", "Land", "GetUp"]
 PICKUP = "/Script/MyGame.Pickup"
 LIMBS = ("thigh_l", "thigh_r", "upperarm_l", "upperarm_r", "calf_l", "calf_r")
-GROUPS = dict(knocked=knocked, floor=floor, rise=rise, limits=limits)
+GROUPS = dict(knocked=knocked, floor=floor, down_punch=down_punch, rise=rise, limits=limits)
 
 
 def suite(ctx, only=None):

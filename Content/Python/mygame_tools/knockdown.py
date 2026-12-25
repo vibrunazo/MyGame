@@ -2,8 +2,8 @@
 in the editor to write the assets again; they are committed, this script is how they were made.
 
 A character is knocked down when a hit empties its Poise (UKnockdownComponent): a stun takes one point, so MAX_POISE of
-them in a row do it, and a knockdown move (KNOCKDOWN_MOVES) takes all of it. On the floor only the hits that name every
-layer (FLOOR_MOVES) reach it. The player then gets up with one of two moves, made here:
+them in a row do it, and a knockdown move (KNOCKDOWN_MOVES) takes all of it. On the floor only a hit made for
+it (FLOOR_HITS) reaches it. The player then gets up with one of two moves, made here:
 
   AT_Rise_Attack  the uppercut, faster, with a hop and a hit all around: whoever it touches is knocked down
   AT_Rise_Roll    a roll of ROLL_DISTANCE along the direction held
@@ -30,10 +30,14 @@ DOWN_TIME = {f"{CHARS}/BP_EnemyBase": 3.0}
 KNOCKDOWN_MOVES = ["/Game/Abilities/AT_Abilities_Kick", "/Game/Abilities/AT_Abilities_Smash", "/Game/Abilities/AT_Abilities_Upper",
                    "/Game/Abilities/AT_Abilities_Voadora", f"{CHARS}/Boss1/AT_Boss1_BossSmash1", f"{CHARS}/EKicker/AT_EKicker_KickerKick",
                    f"{CHARS}/Boss2/AT_Boss2_Heavy", f"{CHARS}/Boss2/AT_Boss2_Escape"]
-# the hits that reach a body on the floor too: the ground slams and the punch down from a jump
-FLOOR_MOVES = ["/Game/Abilities/AT_Abilities_Smash", "/Game/Abilities/AT_Abilities_AirPunch", f"{CHARS}/Boss1/AT_Boss1_BossSmash1"]
-EVERY_LAYER = dict(gameplayTags=[dict(tagName="Ass.Layer")])
-ON_THE_FLOOR = dict(gameplayTags=[dict(tagName="Ass.Layer.Down")])  # what the ways up need to start
+# the moves that reach a body on the floor, each with a hit of its own for it, open as long as the one its montage's window
+# has for everyone else. The slams' is as wide as their window's, a thin sheet at the height of the waist, and on the floor.
+# The punch down from a jump's window is 60 cm around the fist, which would meet a lying body with the fist still a meter
+# over it: its floor hit is around the player's middle and as low as his feet, so he is all but on the floor when it lands
+SLAM = dict(radius=220.0, offset=dict(x=0.0, y=0.0, z=-60.0), lifespan=0.06)
+FLOOR_HITS = {"/Game/Abilities/AT_Abilities_AirPunch": dict(radius=100.0, offset=dict(x=65.0, y=0.0, z=40.0), lifespan=0.67),
+              "/Game/Abilities/AT_Abilities_Smash": SLAM, f"{CHARS}/Boss1/AT_Boss1_BossSmash1": SLAM}
+ON_THE_FLOOR = dict(gameplayTags=[dict(tagName="Ass.Layer.Down")])  # what the ways up need to start, and a floor hit reaches
 # the falls and ways up: the sequence, its spans (from, to, rate; None is its end), blend in and out, and whether its last
 # pose holds until something else plays
 # The fall is Mixamo's (Ass's set Ass_MixamoKnockdown), from the kick's push to lying flat in the air: after it the clip bounces
@@ -164,13 +168,17 @@ def build_rising_moves():
 def mark_moves():
     """The game's moves that knock down and that reach the floor, by their payloads."""
     out = []
-    for path in sorted(set(KNOCKDOWN_MOVES + FLOOR_MOVES)):
+    for path in sorted({*KNOCKDOWN_MOVES, *FLOOR_HITS}):
         entry = boss2._definition(path)
-        for payload in entry["Definition"]["payloads"]:
+        d = entry["Definition"]
+        for payload in d["payloads"]:
             if path in KNOCKDOWN_MOVES:
                 payload["poise"] = dict(boss2.KNOCKS_DOWN)
-            if path in FLOOR_MOVES:
-                payload["layers"] = EVERY_LAYER
+        if path in FLOOR_HITS:
+            standing = dict(d["payloads"][0], layers=dict(gameplayTags=[]))
+            d["payloads"] = [standing, dict(standing, name="Floor", layers=ON_THE_FLOOR)]
+            # from the window's start, on its user
+            d["hits"] = [dict(step=0, event=dict(tagName="Ass.Notify.Hit.Start"), origin="Actor", bAttachedToUser=True, payload="Floor", **FLOOR_HITS[path])]
         folder, name = path.rsplit("/", 1)
         out += _write(folder, [dict(Name=name, SchemaVersion=entry["SchemaVersion"], Definition=entry["Definition"])])
     return out

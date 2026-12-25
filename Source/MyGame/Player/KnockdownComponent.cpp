@@ -8,7 +8,9 @@
 #include "AssTestProbe.h"
 #include "Abilities/GameplayAbilityTypes.h"
 #include "Animation/AnimMontage.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/WidgetComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "GameplayEffectTypes.h"
@@ -129,6 +131,8 @@ void UKnockdownComponent::Advance(float DeltaTime)
 		break;
 	case EKnockdownState::GettingUp:
 	{
+		// halfway up its body is no longer on the floor
+		if (StateTime >= StandUpTime * 0.5f) SetLying(false);
 		const FGameplayAbilitySpec* Move = RisingMove.IsValid() ? AbilitySystem->FindAbilitySpecFromHandle(RisingMove) : nullptr;
 		if (Move ? !Move->IsActive() : StateTime >= StandUpTime) Stop();
 		break;
@@ -142,6 +146,7 @@ void UKnockdownComponent::Land()
 	StateTime = 0.f;
 	if (Wanted.IsSet() && KnockedTime - WantedAt > PressMemory) Wanted.Reset();
 	SetOutOfReach();
+	SetLying(true);
 	// others walk over it
 	Give(AssTags::Status_NoPawnBlock);
 	Play(LandMontage);
@@ -172,6 +177,7 @@ void UKnockdownComponent::GetUp()
 	RisingMove = FGameplayAbilitySpecHandle();
 	if (How != EGetUp::Plain)
 	{
+		SetLying(false);
 		const FVector2D Held = Char->GetHeldDirection();
 		FVector Direction(Held.IsNearlyZero() ? WantedDirection : Held, 0.f);
 		if (Direction.IsNearlyZero() && How == EGetUp::Roll) Direction = -Char->GetActorForwardVector();
@@ -192,11 +198,31 @@ void UKnockdownComponent::Stop()
 	State = EKnockdownState::None;
 	bRefused = false;
 	SetLoose(0.f);
+	SetLying(false);
 	if (!AbilitySystem) return;
 	if (bWasDown) AbilitySystem->ApplyModToAttribute(UAssAttributeSet::GetStunArmorAttribute(), EGameplayModOp::Additive, -KnockedStunArmor);
 	AbilitySystem->RemoveLooseGameplayTags(Given);
 	Given.Reset();
 	EndStagger();
+}
+
+void UKnockdownComponent::SetLying(bool bLying)
+{
+	if (bLying == (StandingHalfHeight > 0.f)) return;
+	AMyCharacter* Char = GetChar();
+	UCapsuleComponent* Capsule = Char->GetCapsuleComponent();
+	const float Old = Capsule->GetUnscaledCapsuleHalfHeight();
+	const float New = bLying ? FMath::Max(LyingHalfHeight, Capsule->GetUnscaledCapsuleRadius()) : StandingHalfHeight;
+	StandingHalfHeight = bLying ? Old : 0.f;
+	const FVector Lower(0.f, 0.f, Old - New);
+	auto Move = [&] { Char->SetActorLocation(Char->GetActorLocation() - Lower * Capsule->GetShapeScale(), false, nullptr, ETeleportType::TeleportPhysics); };
+	// the bottom of the capsule stays on the floor, and it never reaches into it on the way
+	if (!bLying) Move();
+	Capsule->SetCapsuleHalfHeight(New);
+	if (bLying) Move();
+	Char->GetMesh()->AddRelativeLocation(Lower, false, nullptr, ETeleportType::TeleportPhysics);
+	if (Char->HealthBarComp) Char->HealthBarComp->AddRelativeLocation(Lower);
+	Char->GetCharacterMovement()->bForceNextFloorCheck = true;
 }
 
 void UKnockdownComponent::SetLoose(float Amount)
