@@ -277,6 +277,13 @@ void AMyCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	Knockdown->Advance(DeltaSeconds);
+	// a leap that starts against what it goes up onto loses its way to its side: it has it again until it is over the edge
+	if (bLeaping && bLeapBlocked && HasMoveControl())
+	{
+		FVector& Velocity = GetCharacterMovement()->Velocity;
+		Velocity = FVector(LeapVelocity, Velocity.Z);
+	}
+	bLeapBlocked = false;
 	// Held slots retry every frame (player buttons and AI presses alike): holding a button repeats the
 	// move, and a press during another attack fires as soon as that attack can be cancelled
 	if (InputEnabled())
@@ -382,7 +389,8 @@ void AMyCharacter::JumpTo(const FVector& Point)
 		const double Drag = (Move->bUseSeparateBrakingFriction ? Move->BrakingFriction : Move->FallingLateralFriction) * Move->BrakingFrictionFactor;
 		const double Speed = Way.Size() * (Drag > 0.0 ? Drag / (1.0 - FMath::Exp(-Drag * Time)) : 1.0 / Time);
 		const FVector Direction = Way.GetSafeNormal();
-		Move->Velocity = FVector(Direction.X * Speed, Direction.Y * Speed, Move->Velocity.Z);
+		LeapVelocity = FVector2D(Direction) * Speed;
+		Move->Velocity = FVector(LeapVelocity, Move->Velocity.Z);
 		bLeaping = true;
 		if (!Direction.IsZero())
 		{
@@ -391,6 +399,14 @@ void AMyCharacter::JumpTo(const FVector& Point)
 		}
 	}
 	Jump();
+}
+
+void AMyCharacter::MoveBlockedBy(const FHitResult& Impact)
+{
+	Super::MoveBlockedBy(Impact);
+	// by the room, not by an enemy
+	const UPrimitiveComponent* Hit = Impact.GetComponent();
+	bLeapBlocked |= bLeaping && Hit && Hit->GetCollisionObjectType() == ECC_WorldStatic;
 }
 
 void AMyCharacter::FellOutOfWorld(const UDamageType& dmgType)

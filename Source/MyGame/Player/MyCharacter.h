@@ -45,6 +45,7 @@ public:
 	void Jump() override;
 	void FellOutOfWorld(const UDamageType& dmgType) override;
 	void OnConstruction(const FTransform& Transform) override;
+	void MoveBlockedBy(const FHitResult& Impact) override;
 	void PossessedBy(AController* NewController) override;
 
 	virtual void SetDefaultProperties();
@@ -300,6 +301,8 @@ private:
 	float ForwardAxis = 0.0f;
 	float RightAxis = 0.0f;
 	bool bLeaping = false;  // on its way to where JumpTo lands
+	FVector2D LeapVelocity = FVector2D::ZeroVector;  // its speed across the floor as it took off
+	bool bLeapBlocked = false;  // the side of something stopped it since the last tick
 	float LastInputApexTime = -990.0f;
 	float LastInputZeroTime = -990.0f;
 	FVector LastInputVector = FVector(0.0f, 0.0f, 0.0f);

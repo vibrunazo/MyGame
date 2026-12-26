@@ -11,6 +11,8 @@ user's Aspect of Time. Every enemy is a fresh one of its class, frozen, in the w
                 toward it, a dash with the stick to the side or away
   leap          that jump lands just before the target, near or far, and the punch down from it hits one on the floor
   ledge         something to jump up onto ahead of the stick, and no enemy: a jump that ends on it
+  against_a_box  the same with him right against its side, which stops him until he is over its edge: 1 m and 2 m high, the
+                stick free and held
   beside_a_platform  with the target on the floor close to a platform he stands on, or on one he stands before: the jump lands
                 beside it, on the same floor
   gap           a pit ahead: a jump that lands past it, or at its edge when it is too wide to clear from there
@@ -25,6 +27,7 @@ from mygame import floor_z, start_run, tool, wait_game, wait_until
 SPOT = (150.0, -300.0)
 PUNCHER = kd.PUNCHER[0]
 PIT_ROOM = "Tile01-10"  # on seed 101's first floor
+HIGH_BOX = ("Tile01-08", 500.0, 600.0)  # on seed 6032's: a box 2 m high, the middle of its left side in the room
 at, tap, go = kd.at, kd.tap, kd.go
 
 
@@ -192,18 +195,39 @@ def ledges(check):
         beside[name] = dict(rose=round(end[3] - player.rows[0][3]), away=round(math.hypot(end[1] - ex, end[2] + 800.0)))
     check("beside_a_platform", abs(beside["down"]["rose"] + 100) <= 5 and abs(beside["up"]["rose"] - 100) <= 5 and all(75 <= b["away"] <= 110 for b in beside.values()), beside)
 
+    def into(room, x, y):
+        """Into the room that is this tile, its enemies gone; where its center is."""
+        level = tool("level_state")
+        cell = next(t["coord"] for t in level["tiles"] if t["map"] == room)
+        cx, cy = cell[0] * level["tile_size"][0], cell[1] * level["tile_size"][1]
+        tool("teleport_player", x=cx + x, y=cy + y, z=kd.stand_z(cx + x, cy + y))
+        wait_game(1.0)
+        for c in tool("list_characters"):
+            if c["team"] != 0:
+                tool("kill_character", actor_path=c["path"])
+        wait_game(0.5)
+        return cx, cy
+
+    # walked up against the start room's platform, and against a box 2 m high
+    against = {}
+    room, x, y = HIGH_BOX
+    cx, cy = into(room, x, y - 150.0)
+    for name, spot, way in (("2 m", (cx + x, cy + y - 40.0), (0.0, 1.0)), ("1 m", (100.0, -800.0), (1.0, 0.0))):
+        for held in (False, True):
+            kd.setup(spot)
+            tool("move_input", forward=way[0], right=way[1])
+            wait_game(0.5)
+            tool("move_input", forward=0.0, right=0.0)
+            wait_game(0.3)
+            stick = dict(forward=way[0], right=way[1]) if held else {}
+            player, = kd.play(([at(0.0, "move_input", **stick), at(1.0, "move_input", forward=0.0, right=0.0)] if held else []) + [at(0.0, "jump_or_dash", **stick)], 1.5)
+            went = player.moved(0, 1.5)
+            against[f"{name}, stick {'held' if held else 'free'}"] = [round(went[0] * way[0] + went[1] * way[1]), round(player.rows[-1][3] - player.rows[0][3])]
+    check("against_a_box", all(away >= 60 and abs(rose - (200 if "2 m" in name else 100)) <= 5 for name, (away, rose) in against.items()), against)
+
     start_run(101)
     kd.PLAYER[0] = next(c["path"] for c in tool("list_characters") if c["team"] == 0)
-    level = tool("level_state")
-    sx, sy = level["tile_size"]
-    cell = next(t["coord"] for t in level["tiles"] if t["map"] == PIT_ROOM)
-    cx, cy = cell[0] * sx, cell[1] * sy
-    tool("teleport_player", x=cx, y=cy - 400.0, z=kd.stand_z(cx, cy - 400.0))
-    wait_game(1.0)
-    for c in tool("list_characters"):
-        if c["team"] != 0:
-            tool("kill_character", actor_path=c["path"])
-    wait_game(0.5)
+    cx, cy = into(PIT_ROOM, 0.0, -400.0)
     # across it (3 m); along it, 7 m, too wide: to its edge; and beside it, on the strip between two of them, a dash
     over, before = press(cx + 100.0, cy - 400.0, 1.0), press(cx + 300.0, cy - 900.0, right=1.0)
     beside = press(cx + 100.0, cy - 400.0, right=-1.0)
