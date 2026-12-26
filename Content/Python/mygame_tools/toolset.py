@@ -1683,6 +1683,27 @@ class MyGameTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def wall_components(class_path: str) -> str:
+        """The components of a class's PIE actors that hits and sight take for a wall: WorldStatic ones that answer queries,
+        whatever they block (Ass Docs/Walls.md).
+
+        Args:
+            class_path: A native class path, e.g. /Script/MyGame.Spawner.
+
+        Returns:
+            JSON {"actors": how many there are, "walls": ["actor.component", ...]}.
+        """
+        world = _pie_world()
+        if not world:
+            raise RuntimeError("PIE is not running")
+        actors = unreal.GameplayStatics.get_all_actors_of_class(world, unreal.load_class(None, class_path))
+        answers = (unreal.CollisionEnabled.QUERY_ONLY, unreal.CollisionEnabled.QUERY_AND_PHYSICS)
+        walls = [f"{a.get_name()}.{c.get_name()}" for a in actors for c in a.get_components_by_class(unreal.PrimitiveComponent)
+                 if c.get_collision_object_type() == unreal.CollisionChannel.ECC_WORLD_STATIC and c.get_collision_enabled() in answers]
+        return json.dumps({"actors": len(actors), "walls": walls})
+
+    @toolset_registry.tool_call
+    @staticmethod
     def health_bar_durations(actor_path: str) -> str:
         """Lists the duration bars (buff/debuff timers) on a character's health bar widget and the icon each one shows.
 

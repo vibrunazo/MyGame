@@ -19,7 +19,8 @@ AMyProjectile::AMyProjectile()
 	// WorldStatic itself, or the enemies' sight and every search for a floor would take a shot for a wall
 	Core = CreateDefaultSubobject<USphereComponent>(TEXT("Core"));
 	RootComponent = Core;
-	Core->InitSphereRadius(4.0f);
+	// as thin as the line of sight: who sees his target past a corner by a hair doesn't shoot the corner
+	Core->InitSphereRadius(0.1f);
 	Core->SetCollisionObjectType(ECollisionChannel::ECC_WorldDynamic);
 	Core->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
 	Core->SetCollisionResponseToChannel(ECollisionChannel::ECC_WorldStatic, ECollisionResponse::ECR_Block);

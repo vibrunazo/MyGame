@@ -19,6 +19,8 @@ for in the tree (Ass Docs/Step6.md section 2, Briefs/mygame-step7.md and its dec
   and the next pass's first frames, which only Passive may cut. The chase goes on as they take over from each other
   (Keeps combo on takeover), as the tree's runs beside its attack task.
 - A pause restarts every tactic: the tree aborts its branch when control is lost and runs it again after.
+- What the tree had not (MyGame#25): attacks need a clear line to the target. In range but with a wall or a box
+  between, the enemy approaches, on the chase's path round it. The boss enraged punches on all the same.
 - Root waits are 0.5 s and two frames: the next pass's SetRange and its branch's first frame.
 """
 import unreal
@@ -28,6 +30,7 @@ TOO_FAR = 900.0
 # EQS_FindAttackSpot (Ass Docs/Step6.md 4.4)
 SPOT = dict(SpotBehind=300.0, SpotHalfExtent=500.0, SpotSpacing=100.0, SpotDistanceWeight=1.5, SpotSightScore=1.0,
             SpotScoreRatio=0.75)
+CLEAR, BLOCKED = dict(LineOfSight="Clear"), dict(LineOfSight="Blocked")
 LONG = 1.0e4  # a move's time limit: the tree's moves have none
 FRAME = 1.0 / 60.0
 PASSIVE = 1  # the Passive tactic's index (melee asserts it)
@@ -126,7 +129,7 @@ def melee(attack, chase, aggressive, buffed=None, b=None):
     ranges = [(attack, None)] if buffed is None else [(attack, False), (buffed, True)]
 
     def in_attack(**more):
-        return [_trigger(MaxRange=r, **_buff(on), **more) for r, on in ranges]
+        return [_trigger(MaxRange=r, **_buff(on), **({} if on else CLEAR), **more) for r, on in ranges]
 
     def out_of_attack(**more):
         return [_trigger(MinRange=r, **_buff(on), **more) for r, on in ranges]
@@ -154,7 +157,7 @@ def melee(attack, chase, aggressive, buffed=None, b=None):
     lead = b.command("Wait", Duration=LEAD, bFocusTarget=False)
     start = b.command("Wait", Duration=START, bFocusTarget=False)
 
-    in_reach, out_of_reach = _trigger(MaxRange=chase), _trigger(MinRange=chase)
+    in_reach, out_of_reach = [_trigger(MaxRange=chase, **CLEAR)], [_trigger(MinRange=chase), _trigger(MaxRange=chase, **BLOCKED)]
     # Each pass of a branch: the tree's tasks before its move, a frame each, then the move
     closed = dict(bReactionsMayCut=False)
     root = b.combo("Root wait", [root_passive], bShielded=True, **closed)
@@ -166,12 +169,12 @@ def melee(attack, chase, aggressive, buffed=None, b=None):
     spot = b.combo("To a spot", [lead_passive, query, walk, wait_spot], FollowUps=[root], **closed)
     # the chase ends when the path following says it reached the player (the tree's Move To succeeding), then the root's
     # wait, or the attack wait's beat first in the attack range
-    chase_on = b.combo("Chase", [lead, press], Conditions=[out_of_reach], **closed)
-    reach = b.combo("Reach", [lead_held, reach_wait], Conditions=[in_reach], ShieldExceptions=[PASSIVE], **closed)
+    chase_on = b.combo("Chase", [lead, press], Conditions=out_of_reach, **closed)
+    reach = b.combo("Reach", [lead_held, reach_wait], Conditions=in_reach, ShieldExceptions=[PASSIVE], **closed)
     # a chase that came within the chase range: the in-chase branch in the same pass, its first task the attack
-    enter_reach = b.combo("Within reach", [reach_wait], Conditions=[in_reach], ShieldExceptions=[PASSIVE], **closed)
+    enter_reach = b.combo("Within reach", [reach_wait], Conditions=in_reach, ShieldExceptions=[PASSIVE], **closed)
     root_held_combo = b.combo("Root wait, key still down", [root_held], bShielded=True, **closed)
-    pass_after_root = b.combo("Next pass, key still down", [lead_held, press], Conditions=[out_of_reach],
+    pass_after_root = b.combo("Next pass, key still down", [lead_held, press], Conditions=out_of_reach,
                               ShieldExceptions=[PASSIVE], **closed)
     after_chase = [enter_reach, beat_after_chase, root_after_chase]
     for each in (chase_on, pass_after_root):
@@ -202,13 +205,14 @@ def melee(attack, chase, aggressive, buffed=None, b=None):
                         bHoldSlot=True, HoldSlot=0, bTakesToken=True, bTakesOverAtOnce=True, bKeepsComboOnTakeOver=True,
                         bPauseRestarts=True)
     # the aggressive branch outside the attack range: inside the aggressive range, beyond 900, or behind the player
-    # with the token free or its own
+    # with the token free or its own; and inside the attack range with a wall between
     # The boss enraged (buffed) is never in these two: within its attack range everywhere, it attacks as it chases
     calm = _buff(False) if buffed is not None else {}
     behind = _trigger(MinRange=aggressive, MaxRange=TOO_FAR, MinAngleRelativeToTargetFacing=60.0,
                       MaxAngleRelativeToTargetFacing=180.0, bEitherSide=True, Token="HeldOrFree", **calm, **after)
     approach = b.tactic("Approach", aggressive_combos,
-                        Conditions=out_of_attack(MaxRange=aggressive, **after) + [_trigger(MinRange=TOO_FAR, **calm, **after), behind],
+                        Conditions=out_of_attack(MaxRange=aggressive, **after) + [_trigger(MinRange=TOO_FAR, **calm, **after), behind,
+                                                                                    _trigger(MaxRange=attack, **BLOCKED, **calm, **after)],
                         bTakesToken=True, bTakesOverAtOnce=True, bKeepsComboOnTakeOver=True, bPauseRestarts=True)
     # their order is the takeover's priority: Engage before Attack, so only Approach hands over to Attack at once
     b.tactics_in_order = [starting, passive, engage, attack_t, approach]
@@ -292,7 +296,7 @@ class _Boss2Moves(_Builder):
     def attacked():
         """The player starts an attack within the parry's reach."""
         attacking = dict(Owner="Target", Tag=dict(TagName=_Name("Ass.State.Attacking")), MinCount=1, MaxCount=-1)
-        return [_trigger(MaxRange=B2["parry"], Tags=[attacking])]
+        return [_trigger(MaxRange=B2["parry"], Tags=[attacking], **CLEAR)]
 
     def circle(self, speed, side, conditions=()):
         """Round the player for a second at the distance he's at, and a short stand between two rounds: also what he does
@@ -327,11 +331,12 @@ def boss2():
       combo and gets out never sees it; one who sees it coming and gets away may hit his recovery.
     One hit from above 75% to below 50% goes straight to the beast: its phase comes first in the list."""
     b = _Boss2Moves()
-    use, wait, chase, within, beyond = b.use, b.wait, b.chase, b.within, b.beyond
+    use, wait, chase, beyond = b.use, b.wait, b.chase, b.beyond
+    within = lambda reach: b.within(reach, **CLEAR)  # with a pillar between, he goes round the player
 
     # the hunter
     runner = b.combo("Shoot the runner", [use("Shot")],
-                     Conditions=[_trigger(MinRange=B2["runner"][0], MaxRange=B2["runner"][1], TargetMotion="Retreating")])
+                     Conditions=[_trigger(MinRange=B2["runner"][0], MaxRange=B2["runner"][1], TargetMotion="Retreating", **CLEAR)])
     string = b.combo("String", [use("Swipe"), use("Swipe"), use("Heavy", focus=False)], Conditions=within(B2["string"]), Weight=3.0,
                      FollowUps=[runner])
     steps = [b.combo(f"Step {side} and cut", [use(f"Step{side.capitalize()}"), use("Swipe")], Conditions=within(B2["step"]), Weight=2.0)
@@ -341,21 +346,21 @@ def boss2():
     walk_in = b.combo("Walk in", [b.command("MoveToRange", Magnitude=B2["string"] - 40.0, Duration=1.5, Speed=1.0, bFocusTarget=True)],
                       Conditions=beyond(B2["string"]), Weight=3.0)
     parry = b.combo("Shoot the attacker", [use("Shot")], Conditions=b.attacked(), bReaction=True, Cooldown=6.0)
-    shoot_and_close = b.combo("Shoot and close", [use("Shot"), chase(2.0)], Conditions=beyond(B2["string"]), Cooldown=8.0)
+    shoot_and_close = b.combo("Shoot and close", [use("Shot"), chase(2.0)], Conditions=beyond(B2["string"], **CLEAR), Cooldown=8.0)
     pressure = b.combo("Pressure", [chase(3.0)], Conditions=beyond(B2["string"]))
     ranged = b.tactic("Ranged", [shoot_and_close, pressure], Conditions=beyond(B2["ranged"]), Selection="InOrder")
-    close = b.tactic("Close", [string] + steps + [circle, walk_in, parry], Conditions=within(B2["close"]), FromTactics=[ranged],
+    close = b.tactic("Close", [string] + steps + [circle, walk_in, parry], Conditions=b.within(B2["close"]), FromTactics=[ranged],
                      Selection="Random")
     # his long reach: the same stance, its string two sweeps
     long_string = b.combo("Long string", [use("Sweep"), use("Sweep")], Conditions=within(B2["sweep"]), Weight=3.0, FollowUps=[runner])
-    close_long = b.tactic("Close (long)", [long_string] + steps + [circle, walk_in, parry], Conditions=within(B2["close"]),
+    close_long = b.tactic("Close (long)", [long_string] + steps + [circle, walk_in, parry], Conditions=b.within(B2["close"]),
                           FromTactics=[ranged], Selection="Random")
     # the beast
     claws = b.combo("Claws", [use("Claw"), use("Claw"), use("Claw"), wait(0.3)], Conditions=within(B2["claw"]), Weight=3.0,
                     OnInterrupted="Skip")
-    pounce = b.combo("Pounce", [use("Lunge")], Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1])], Weight=2.0)
+    pounce = b.combo("Pounce", [use("Lunge")], Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1], **CLEAR)], Weight=2.0)
     hunt = b.combo("Hunt the runner", [use("Lunge")],
-                   Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1], TargetMotion="Retreating")], bReaction=True,
+                   Conditions=[_trigger(MinRange=B2["lunge"][0], MaxRange=B2["lunge"][1], TargetMotion="Retreating", **CLEAR)], bReaction=True,
                    Cooldown=5.0)
     opening = b.combo("Heavy and recover", [use("Heavy", focus=False), wait(1.2, focus=False)], Conditions=within(B2["string"]),
                       Weight=1.0, bReactionsMayCut=False, OnInterrupted="Abandon")  # stunned out of it, he chooses again
@@ -390,7 +395,7 @@ def gunner():
     """His shot: an attack within the parry's reach and a straight retreat are answered with it, as he answers them, and a
     player who only waits is shot at too. After a shot of his own choosing he stands still; then he walks round, slowly."""
     b = _Boss2Moves()
-    sees = dict(LineOfSight="Clear")
+    sees = CLEAR
     parry = b.combo("Shoot the attacker", [b.use("Shot")], Conditions=b.attacked(), bReaction=True, Cooldown=4.0)
     runner = b.combo("Shoot the runner", [b.use("Shot")], bReaction=True, Cooldown=4.0,
                      Conditions=[_trigger(MinRange=B2["runner"][0], MaxRange=B2["runner"][1], TargetMotion="Retreating", **sees)])
@@ -407,9 +412,9 @@ def leaper():
     b = _Boss2Moves()
     near, far = B2["lunge"]
     hunt = b.combo("Hunt the runner", [b.use("Lunge"), b.wait(1.5)], bReaction=True, Cooldown=4.0,
-                   Conditions=[_trigger(MinRange=near, MaxRange=far, TargetMotion="Retreating")])
-    pounce = b.combo("Pounce", [b.use("Lunge"), b.wait(1.5)], Conditions=[_trigger(MinRange=near, MaxRange=far)], Cooldown=1.5)
-    rush = b.combo("Close in", [b.chase(1.0)], Conditions=b.beyond(far))
+                   Conditions=[_trigger(MinRange=near, MaxRange=far, TargetMotion="Retreating", **CLEAR)])
+    pounce = b.combo("Pounce", [b.use("Lunge"), b.wait(1.5)], Conditions=[_trigger(MinRange=near, MaxRange=far, **CLEAR)], Cooldown=1.5)
+    rush = b.combo("Close in", [b.chase(1.0)], Conditions=b.beyond(far) + b.within(far, **BLOCKED))
     # a spot about a leap away, in sight, somewhere on the floor round the player: a circle that wide often runs into a wall
     clear = b.combo("Get clear", [b.command("MoveToSpot", Duration=2.0, Speed=1.0, bFocusTarget=False, SpotBehind=0.0, SpotHalfExtent=400.0,
                                             SpotSpacing=100.0, SpotDistanceWeight=1.0, SpotSightScore=1.0, SpotScoreRatio=0.8)],
@@ -424,8 +429,8 @@ def breaker():
     open. One combo and away is safe; the fourth stun in a row brings the spin."""
     b = _Boss2Moves()
     escape = b.break_out(b.wait(1.0, focus=False))
-    string = b.combo("Swipes", [b.use("Swipe"), b.use("Swipe"), b.wait(1.2)], Conditions=b.within(B2["string"]))
-    walk_in = b.combo("Walk in", [b.chase(1.5)], Conditions=b.beyond(B2["string"]))
+    string = b.combo("Swipes", [b.use("Swipe"), b.use("Swipe"), b.wait(1.2)], Conditions=b.within(B2["string"], **CLEAR))
+    walk_in = b.combo("Walk in", [b.chase(1.5)], Conditions=b.beyond(B2["string"]) + b.within(B2["string"], **BLOCKED))
     b.phase("Breaker", [b.tactic("Breaker", [escape, string, walk_in], Selection="InOrder")])
     return b
 

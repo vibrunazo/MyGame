@@ -19,6 +19,7 @@
 #include "../Props/LearnItemDataAsset.h"
 #include "../Props/Pickup.h"
 #include "../UI/MyHealthBar.h"
+#include "AssCombatLibrary.h"
 #include "AssCombatComponent.h"
 #include "AssAbilitySystemComponent.h"
 #include "../Level/TileTemplate.h"
@@ -989,13 +990,13 @@ UNiagaraSystem* AMyCharacter::GetSlashEffect(EAssSlashKind Kind)
 
 bool AMyCharacter::Summon(const FAssSummon& /*Summon*/)
 {
-	// GA_Summon's graph, in its order: the spawners (WorldStatic) overlapping the box of this tile, the one farthest from
+	// GA_Summon's graph, in its order: the spawners (WorldDynamic) overlapping the box of this tile, the one farthest from
 	// the target strictly beyond 0 (so none with no target), then its SpawnActors (which counts the summon on its tile)
 	AFloorBuilder* Builder = URunSubsystem::GetFloorBuilder(this);
 	const FVector Center = Builder ? Builder->GetTileCenter(GetActorLocation()) : FVector::ZeroVector;
 	const FVector Extent = GetDefault<UTileTemplate>()->RoomSize / 2.f;
 	TArray<AActor*> Found;
-	UKismetSystemLibrary::BoxOverlapActors(this, Center, Extent, { UEngineTypes::ConvertToObjectType(ECC_WorldStatic) },
+	UKismetSystemLibrary::BoxOverlapActors(this, Center, Extent, { UEngineTypes::ConvertToObjectType(ECC_WorldDynamic) },
 		ASpawner::StaticClass(), {}, Found);
 	AActor* Target = GetTargetEnemy();
 	float BestDistance = 0.f;
@@ -1061,9 +1062,20 @@ FTransform AMyCharacter::GetProjectileSpawn(const FAssHit& Hit)
 	// one muzzle: every projectile leaves from the spawn arrow, whatever the hit's anchor
 	FTransform Muzzle = SpawnArrow->GetComponentTransform();
 	// hard against a wall the arrow is in it, or past a thin one: the shot leaves from his middle, on this side of it
-	const FCollisionQueryParams Params(SCENE_QUERY_STAT(ShotStart), false, this);
 	const FVector Middle(GetActorLocation().X, GetActorLocation().Y, Muzzle.GetLocation().Z);
-	if (GetWorld()->LineTraceTestByObjectType(Middle, Muzzle.GetLocation(), FCollisionObjectQueryParams(ECC_WorldStatic), Params)) Muzzle.SetLocation(Middle);
+	const auto Behind = [this](const FVector& From, const FVector& To)
+	{
+		FHitResult Wall;
+		return UAssCombatLibrary::FindWall(*GetWorld(), From, To, { this }, Wall);
+	};
+	bool bFromMiddle = Behind(Middle, Muzzle.GetLocation());
+	// at a corner his middle sees the target (all an enemy's pattern asks before it shoots) and the arrow, to its side, may not
+	if (const AActor* Target = GetTargetEnemy(); Target && !bFromMiddle)
+	{
+		const FVector At(Target->GetActorLocation().X, Target->GetActorLocation().Y, Middle.Z);
+		bFromMiddle = Behind(Muzzle.GetLocation(), At) && !Behind(Middle, At);
+	}
+	if (bFromMiddle) Muzzle.SetLocation(Middle);
 	return Muzzle;
 }
 

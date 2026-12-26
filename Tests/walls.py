@@ -1,4 +1,5 @@
-"""Shots and walls (MyGame#7): a shot ends at the first wall, box or pillar in its way. On seed 6032, at the wall between the
+"""Walls, shots and hits (MyGame#7, #25): a shot ends at the first wall, box or pillar in its way, no hit reaches through one, and an enemy
+who doesn't see the player attacks once he has walked round. On seed 6032, at the wall between the
 start room and the closed room beside it (40 cm thick, its middle at x = 700). Every enemy is a fresh one, frozen; each shot
 is started by hand.
 
@@ -11,6 +12,11 @@ is started by hand.
   platform      but it clears the edge of one 1 m high, and hits who stands on it
   door_shut     nothing gets through the boss's locked door either way (the player outside)
   door_open     and once it is open, the same shots hit
+  punches       the player's punch, an enemy's, the kicker's kick and the breaker's swipe hit in the open, and nobody pressed to the
+                wall's other side
+  walks_round   every kind of enemy, his AI on, 70 cm from the player with the wall between: he starts no move from behind it, comes
+                round through the door and hits him from his own side
+  spawners      the box an enemy spawned from is no wall, to a hit or to sight
 """
 import json
 
@@ -19,6 +25,7 @@ import knockdown as kd
 from mygame import game_time, objects, start_run, tool, wait_game
 
 WALL, Y = 700.0, 1500.0
+ROUND_Y, DOOR_Y, DOOR = 1700.0, 2000.0, 100.0  # near the door in it, the door's middle, and half its opening
 TOUCHING = 57.0  # from the wall's middle: its 20 cm and the 36 of a body, and one more
 FIREBALL = "/Game/Blueprints/Items/DA_LearnFireball"
 SHOT = "/Script/MyGame.MyProjectile"
@@ -27,11 +34,16 @@ SHOOTERS = {"wizard": (f"{kd.CHARS}/EWizard/BP_EnemyWizard", f"{kd.CHARS}/EWizar
 BOX = ("Tile01-08", 500.0, 600.0)  # the middle of its left side in the room, 2 m high
 
 
+def facing(at, target):
+    """(the axis they stand along, the yaw from one to the other)"""
+    axis = 0 if abs(target[0] - at[0]) > abs(target[1] - at[1]) else 1
+    return axis, (0.0 if axis == 0 else 90.0) + (0.0 if target[axis] > at[axis] else 180.0)
+
+
 def shot(who, at, target, seconds=2.4):
     """The shot of `who` (the player or a SHOOTERS key) standing at `at` toward `target`, where the one shot at stands: the
     health it took, and where along the way it was first and last seen (None: it was over within two frames, or never was)."""
-    axis = 0 if abs(target[0] - at[0]) > abs(target[1] - at[1]) else 1
-    yaw = (0.0 if axis == 0 else 90.0) + (0.0 if target[axis] > at[axis] else 180.0)
+    axis, yaw = facing(at, target)
     # far off first: nobody is spawned where he still stands
     kd.setup()
     enemy = kd.spawn(kd.PUNCHER[0], *target, yaw + 180.0) if who == "player" else kd.spawn(SHOOTERS[who][0], *at, yaw)
@@ -57,15 +69,53 @@ def shot(who, at, target, seconds=2.4):
     return dict(lost=lost, seen=[round(min(way)), round(max(way))] if way else None)
 
 
+# who hits, with what, from how far between the two middles
+BLOWS = {"player": None, "enemy": kd.PUNCHER, "kicker": kd.KICKER, "breaker": (f"{kd.CHARS}/EBreaker/BP_EnemyBreaker", f"{kd.CHARS}/Boss2/AT_Boss2_Swipe")}
+KINDS = ("EMelee1/BP_Enemy1", "EMelee2/BP_Enemy2", "EMelee3/BP_Enemy3", "EKicker/BP_EnemyKicker", "EWizard/BP_EnemyWizard", "EGunner/BP_EnemyGunner",
+         "ELeaper/BP_EnemyLeaper", "EBreaker/BP_EnemyBreaker")
+
+
+def blow(who, at, target):
+    """The health a melee move of `who` takes from the one at `target`."""
+    kd.setup()
+    yaw = facing(at, target)[1]
+    enemy = kd.spawn((BLOWS[who] or kd.PUNCHER)[0], *(target if who == "player" else at), yaw + (180.0 if who == "player" else 0.0))
+    kd.setup(at if who == "player" else target, yaw + (0.0 if who == "player" else 180.0))
+    player, him = kd.play(kd.tap("Punch", 0.0) if who == "player" else kd.use(0.0, enemy, BLOWS[who][1]), 1.2, enemy)
+    tool("destroy_actor", actor_path=enemy)
+    return (him if who == "player" else player).lost()
+
+
+def walks_round(kind, side=1):
+    """Behind the wall from the player, his AI on: whether he hits the player, from the player's own side, after how long, and the moves
+    he made while behind it."""
+    here, there = (WALL + side * 70.0, ROUND_Y), (WALL - side * 70.0, ROUND_Y)
+    kd.setup(here, 180.0 if side > 0 else 0.0)
+    enemy = kd.spawn(f"{kd.CHARS}/{kind}", *there, 0.0 if side > 0 else 180.0)
+    tool("set_ai_enabled", actor_path=enemy, enabled=True, show_player=False)
+    tool("ai_target", actor_path=enemy, set_player=True)
+    behind, before, end = set(), None, game_time() + 8.0
+    while game_time() < end:
+        wait_game(0.1)
+        him, health = tool("character_state", actor_path=enemy), tool("character_state", actor_path=kd.PLAYER[0])["health"]
+        if (him["location"][0] - WALL) * side < 0 and abs(him["location"][1] - DOOR_Y) > DOOR and him["montage"]:
+            behind.add(him["montage"])
+        if before is not None and health < before:
+            break
+        before = health
+    tool("destroy_actor", actor_path=enemy)
+    return dict(hit=health < before, own_side=(him["location"][0] - WALL) * side > 0 or abs(him["location"][1] - DOOR_Y) < DOOR, after=round(game_time() - end + 8.0, 1), behind=sorted(behind))
+
+
 def through_the_door(level):
-    """The boss's door, from 2 m outside it to 2 m inside: (outside, inside)."""
+    """The boss's door: the spots 2 m outside it and inside, then the two hard against it."""
     sx, sy = level["tile_size"]
     door = next(d["at"] for d in level["doors"] if d["locked"])
     boss = next(t["coord"] for t in level["tiles"] if "Boss" in t["map"])
     axis = 0 if abs(door[0] / sx % 1 - 0.5) < 0.1 else 1  # it stands on the edge between two tiles
     way = 1 if boss[axis] * level["tile_size"][axis] > door[axis] else -1
     spot = lambda off: tuple(v + (off * way if i == axis else 0.0) for i, v in enumerate(door))
-    return spot(-200.0), spot(200.0)
+    return spot(-200.0), spot(200.0), spot(-TOUCHING), spot(TOUCHING)
 
 
 def behind_a_box(level):
@@ -98,6 +148,8 @@ def suite(ctx):
         if c["team"] != 0:
             tool("kill_character", actor_path=c["path"])
     tool("learn_item_abilities", item_asset_path=FIREBALL)
+    boxes = tool("wall_components", class_path="/Script/MyGame.Spawner")
+    check("spawners", boxes["actors"] and not boxes["walls"], boxes)
     who = ["player", *SHOOTERS]
     here = lambda away: (WALL - away, Y)
     there = lambda away: (WALL + away, Y)
@@ -110,18 +162,26 @@ def suite(ctx):
     # as far as the wall's near side from where he stands, for those in the air long enough to be seen
     past = {k: s["seen"] for k, s in seen.items() if s["seen"] and s["seen"][1] > float(k.split()[2]) - 20.0}
     check("gone", not past and all(seen[f"{w} from 300 at 57"]["seen"] for w in who), dict(past=past, seen={k: s["seen"] for k, s in seen.items()}))
+    seen = {w: dict(open=blow(w, here(TOUCHING + 100.0), here(TOUCHING)), wall=blow(w, here(TOUCHING), there(TOUCHING))) for w in BLOWS}
+    check("punches", all(s["open"] > 0 and s["wall"] == 0 for s in seen.values()), seen)
+    seen = {k.split("_")[-1]: walks_round(k) for k in KINDS}
+    # the shooters from the other side too: there the wizard first sees the player past the door's corner by a hair
+    seen.update({k.split("_")[-1] + " back": walks_round(k, -1) for k in KINDS if "Wizard" in k or "Gunner" in k})
+    check("walks_round", all(s["hit"] and s["own_side"] and not s["behind"] for s in seen.values()), seen)
     near, far, high = behind_a_box(level)
     seen = {w: shot(w, near, far) for w in who}
     check("box", 195 <= high <= 205 and all(s["seen"] and not s["lost"] for s in seen.values()), dict(near=near, far=far, high=high, **seen))
     seen = {w: shot(w, (50.0, -800.0), (250.0, -800.0)) for w in who}
     check("platform", all(s["lost"] > 0 for s in seen.values()), seen)
-    outside, inside = through_the_door(level)
-    both = lambda: {w: shot(w, *((outside, inside) if w == "player" else (inside, outside))) for w in who}
-    seen = both()
-    check("door_shut", not any(s["lost"] for s in seen.values()), dict(outside=outside, inside=inside, **seen))
+    outside, inside, before, past = through_the_door(level)
+    # the player always outside, the kicker left out: he would send him into the pits there
+    both = lambda: ({w: shot(w, *((outside, inside) if w == "player" else (inside, outside))) for w in who},
+                    {w: blow(w, *((before, past) if w == "player" else (past, before))) for w in BLOWS if w != "kicker"})
+    seen, blows = both()
+    check("door_shut", not any(s["lost"] for s in seen.values()) and not any(blows.values()), dict(outside=outside, inside=inside, blows=blows, **seen))
     tool("add_fact", tag="fact.bosskey", count=1)
     wait_game(0.5)
-    seen = both()
-    check("door_open", all(s["lost"] > 0 for s in seen.values()), dict(doors=[d for d in tool("level_state")["doors"] if not d["open"]], **seen))
+    seen, blows = both()
+    check("door_open", all(s["lost"] > 0 for s in seen.values()) and all(blows.values()), dict(blows=blows, doors=[d for d in tool("level_state")["doors"] if not d["open"]], **seen))
     (ctx.out / "walls.json").write_text(json.dumps(record, indent=1))
     return {"ok": not problems, "checks": checks, "problems": problems, "files": {}}

@@ -22,7 +22,8 @@ ASpawner::ASpawner()
 	RootComponent = BoxComp;
 	BBComp->SetupAttachment(RootComponent);
 
-	BoxComp->SetCollisionObjectType(ECollisionChannel::ECC_WorldStatic);
+	// no WorldStatic: that is a wall, to a hit and to an enemy's sight. A boss's summon looks for it (AMyCharacter::Summon)
+	BoxComp->SetCollisionObjectType(ECollisionChannel::ECC_WorldDynamic);
 
 }
 
