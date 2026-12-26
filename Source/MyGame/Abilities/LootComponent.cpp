@@ -7,6 +7,7 @@
 #include "../Props/LearnItemDataAsset.h"
 #include "../Props/Pickup.h"
 
+#include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Abilities/GameplayAbility.h"
 
@@ -90,12 +91,16 @@ UItemDataAsset* ULootComponent::GetRandomItem()
 	TArray<FLootDrop> FilteredLootTable = TArray<FLootDrop>();
 	TArray<FLootDrop> FilteredLootTableNewSpell = TArray<FLootDrop>();
 	TArray<FLootDrop> FilteredLootTableNotMaxed = TArray<FLootDrop>();
+	// an item whose last copies already lie somewhere for the player to pick up isn't dropped again, as if he had them;
+	// unless there is nothing else to give
+	TArray<FLootDrop> Table = LootTable.FilterByPredicate([this](const FLootDrop& Drop) { return !Drop.Item || !IsRestLying(*Drop.Item); });
+	if (Table.Num() == 0) Table = LootTable;
 	// gets items I am already maxed on
 	TArray<FString> ItemsToFilter = GI->GetItemsICannotGetMoreOf();
 	// get abilities I already have a slot for
 	auto MyAbilities = GI->GetPlayerAbiliies();
 	// loop through all Items that I could potentially drop
-	for (auto&& Item : LootTable)
+	for (auto&& Item : Table)
 	{
 		if (!Item.Item) continue;
 		// filter out the items I'm maxed on
@@ -135,8 +140,23 @@ UItemDataAsset* ULootComponent::GetRandomItem()
 	// else, if neither the full filtered loot table or the new spell filter have anything, but there are still items that I don't have, drop one of those even if it doesn't pass all tests, at least gets a new item
 	else if (FilteredLootTableNotMaxed.Num() > 0) result = PickWeighted(FilteredLootTableNotMaxed, GI->RandomStream);
 	// else, if all filtered lists are empty, return an item I already have anyway
-	else result = PickWeighted(LootTable, GI->RandomStream);
+	else result = PickWeighted(Table, GI->RandomStream);
 	return result;
+}
+
+bool ULootComponent::IsRestLying(const UItemDataAsset& Item) const
+{
+	const UMyGameInstance* GI = Cast<UMyGameInstance>(UGameplayStatics::GetGameInstance(this));
+	// a consumable is used as it's picked up: its limit says nothing
+	if (!GI || Item.bIsConsumable || Item.MaxStacks == 0) return false;
+	int32 Lying = 0;
+	for (TActorIterator<APickup> It(GetWorld()); It; ++It)
+	{
+		// not the book someone placed in the start room, or no table would ever teach that move; nor the pickup asking
+		if (*It != GetOwner() && It->ItemData == &Item && It->IsLoot()) ++Lying;
+	}
+	const int32 Has = GI->Inventory.FilterByPredicate([&Item](const UItemDataAsset* Each) { return Each == &Item; }).Num();
+	return Lying > 0 && Has + Lying >= Item.MaxStacks;
 }
 
 /// <summary>

@@ -15,6 +15,8 @@ Checks (each prints PASS/FAIL, the JSON keeps the states seen):
   Ass Plan.md, Step 0c item 8 (what Step 4 moves):
   summon_doored a boss's summon inside a doored room: the summoned enemies join the room, so its doors stay locked
                 when the room's own enemies die and open when the summons die too
+  reward_once   while a closed room's reward lies there, its table doesn't give the same book again; once it is gone, it
+                does (MyGame#22)
   hud_icons_all every HUD button's icon, the learned book's move included, the same on floor 2 as on floor 1
   carried_works the book's move, carried to floor 2, starts from its button there
   boss_chase_resumes  the boss's chase, its move stopped from outside its mover, moves again within a second
@@ -35,6 +37,7 @@ import mygame
 from mygame import floor_z, objects, tool, wait_game, wait_loaded, wait_until
 
 BOSS = "/Game/Blueprints/Chars/Boss1/BP_Boss1.BP_Boss1_C"
+PICKUP, TILE_MASTER = "/Script/MyGame.Pickup", "/Script/MyGame.TileMaster"
 SUMMON = "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSummon1"
 BOSS2 = "/Game/Blueprints/Chars/Boss2/BP_Boss2.BP_Boss2_C"
 SELF_BUFF = "/Game/Blueprints/Chars/Boss1/AT_Boss1_BossSelfDebuff"
@@ -98,6 +101,8 @@ def summon_doored(state):
         tool("set_player_attribute", attribute=a, value=v)
     tool("teleport_player", x=cx, y=cy, z=z)
     wait_game(1.0)
+    lying = lambda: sorted(p["item"] for p in tool("pickups"))
+    placed, lay_before = set(tool("actors_of_class", class_path=PICKUP)), lying()
     in_room = lambda: [c for c in tool("list_characters") if c["team"] == 1 and c.get("health", 0) > 0 and room_of(c["location"], size) == room]
     own = [c["path"] for c in in_room()]
     locked = all(not d["open"] for d in tool("level_state")["doors"])
@@ -119,6 +124,14 @@ def summon_doored(state):
     wait_game(2.0)
     opened = all(d["open"] or d["locked"] for d in tool("level_state")["doors"])  # the boss's waits for its key
     tool("destroy_actor", actor_path=boss)  # a boss spawned in no room
+    # the room's reward lies there now
+    reward = [i for i in set(lying()) if i.startswith("DA_Learn") and lying().count(i) > lay_before.count(i)]
+    table = next(m for m in tool("actors_of_class", class_path=TILE_MASTER) if tool("roll_loot", actor_path=m, rolls=1)["table"])
+    given = lambda: tool("roll_loot", actor_path=table, rolls=40)["counts"]
+    while_there = given()
+    for path in set(tool("actors_of_class", class_path=PICKUP)) - placed:
+        tool("destroy_actor", actor_path=path)
+    results["reward"] = {"reward": reward, "while_there": while_there, "once_gone": given()}
     return {"room": room, "own": len(own), "summoned": len(summons), "locked_on_entry": locked,
             "held_by_summons": held, "open_after_summons": opened}
 
@@ -265,6 +278,8 @@ def run_all():
     results["summon"] = summon
     check("summon_doored", summon["room"] and summon["summoned"] > 0 and summon["locked_on_entry"] and summon["held_by_summons"]
           and summon["open_after_summons"], summon)
+    once = results["reward"]
+    check("reward_once", len(once["reward"]) == 1 and once["reward"][0] not in once["while_there"] and once["reward"][0] in once["once_gone"], once)
     # before the enraged check below: enraged, the punches' own steps carry it out of both places with no path at all
     stranded = boss_stranded(floor1)
     results["stranded"] = stranded

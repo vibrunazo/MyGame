@@ -40,6 +40,8 @@ public:
 private:
 	bool DoAnyAbilitySlotOverlap(const TArray<FAssAbilityGrant>& FirstList, const TArray<FAssAbilityGrant>& SecondList);
 	uint8 DoAnyAbilityOverlap(const TArray<FAssAbilityGrant>& FirstList, const TArray<FAssAbilityGrant>& SecondList);
+	// Whether what loot tables have left lying in the world, with what the player has, is all he can have of an item
+	bool IsRestLying(const class UItemDataAsset& Item) const;
 	static class UItemDataAsset* PickWeighted(const TArray<FLootDrop>& Candidates, FRandomStream& Stream);
 
 protected:

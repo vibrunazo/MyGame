@@ -29,6 +29,8 @@ public:
 	void ApplyItemData();
 	void UpdateFromItemData(class UItemDataAsset* NewItemData);
 	void SetItemData(class UItemDataAsset* NewItemData);
+	// Whether a loot table gave its item (dropped, or a treasure), and not whoever placed it in the tile's map
+	bool IsLoot() const { return bUseRandomPool || !bNetStartup; }
 	class APickupMeshActor* GetPickupMeshActor();
 	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent, Category = "Item Pickup")
 	class APickupMeshActor* BP_GetChildActorRef();
