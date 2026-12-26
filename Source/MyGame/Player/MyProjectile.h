@@ -15,6 +15,9 @@ public:
 	// Sets default values for this pawn's properties
 	AMyProjectile();
 
+	// What a wall stops: a small core, so a shot from the floor still clears a platform 1 m high and hits who stands on it
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Projectile)
+	class USphereComponent* Core;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Projectile)
 	class UStaticMeshComponent* Mesh;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = Projectile)
@@ -23,6 +26,9 @@ public:
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	// A shot ends at the first wall, box or pillar in its way. Whom it hits is its hit box's business
+	UFUNCTION()
+	void OnBlocked(const FHitResult& Wall);
 
 public:	
 	// Called every frame

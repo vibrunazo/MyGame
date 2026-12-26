@@ -2,8 +2,12 @@
 
 
 #include "MyProjectile.h"
+#include "AssCombatLibrary.h"
+#include "Components/SphereComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/World.h"
 #include "GameFramework/ProjectileMovementComponent.h"
+#include "TimerManager.h"
 
 // Sets default values
 AMyProjectile::AMyProjectile()
@@ -11,8 +15,18 @@ AMyProjectile::AMyProjectile()
  	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+	// The movement sweeps it against the level's static geometry and nothing else, so the shot stops at a wall. It is no
+	// WorldStatic itself, or the enemies' sight and every search for a floor would take a shot for a wall
+	Core = CreateDefaultSubobject<USphereComponent>(TEXT("Core"));
+	RootComponent = Core;
+	Core->InitSphereRadius(4.0f);
+	Core->SetCollisionObjectType(ECollisionChannel::ECC_WorldDynamic);
+	Core->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
+	Core->SetCollisionResponseToChannel(ECollisionChannel::ECC_WorldStatic, ECollisionResponse::ECR_Block);
+	Core->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	Core->SetGenerateOverlapEvents(false);
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh"));
-	RootComponent = Mesh;
+	Mesh->SetupAttachment(Core);
 	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Mesh->SetCollisionObjectType(ECollisionChannel::ECC_WorldDynamic);
 	Mesh->SetGenerateOverlapEvents(false);
@@ -28,7 +42,14 @@ AMyProjectile::AMyProjectile()
 void AMyProjectile::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
+	MovementComp->OnProjectileStop.AddDynamic(this, &AMyProjectile::OnBlocked);
+}
+
+void AMyProjectile::OnBlocked(const FHitResult& Wall)
+{
+	// on the next tick: its hit box goes over the last stretch, up to the wall, after this move
+	GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this]() { UAssCombatLibrary::BurstProjectile(this); }));
 }
 
 // Called every frame

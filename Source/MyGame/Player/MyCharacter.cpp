@@ -1059,7 +1059,12 @@ UMyCombatAttributes* AMyCharacter::GetAttributes()
 FTransform AMyCharacter::GetProjectileSpawn(const FAssHit& Hit)
 {
 	// one muzzle: every projectile leaves from the spawn arrow, whatever the hit's anchor
-	return SpawnArrow->GetComponentTransform();
+	FTransform Muzzle = SpawnArrow->GetComponentTransform();
+	// hard against a wall the arrow is in it, or past a thin one: the shot leaves from his middle, on this side of it
+	const FCollisionQueryParams Params(SCENE_QUERY_STAT(ShotStart), false, this);
+	const FVector Middle(GetActorLocation().X, GetActorLocation().Y, Muzzle.GetLocation().Z);
+	if (GetWorld()->LineTraceTestByObjectType(Middle, Muzzle.GetLocation(), FCollisionObjectQueryParams(ECC_WorldStatic), Params)) Muzzle.SetLocation(Middle);
+	return Muzzle;
 }
 
 void AMyCharacter::PlayHitCameraShake(float Strength)

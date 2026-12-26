@@ -55,6 +55,11 @@ kind = "pie"
 run = "Tests/auto_target.py:suite"  # whom the player's moves go at, and the touch controls' one button for jump and dash
 
 [[suite]]
+name = "walls"
+kind = "pie"
+run = "Tests/walls.py:suite"        # shots end at walls and tall boxes
+
+[[suite]]
 name = "camera"
 kind = "pie"
 run = "Tests/camera_regression.py:suite"
