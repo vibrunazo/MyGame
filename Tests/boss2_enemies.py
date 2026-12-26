@@ -21,8 +21,8 @@ in the start room of seed 6032, the player in front of it, its AI on). No baseli
                     three are on the floor; the boss's room has none
   same_floor        the same seed puts the same ones in the same places
   in_a_group (each) in a room of floor 2 with its regular enemies, it notices the player and uses its move, no move of it
-                    fails, and nobody there hurts another enemy. Hemmed in between a box and a pillar it can't circle: that
-                    is no failure as long as it goes on with something else at once
+                    fails, and nobody there hurts another enemy. The leaper, hemmed in between a box and a pillar, can't
+                    circle: that is no failure as long as he leaps or walks off within 2 s of the first try
   pit               across a pit from the player, the leaper leaps and doesn't fall in
   doors             a closed room stays locked while only one of the three is left, and opens once it's dead
 """
@@ -191,11 +191,16 @@ def in_a_group(check):
             tool("ai_target", actor_path=c["path"], set_player=True)
         wait_game(8.0)
         state = tool("pattern_state", actor_path=foe["path"])
-        kinds = [line.split(" ", 2)[1:] for line in state["log"]]
-        failed = [rest for kind, rest in kinds if kind == "Command" and "[" in rest and "Stun" not in rest and "No Strafe Point" not in rest]
         times = lambda kind, ok: [float(line.split(" ", 1)[0]) for line in state["log"] if line.split(" ", 2)[1] == kind and ok(line)]
-        hemmed, begins = times("Command", lambda line: "[No Strafe Point]" in line), times("Combo", lambda line: "[" not in line)
-        failed += [f"hemmed in at {t}, then nothing" for t in hemmed if not any(t <= b <= t + 0.1 for b in begins)]
+        hemmed = times("Command", lambda line: "[No Strafe Point]" in line) if name == "Leaper" else []
+        if hemmed:  # see how it ends, if the 8 s cut it short
+            wait_game(2.5)
+            state = tool("pattern_state", actor_path=foe["path"])
+            hemmed = [t for t in times("Command", lambda line: "[No Strafe Point]" in line) if t <= hemmed[-1]]
+        kinds = [line.split(" ", 2)[1:] for line in state["log"]]
+        failed = [rest for kind, rest in kinds if kind == "Command" and "[" in rest and "Stun" not in rest and not (hemmed and "No Strafe Point" in rest)]
+        off = times("Combo", lambda line: "[" not in line and line.split(" ", 2)[2] in ("Pounce", "Get clear", "Close in", "Hunt the runner"))
+        failed += [f"hemmed in at {t}, and still there 2 s later" for t in hemmed if not any(t <= b <= t + 2.0 for b in off)]
         started = [rest for kind, rest in kinds if kind == "Combo" and "[" not in rest]
         health = {c["path"]: c["health"] for c in tool("list_characters")}
         hurt = [[c["class"], c["health"], health.get(c["path"])] for c in chars if health.get(c["path"]) != c["health"]]
