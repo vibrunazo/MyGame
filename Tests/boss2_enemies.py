@@ -175,6 +175,10 @@ def beside(foe, at, gap):
     raise RuntimeError(f"no floor to stand on near {foe['class']} at {foe['location']}")
 
 
+# what each who goes round the player does next where he finds no way round, hemmed in
+ON = {"Gunner": ("Shoot", "Circle", "Find the player", "Shoot the attacker", "Shoot the runner"), "Leaper": ("Pounce", "Get clear", "Close in", "Hunt the runner")}
+
+
 def in_a_group(check):
     """Each in a room it shares with regular enemies, all of them on the player, who does nothing."""
     for name in MOVE:
@@ -192,14 +196,14 @@ def in_a_group(check):
         wait_game(8.0)
         state = tool("pattern_state", actor_path=foe["path"])
         times = lambda kind, ok: [float(line.split(" ", 1)[0]) for line in state["log"] if line.split(" ", 2)[1] == kind and ok(line)]
-        hemmed = times("Command", lambda line: "[No Strafe Point]" in line) if name == "Leaper" else []
+        hemmed = times("Command", lambda line: "[No Strafe Point]" in line) if name in ON else []
         if hemmed:  # see how it ends, if the 8 s cut it short
             wait_game(2.5)
             state = tool("pattern_state", actor_path=foe["path"])
             hemmed = [t for t in times("Command", lambda line: "[No Strafe Point]" in line) if t <= hemmed[-1]]
         kinds = [line.split(" ", 2)[1:] for line in state["log"]]
         failed = [rest for kind, rest in kinds if kind == "Command" and "[" in rest and "Stun" not in rest and not (hemmed and "No Strafe Point" in rest)]
-        off = times("Combo", lambda line: "[" not in line and line.split(" ", 2)[2] in ("Pounce", "Get clear", "Close in", "Hunt the runner"))
+        off = times("Combo", lambda line: "[" not in line and line.split(" ", 2)[2] in ON.get(name, ()))
         failed += [f"hemmed in at {t}, and still there 2 s later" for t in hemmed if not any(t <= b <= t + 2.0 for b in off)]
         started = [rest for kind, rest in kinds if kind == "Combo" and "[" not in rest]
         health = {c["path"]: c["health"] for c in tool("list_characters")}

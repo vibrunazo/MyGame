@@ -20,7 +20,8 @@ for in the tree (Ass Docs/Step6.md section 2, Briefs/mygame-step7.md and its dec
   (Keeps combo on takeover), as the tree's runs beside its attack task.
 - A pause restarts every tactic: the tree aborts its branch when control is lost and runs it again after.
 - What the tree had not (MyGame#25): attacks need a clear line to the target. In range but with a wall or a box
-  between, the enemy approaches, on the chase's path round it. The boss enraged punches on all the same.
+  between, the enemy approaches, on the chase's path round it. The boss doesn't look: it chases as it punches anyway, and
+  letting go of its attack because of the pillar it was thrown onto would keep it up there until its swing is over (#50).
 - Root waits are 0.5 s and two frames: the next pass's SetRange and its branch's first frame.
 """
 import unreal
@@ -127,9 +128,10 @@ def melee(attack, chase, aggressive, buffed=None, b=None):
     b = b or _Builder()
     # the attack range: one condition, or one with the buff and one without
     ranges = [(attack, None)] if buffed is None else [(attack, False), (buffed, True)]
+    sees, hidden = (CLEAR, lambda **values: [_trigger(**BLOCKED, **values)]) if buffed is None else ({}, lambda **values: [])
 
     def in_attack(**more):
-        return [_trigger(MaxRange=r, **_buff(on), **({} if on else CLEAR), **more) for r, on in ranges]
+        return [_trigger(MaxRange=r, **_buff(on), **sees, **more) for r, on in ranges]
 
     def out_of_attack(**more):
         return [_trigger(MinRange=r, **_buff(on), **more) for r, on in ranges]
@@ -157,7 +159,7 @@ def melee(attack, chase, aggressive, buffed=None, b=None):
     lead = b.command("Wait", Duration=LEAD, bFocusTarget=False)
     start = b.command("Wait", Duration=START, bFocusTarget=False)
 
-    in_reach, out_of_reach = [_trigger(MaxRange=chase, **CLEAR)], [_trigger(MinRange=chase), _trigger(MaxRange=chase, **BLOCKED)]
+    in_reach, out_of_reach = [_trigger(MaxRange=chase, **sees)], [_trigger(MinRange=chase)] + hidden(MaxRange=chase)
     # Each pass of a branch: the tree's tasks before its move, a frame each, then the move
     closed = dict(bReactionsMayCut=False)
     root = b.combo("Root wait", [root_passive], bShielded=True, **closed)
@@ -211,8 +213,8 @@ def melee(attack, chase, aggressive, buffed=None, b=None):
     behind = _trigger(MinRange=aggressive, MaxRange=TOO_FAR, MinAngleRelativeToTargetFacing=60.0,
                       MaxAngleRelativeToTargetFacing=180.0, bEitherSide=True, Token="HeldOrFree", **calm, **after)
     approach = b.tactic("Approach", aggressive_combos,
-                        Conditions=out_of_attack(MaxRange=aggressive, **after) + [_trigger(MinRange=TOO_FAR, **calm, **after), behind,
-                                                                                    _trigger(MaxRange=attack, **BLOCKED, **calm, **after)],
+                        Conditions=out_of_attack(MaxRange=aggressive, **after) + [_trigger(MinRange=TOO_FAR, **calm, **after), behind]
+                        + hidden(MaxRange=attack, **after),
                         bTakesToken=True, bTakesOverAtOnce=True, bKeepsComboOnTakeOver=True, bPauseRestarts=True)
     # their order is the takeover's priority: Engage before Attack, so only Approach hands over to Attack at once
     b.tactics_in_order = [starting, passive, engage, attack_t, approach]

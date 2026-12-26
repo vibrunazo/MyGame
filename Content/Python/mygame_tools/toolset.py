@@ -1683,6 +1683,25 @@ class MyGameTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
+    def wall_between(one: str, other: str) -> str:
+        """Whether a wall stands between two PIE characters, by the line between their middles that a pattern's sight uses.
+
+        Args:
+            one: Full path of a character in the PIE world.
+            other: Full path of the other.
+
+        Returns:
+            JSON {"wall": bool, "actor": what stands there, or None}.
+        """
+        a, b = _char(one), _char(other)
+        hit = unreal.SystemLibrary.line_trace_single_for_objects(
+            _pie_world(), b.get_actor_location(), a.get_actor_location(), [unreal.ObjectTypeQuery.OBJECT_TYPE_QUERY1], False, [a, b],
+            unreal.DrawDebugTrace.NONE, True)
+        met = hit.to_tuple() if hit else None
+        return json.dumps({"wall": bool(met and met[0]), "actor": met[9].get_name() if met and met[9] else None})
+
+    @toolset_registry.tool_call
+    @staticmethod
     def wall_components(class_path: str) -> str:
         """The components of a class's PIE actors that hits and sight take for a wall: WorldStatic ones that answer queries,
         whatever they block (Ass Docs/Walls.md).
