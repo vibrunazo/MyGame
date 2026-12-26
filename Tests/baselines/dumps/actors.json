@@ -6386,6 +6386,556 @@
    "bUseControllerRotationYaw": false,
    "baseEyeHeight": 64,
    "contentBundleGuid": "00000000-0000-0000-0000-000000000000",
+   "core": {
+    "areaClassOverride": null,
+    "assetUserData": [],
+    "assetUserDataEditorOnly": [],
+    "bAbsoluteLocation": false,
+    "bAbsoluteRotation": false,
+    "bAbsoluteScale": false,
+    "bAffectDistanceFieldLighting": true,
+    "bAffectDynamicIndirectLighting": true,
+    "bAffectIndirectLightingWhileHidden": false,
+    "bAllowCullDistanceVolume": true,
+    "bAlwaysCreatePhysicsState": false,
+    "bApplyImpulseOnDamage": true,
+    "bAutoActivate": false,
+    "bCanEverAffectNavigation": true,
+    "bCastCinematicShadow": false,
+    "bCastContactShadow": true,
+    "bCastDynamicShadow": false,
+    "bCastFarShadow": false,
+    "bCastHiddenShadow": false,
+    "bCastInsetShadow": false,
+    "bCastShadowAsTwoSided": false,
+    "bCastStaticShadow": true,
+    "bCastVolumetricTranslucentShadow": false,
+    "bConsiderForActorPlacementWhenHidden": false,
+    "bDynamicObstacle": false,
+    "bEditableWhenInherited": true,
+    "bEmissiveLightSource": false,
+    "bEnableAutoLODGeneration": true,
+    "bExcludeFromLightAttachmentGroup": true,
+    "bFillCollisionUnderneathForNavmesh": false,
+    "bForceMipStreaming": false,
+    "bGenerateOverlapEvents": false,
+    "bHasPerInstanceHitProxies": false,
+    "bHiddenInGame": true,
+    "bHiddenInSceneCapture": false,
+    "bHoldout": false,
+    "bIgnoreRadialForce": false,
+    "bIgnoreRadialImpulse": false,
+    "bIsEditorOnly": false,
+    "bLightAttachmentsAsGroup": false,
+    "bMultiBodyOverlap": false,
+    "bNeverDistanceCull": false,
+    "bOnlyOwnerSee": false,
+    "bOwnerNoSee": false,
+    "bRasterizeAsFilledConvexVolume": false,
+    "bRayTracingFarField": false,
+    "bReceiveMobileCSMShadows": true,
+    "bReceivesDecals": true,
+    "bRenderCustomDepth": false,
+    "bRenderInDepthPass": true,
+    "bRenderInMainPass": true,
+    "bReplicatePhysicsToAutonomousProxy": true,
+    "bReplicateUsingRegisteredSubObjectList": false,
+    "bReplicates": false,
+    "bReturnMaterialOnMove": false,
+    "bSelfShadowOnly": false,
+    "bShouldUpdatePhysicsVolume": false,
+    "bSingleSampleShadowFromStationaryLights": false,
+    "bStaticWhenNotMoveable": true,
+    "bTraceComplexOnMove": false,
+    "bTreatAsBackgroundForOcclusion": false,
+    "bUseAsOccluder": false,
+    "bUseAttachParentBound": false,
+    "bUseSystemDefaultObstacleAreaClass": true,
+    "bVisible": true,
+    "bVisibleInRayTracing": true,
+    "bVisibleInRealTimeSkyCaptures": true,
+    "bVisibleInReflectionCaptures": true,
+    "bVisibleInReflections": true,
+    "bVisibleInSceneCaptureOnly": false,
+    "bodyInstance": {
+     "angularDamping": 0,
+     "bAllowPartialIslandSleep": true,
+     "bAutoWeld": true,
+     "bEnableGravity": true,
+     "bGenerateWakeEvents": false,
+     "bGyroscopicTorqueEnabled": false,
+     "bIgnoreAnalyticCollisions": false,
+     "bInertiaConditioning": true,
+     "bInterpolateWhenSubStepping": true,
+     "bLockRotation": true,
+     "bLockTranslation": true,
+     "bLockXRotation": false,
+     "bLockXTranslation": false,
+     "bLockYRotation": false,
+     "bLockYTranslation": false,
+     "bLockZRotation": false,
+     "bLockZTranslation": false,
+     "bNotifyRigidBodyCollision": false,
+     "bOneWayInteraction": false,
+     "bOverrideIterationCounts": false,
+     "bOverrideMass": false,
+     "bOverrideMaxAngularVelocity": false,
+     "bOverrideMaxDepenetrationVelocity": false,
+     "bOverrideSolverAsyncDeltaTime": false,
+     "bOverrideWalkableSlopeOnInstance": false,
+     "bSimulatePhysics": false,
+     "bSmoothEdgeCollisions": false,
+     "bStartAwake": true,
+     "bUpdateKinematicFromSimulation": false,
+     "bUpdateMassWhenScaleChanges": true,
+     "bUseCCD": false,
+     "bUseMACD": false,
+     "cOMNudge": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "collisionEnabled": "QueryOnly",
+     "collisionProfileName": "Custom",
+     "collisionResponses": {
+      "responseArray": [
+       {
+        "channel": "WorldDynamic",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Pawn",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Visibility",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Camera",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "PhysicsBody",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Vehicle",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Destructible",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel1",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel7",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel8",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel9",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel10",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel11",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel12",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel13",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel14",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel15",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel16",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel17",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel18",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel19",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel20",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel21",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel22",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel23",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel24",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel25",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel26",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel27",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel28",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel29",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel30",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel31",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel32",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel33",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel34",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel35",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel36",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel37",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel38",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel39",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel40",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel41",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel42",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel43",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel44",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel45",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel46",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel47",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel48",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel49",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel50",
+        "response": "ECR_Ignore"
+       }
+      ],
+      "responseToChannels": {
+       "camera": "ECR_Ignore",
+       "destructible": "ECR_Ignore",
+       "engineTraceChannel1": "ECR_Ignore",
+       "engineTraceChannel2": "ECR_Ignore",
+       "engineTraceChannel3": "ECR_Ignore",
+       "engineTraceChannel4": "ECR_Ignore",
+       "engineTraceChannel5": "ECR_Ignore",
+       "engineTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel1": "ECR_Ignore",
+       "gameTraceChannel10": "ECR_Ignore",
+       "gameTraceChannel11": "ECR_Ignore",
+       "gameTraceChannel12": "ECR_Ignore",
+       "gameTraceChannel13": "ECR_Ignore",
+       "gameTraceChannel14": "ECR_Ignore",
+       "gameTraceChannel15": "ECR_Ignore",
+       "gameTraceChannel16": "ECR_Ignore",
+       "gameTraceChannel17": "ECR_Ignore",
+       "gameTraceChannel18": "ECR_Ignore",
+       "gameTraceChannel19": "ECR_Ignore",
+       "gameTraceChannel2": "ECR_Ignore",
+       "gameTraceChannel20": "ECR_Ignore",
+       "gameTraceChannel21": "ECR_Ignore",
+       "gameTraceChannel22": "ECR_Ignore",
+       "gameTraceChannel23": "ECR_Ignore",
+       "gameTraceChannel24": "ECR_Ignore",
+       "gameTraceChannel25": "ECR_Ignore",
+       "gameTraceChannel26": "ECR_Ignore",
+       "gameTraceChannel27": "ECR_Ignore",
+       "gameTraceChannel28": "ECR_Ignore",
+       "gameTraceChannel29": "ECR_Ignore",
+       "gameTraceChannel3": "ECR_Ignore",
+       "gameTraceChannel30": "ECR_Ignore",
+       "gameTraceChannel31": "ECR_Ignore",
+       "gameTraceChannel32": "ECR_Ignore",
+       "gameTraceChannel33": "ECR_Ignore",
+       "gameTraceChannel34": "ECR_Ignore",
+       "gameTraceChannel35": "ECR_Ignore",
+       "gameTraceChannel36": "ECR_Ignore",
+       "gameTraceChannel37": "ECR_Ignore",
+       "gameTraceChannel38": "ECR_Ignore",
+       "gameTraceChannel39": "ECR_Ignore",
+       "gameTraceChannel4": "ECR_Ignore",
+       "gameTraceChannel40": "ECR_Ignore",
+       "gameTraceChannel41": "ECR_Ignore",
+       "gameTraceChannel42": "ECR_Ignore",
+       "gameTraceChannel43": "ECR_Ignore",
+       "gameTraceChannel44": "ECR_Ignore",
+       "gameTraceChannel45": "ECR_Ignore",
+       "gameTraceChannel46": "ECR_Ignore",
+       "gameTraceChannel47": "ECR_Ignore",
+       "gameTraceChannel48": "ECR_Ignore",
+       "gameTraceChannel49": "ECR_Ignore",
+       "gameTraceChannel5": "ECR_Ignore",
+       "gameTraceChannel50": "ECR_Ignore",
+       "gameTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel7": "ECR_Ignore",
+       "gameTraceChannel8": "ECR_Ignore",
+       "gameTraceChannel9": "ECR_Ignore",
+       "pawn": "ECR_Ignore",
+       "physicsBody": "ECR_Ignore",
+       "vehicle": "ECR_Ignore",
+       "visibility": "ECR_Ignore",
+       "worldDynamic": "ECR_Ignore",
+       "worldStatic": "ECR_Block"
+      }
+     },
+     "customDOFPlaneNormal": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "customSleepThresholdMultiplier": 1,
+     "dOFMode": "Default",
+     "gravityGroupIndex": 0,
+     "inertiaTensorScale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "linearDamping": 0.009999999776482582,
+     "massInKgOverride": 100,
+     "massScale": 1,
+     "maxAngularVelocity": 3600,
+     "maxDepenetrationVelocity": 0,
+     "objectType": "ECC_WorldDynamic",
+     "physMaterialOverride": null,
+     "physicsBlendWeight": 0,
+     "positionSolverIterationCount": 8,
+     "projectionSolverIterationCount": 1,
+     "sleepFamily": "Normal",
+     "solverAsyncDeltaTime": 0.01666666753590107,
+     "stabilizationThresholdMultiplier": 1,
+     "velocitySolverIterationCount": 2,
+     "walkableSlopeOverride": {
+      "walkableSlopeAngle": 0,
+      "walkableSlopeBehavior": "WalkableSlope_Default"
+     }
+    },
+    "boundsScale": 1,
+    "cachedMaxDrawDistance": 0,
+    "canCharacterStepUpOn": "ECB_Yes",
+    "castShadow": false,
+    "componentTags": [],
+    "customDepthStencilValue": 0,
+    "customDepthStencilWriteMask": "ERSM_Default",
+    "customPrimitiveData": {
+     "data": []
+    },
+    "detailMode": "DM_Low",
+    "excludeFromHLODLevels": 0,
+    "firstPersonPrimitiveType": "None",
+    "hLODBatchingPolicy": "None",
+    "indirectLightingCacheQuality": "ILCQ_Point",
+    "lDMaxDrawDistance": 0,
+    "lightingChannels": {
+     "bChannel0": true,
+     "bChannel1": false,
+     "bChannel2": false
+    },
+    "lightmapType": "Default",
+    "lineThickness": 0,
+    "minDrawDistance": 0,
+    "mobility": "Movable",
+    "onBeginCursorOver": "()",
+    "onClicked": "()",
+    "onComponentActivated": "()",
+    "onComponentBeginOverlap": "()",
+    "onComponentDeactivated": "()",
+    "onComponentEndOverlap": "()",
+    "onComponentHit": "()",
+    "onComponentPhysicsStateChanged": "()",
+    "onComponentSleep": "()",
+    "onComponentWake": "()",
+    "onEndCursorOver": "()",
+    "onInputTouchBegin": "()",
+    "onInputTouchEnd": "()",
+    "onInputTouchEnter": "()",
+    "onInputTouchLeave": "()",
+    "onReleased": "()",
+    "onTouchBegan": "()",
+    "onTouchEnded": "()",
+    "onTouchEntered": "()",
+    "onTouchExited": "()",
+    "physicsVolumeChangedDelegate": "()",
+    "primaryComponentTick": {
+     "bAllowTickOnDedicatedServer": true,
+     "bCanEverTick": false,
+     "bStartWithTickEnabled": true,
+     "bTickEvenWhenPaused": false,
+     "endTickGroup": "TG_PrePhysics",
+     "tickGroup": "TG_DuringPhysics",
+     "tickInterval": 0
+    },
+    "rayTracingGroupCullingPriority": "CP_4_DEFAULT",
+    "rayTracingGroupId": -1,
+    "relativeLocation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "relativeRotation": {
+     "pitch": 0,
+     "roll": 0,
+     "yaw": 0
+    },
+    "relativeScale3D": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    "runtimeVirtualTextures": [],
+    "shadowCacheInvalidationBehavior": "Auto",
+    "shapeColor": {
+     "a": 1,
+     "b": 0,
+     "g": 0,
+     "r": 1
+    },
+    "sphereRadius": 4,
+    "subobject": "SphereComponent",
+    "translucencySortDistanceOffset": 0,
+    "translucencySortPriority": 0,
+    "virtualTextureCullMips": 0,
+    "virtualTextureLodBias": 0,
+    "virtualTextureMinCoverage": 0,
+    "virtualTextureRenderPassType": "Exclusive"
+   },
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
@@ -6940,6 +7490,7 @@
    },
    "role": "ROLE_Authority",
    "rootComponent": {
+    "areaClassOverride": null,
     "assetUserData": [],
     "assetUserDataEditorOnly": [],
     "bAbsoluteLocation": false,
@@ -6955,8 +7506,7 @@
     "bCanEverAffectNavigation": true,
     "bCastCinematicShadow": false,
     "bCastContactShadow": true,
-    "bCastDistanceFieldIndirectShadow": false,
-    "bCastDynamicShadow": true,
+    "bCastDynamicShadow": false,
     "bCastFarShadow": false,
     "bCastHiddenShadow": false,
     "bCastInsetShadow": false,
@@ -6964,25 +7514,18 @@
     "bCastStaticShadow": true,
     "bCastVolumetricTranslucentShadow": false,
     "bConsiderForActorPlacementWhenHidden": false,
-    "bDisallowNanite": false,
+    "bDynamicObstacle": false,
     "bEditableWhenInherited": true,
     "bEmissiveLightSource": false,
     "bEnableAutoLODGeneration": true,
-    "bEnableMaterialParameterCaching": false,
-    "bEnableTextureColorMeshPainting": true,
-    "bEnableVertexColorMeshPainting": true,
-    "bEvaluateWorldPositionOffset": true,
-    "bEvaluateWorldPositionOffsetInRayTracing": false,
-    "bExcludeFromLightAttachmentGroup": false,
+    "bExcludeFromLightAttachmentGroup": true,
     "bFillCollisionUnderneathForNavmesh": false,
     "bForceMipStreaming": false,
-    "bForceNaniteForMasked": false,
     "bGenerateOverlapEvents": false,
     "bHasPerInstanceHitProxies": false,
-    "bHiddenInGame": false,
+    "bHiddenInGame": true,
     "bHiddenInSceneCapture": false,
     "bHoldout": false,
-    "bIgnoreInstanceForTextureStreaming": false,
     "bIgnoreRadialForce": false,
     "bIgnoreRadialImpulse": false,
     "bIsEditorOnly": false,
@@ -6990,13 +7533,6 @@
     "bMultiBodyOverlap": false,
     "bNeverDistanceCull": false,
     "bOnlyOwnerSee": false,
-    "bOverrideDistanceFieldSelfShadowBias": false,
-    "bOverrideLightMapRes": false,
-    "bOverrideMeshPaintTextureCoordinateIndex": false,
-    "bOverrideMeshPaintTextureResolution": false,
-    "bOverrideMinLOD": false,
-    "bOverrideNavAreaClass": false,
-    "bOverrideWireframeColor": false,
     "bOwnerNoSee": false,
     "bRasterizeAsFilledConvexVolume": false,
     "bRayTracingFarField": false,
@@ -7009,25 +7545,21 @@
     "bReplicateUsingRegisteredSubObjectList": false,
     "bReplicates": false,
     "bReturnMaterialOnMove": false,
-    "bReverseCulling": false,
     "bSelfShadowOnly": false,
     "bShouldUpdatePhysicsVolume": false,
     "bSingleSampleShadowFromStationaryLights": false,
-    "bSortTriangles": false,
     "bStaticWhenNotMoveable": true,
     "bTraceComplexOnMove": false,
     "bTreatAsBackgroundForOcclusion": false,
-    "bUseAsOccluder": true,
+    "bUseAsOccluder": false,
     "bUseAttachParentBound": false,
-    "bUseDefaultCollision": false,
+    "bUseSystemDefaultObstacleAreaClass": true,
     "bVisible": true,
     "bVisibleInRayTracing": true,
     "bVisibleInRealTimeSkyCaptures": true,
     "bVisibleInReflectionCaptures": true,
     "bVisibleInReflections": true,
     "bVisibleInSceneCaptureOnly": false,
-    "bWorldPositionOffsetWritesVelocity": true,
-    "bWritesToMaterialCache": false,
     "bodyInstance": {
      "angularDamping": 0,
      "bAllowPartialIslandSleep": true,
@@ -7066,10 +7598,18 @@
       "y": 0,
       "z": 0
      },
-     "collisionEnabled": "NoCollision",
-     "collisionProfileName": "NoCollision",
+     "collisionEnabled": "QueryOnly",
+     "collisionProfileName": "Custom",
      "collisionResponses": {
       "responseArray": [
+       {
+        "channel": "WorldDynamic",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Pawn",
+        "response": "ECR_Ignore"
+       },
        {
         "channel": "Visibility",
         "response": "ECR_Ignore"
@@ -7077,72 +7617,304 @@
        {
         "channel": "Camera",
         "response": "ECR_Ignore"
+       },
+       {
+        "channel": "PhysicsBody",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Vehicle",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Destructible",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel1",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel7",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel8",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel9",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel10",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel11",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel12",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel13",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel14",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel15",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel16",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel17",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel18",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel19",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel20",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel21",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel22",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel23",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel24",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel25",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel26",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel27",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel28",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel29",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel30",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel31",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel32",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel33",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel34",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel35",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel36",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel37",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel38",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel39",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel40",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel41",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel42",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel43",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel44",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel45",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel46",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel47",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel48",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel49",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel50",
+        "response": "ECR_Ignore"
        }
       ],
       "responseToChannels": {
        "camera": "ECR_Ignore",
-       "destructible": "ECR_Block",
+       "destructible": "ECR_Ignore",
        "engineTraceChannel1": "ECR_Ignore",
-       "engineTraceChannel2": "ECR_Block",
-       "engineTraceChannel3": "ECR_Block",
-       "engineTraceChannel4": "ECR_Block",
-       "engineTraceChannel5": "ECR_Block",
-       "engineTraceChannel6": "ECR_Block",
-       "gameTraceChannel1": "ECR_Block",
-       "gameTraceChannel10": "ECR_Block",
-       "gameTraceChannel11": "ECR_Block",
-       "gameTraceChannel12": "ECR_Block",
-       "gameTraceChannel13": "ECR_Block",
-       "gameTraceChannel14": "ECR_Block",
-       "gameTraceChannel15": "ECR_Block",
-       "gameTraceChannel16": "ECR_Block",
-       "gameTraceChannel17": "ECR_Block",
-       "gameTraceChannel18": "ECR_Block",
-       "gameTraceChannel19": "ECR_Block",
-       "gameTraceChannel2": "ECR_Block",
-       "gameTraceChannel20": "ECR_Block",
-       "gameTraceChannel21": "ECR_Block",
-       "gameTraceChannel22": "ECR_Block",
-       "gameTraceChannel23": "ECR_Block",
-       "gameTraceChannel24": "ECR_Block",
-       "gameTraceChannel25": "ECR_Block",
-       "gameTraceChannel26": "ECR_Block",
-       "gameTraceChannel27": "ECR_Block",
-       "gameTraceChannel28": "ECR_Block",
-       "gameTraceChannel29": "ECR_Block",
-       "gameTraceChannel3": "ECR_Block",
-       "gameTraceChannel30": "ECR_Block",
-       "gameTraceChannel31": "ECR_Block",
-       "gameTraceChannel32": "ECR_Block",
-       "gameTraceChannel33": "ECR_Block",
-       "gameTraceChannel34": "ECR_Block",
-       "gameTraceChannel35": "ECR_Block",
-       "gameTraceChannel36": "ECR_Block",
-       "gameTraceChannel37": "ECR_Block",
-       "gameTraceChannel38": "ECR_Block",
-       "gameTraceChannel39": "ECR_Block",
-       "gameTraceChannel4": "ECR_Block",
-       "gameTraceChannel40": "ECR_Block",
-       "gameTraceChannel41": "ECR_Block",
-       "gameTraceChannel42": "ECR_Block",
-       "gameTraceChannel43": "ECR_Block",
-       "gameTraceChannel44": "ECR_Block",
-       "gameTraceChannel45": "ECR_Block",
-       "gameTraceChannel46": "ECR_Block",
-       "gameTraceChannel47": "ECR_Block",
-       "gameTraceChannel48": "ECR_Block",
-       "gameTraceChannel49": "ECR_Block",
-       "gameTraceChannel5": "ECR_Block",
-       "gameTraceChannel50": "ECR_Block",
-       "gameTraceChannel6": "ECR_Block",
-       "gameTraceChannel7": "ECR_Block",
-       "gameTraceChannel8": "ECR_Block",
-       "gameTraceChannel9": "ECR_Block",
-       "pawn": "ECR_Block",
-       "physicsBody": "ECR_Block",
-       "vehicle": "ECR_Block",
+       "engineTraceChannel2": "ECR_Ignore",
+       "engineTraceChannel3": "ECR_Ignore",
+       "engineTraceChannel4": "ECR_Ignore",
+       "engineTraceChannel5": "ECR_Ignore",
+       "engineTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel1": "ECR_Ignore",
+       "gameTraceChannel10": "ECR_Ignore",
+       "gameTraceChannel11": "ECR_Ignore",
+       "gameTraceChannel12": "ECR_Ignore",
+       "gameTraceChannel13": "ECR_Ignore",
+       "gameTraceChannel14": "ECR_Ignore",
+       "gameTraceChannel15": "ECR_Ignore",
+       "gameTraceChannel16": "ECR_Ignore",
+       "gameTraceChannel17": "ECR_Ignore",
+       "gameTraceChannel18": "ECR_Ignore",
+       "gameTraceChannel19": "ECR_Ignore",
+       "gameTraceChannel2": "ECR_Ignore",
+       "gameTraceChannel20": "ECR_Ignore",
+       "gameTraceChannel21": "ECR_Ignore",
+       "gameTraceChannel22": "ECR_Ignore",
+       "gameTraceChannel23": "ECR_Ignore",
+       "gameTraceChannel24": "ECR_Ignore",
+       "gameTraceChannel25": "ECR_Ignore",
+       "gameTraceChannel26": "ECR_Ignore",
+       "gameTraceChannel27": "ECR_Ignore",
+       "gameTraceChannel28": "ECR_Ignore",
+       "gameTraceChannel29": "ECR_Ignore",
+       "gameTraceChannel3": "ECR_Ignore",
+       "gameTraceChannel30": "ECR_Ignore",
+       "gameTraceChannel31": "ECR_Ignore",
+       "gameTraceChannel32": "ECR_Ignore",
+       "gameTraceChannel33": "ECR_Ignore",
+       "gameTraceChannel34": "ECR_Ignore",
+       "gameTraceChannel35": "ECR_Ignore",
+       "gameTraceChannel36": "ECR_Ignore",
+       "gameTraceChannel37": "ECR_Ignore",
+       "gameTraceChannel38": "ECR_Ignore",
+       "gameTraceChannel39": "ECR_Ignore",
+       "gameTraceChannel4": "ECR_Ignore",
+       "gameTraceChannel40": "ECR_Ignore",
+       "gameTraceChannel41": "ECR_Ignore",
+       "gameTraceChannel42": "ECR_Ignore",
+       "gameTraceChannel43": "ECR_Ignore",
+       "gameTraceChannel44": "ECR_Ignore",
+       "gameTraceChannel45": "ECR_Ignore",
+       "gameTraceChannel46": "ECR_Ignore",
+       "gameTraceChannel47": "ECR_Ignore",
+       "gameTraceChannel48": "ECR_Ignore",
+       "gameTraceChannel49": "ECR_Ignore",
+       "gameTraceChannel5": "ECR_Ignore",
+       "gameTraceChannel50": "ECR_Ignore",
+       "gameTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel7": "ECR_Ignore",
+       "gameTraceChannel8": "ECR_Ignore",
+       "gameTraceChannel9": "ECR_Ignore",
+       "pawn": "ECR_Ignore",
+       "physicsBody": "ECR_Ignore",
+       "vehicle": "ECR_Ignore",
        "visibility": "ECR_Ignore",
-       "worldDynamic": "ECR_Block",
+       "worldDynamic": "ECR_Ignore",
        "worldStatic": "ECR_Block"
       }
      },
@@ -7164,7 +7936,7 @@
      "massScale": 1,
      "maxAngularVelocity": 3600,
      "maxDepenetrationVelocity": 0,
-     "objectType": "ECC_WorldStatic",
+     "objectType": "ECC_WorldDynamic",
      "physMaterialOverride": null,
      "physicsBlendWeight": 0,
      "positionSolverIterationCount": 8,
@@ -7189,11 +7961,8 @@
      "data": []
     },
     "detailMode": "DM_Low",
-    "distanceFieldIndirectShadowMinVisibility": 0.10000000149011612,
-    "distanceFieldSelfShadowBias": 0,
     "excludeFromHLODLevels": 0,
     "firstPersonPrimitiveType": "None",
-    "forcedLodModel": 0,
     "hLODBatchingPolicy": "None",
     "indirectLightingCacheQuality": "ILCQ_Point",
     "lDMaxDrawDistance": 0,
@@ -7203,40 +7972,9 @@
      "bChannel2": false
     },
     "lightmapType": "Default",
-    "lightmassSettings": {
-     "bShadowIndirectOnly": false,
-     "bUseEmissiveForStaticLighting": false,
-     "bUseTwoSidedLighting": false,
-     "bUseVertexNormalForHemisphereGather": false,
-     "diffuseBoost": 1,
-     "emissiveBoost": 1,
-     "emissiveLightExplicitInfluenceRadius": 0,
-     "emissiveLightFalloffExponent": 8,
-     "fullyOccludedSamplesFraction": 1
-    },
-    "materialCacheTileCount": {
-     "x": 8,
-     "y": 8
-    },
-    "materialCacheUVCoordinateIndex": 0,
-    "materialCacheUVRegion": {
-     "bIsValid": true,
-     "max": {
-      "x": 1,
-      "y": 1
-     },
-     "min": {
-      "x": 0,
-      "y": 0
-     }
-    },
-    "materialSlotsOverlayMaterial": [],
-    "meshPaintTexture": null,
+    "lineThickness": 0,
     "minDrawDistance": 0,
-    "minLOD": 0,
     "mobility": "Movable",
-    "nanitePixelProgrammableDistance": 0,
-    "navAreaClass": null,
     "onBeginCursorOver": "()",
     "onClicked": "()",
     "onComponentActivated": "()",
@@ -7257,14 +7995,6 @@
     "onTouchEnded": "()",
     "onTouchEntered": "()",
     "onTouchExited": "()",
-    "overlayMaterial": null,
-    "overlayMaterialMaxDrawDistance": 0,
-    "overriddenLightMapRes": 64,
-    "overriddenMeshPaintTextureCoordinateIndex": 0,
-    "overriddenMeshPaintTextureResolution": 0,
-    "overrideMaterials": [
-     "/Game/mats/MI_FireBall.MI_FireBall"
-    ],
     "physicsVolumeChangedDelegate": "()",
     "primaryComponentTick": {
      "bAllowTickOnDedicatedServer": true,
@@ -7288,28 +8018,26 @@
      "yaw": 0
     },
     "relativeScale3D": {
-     "x": 0.20000000298023224,
-     "y": 0.20000000298023224,
-     "z": 0.20000000298023224
+     "x": 1,
+     "y": 1,
+     "z": 1
     },
     "runtimeVirtualTextures": [],
     "shadowCacheInvalidationBehavior": "Auto",
-    "staticMesh": "/Engine/EngineMeshes/Sphere.Sphere",
-    "streamingDistanceMultiplier": 1,
-    "subobject": "StaticMeshComponent",
+    "shapeColor": {
+     "a": 1,
+     "b": 0,
+     "g": 0,
+     "r": 1
+    },
+    "sphereRadius": 4,
+    "subobject": "SphereComponent",
     "translucencySortDistanceOffset": 0,
     "translucencySortPriority": 0,
     "virtualTextureCullMips": 0,
     "virtualTextureLodBias": 0,
     "virtualTextureMinCoverage": 0,
-    "virtualTextureRenderPassType": "Exclusive",
-    "wireframeColorOverride": {
-     "a": 1,
-     "b": 1,
-     "g": 1,
-     "r": 1
-    },
-    "worldPositionOffsetDisableDistance": 0
+    "virtualTextureRenderPassType": "Exclusive"
    },
    "runtimeGrid": "None",
    "spawnCollisionHandlingMethod": "AdjustIfPossibleButDontSpawnIfColliding",
@@ -7361,6 +8089,556 @@
    "bUseControllerRotationYaw": false,
    "baseEyeHeight": 64,
    "contentBundleGuid": "00000000-0000-0000-0000-000000000000",
+   "core": {
+    "areaClassOverride": null,
+    "assetUserData": [],
+    "assetUserDataEditorOnly": [],
+    "bAbsoluteLocation": false,
+    "bAbsoluteRotation": false,
+    "bAbsoluteScale": false,
+    "bAffectDistanceFieldLighting": true,
+    "bAffectDynamicIndirectLighting": true,
+    "bAffectIndirectLightingWhileHidden": false,
+    "bAllowCullDistanceVolume": true,
+    "bAlwaysCreatePhysicsState": false,
+    "bApplyImpulseOnDamage": true,
+    "bAutoActivate": false,
+    "bCanEverAffectNavigation": true,
+    "bCastCinematicShadow": false,
+    "bCastContactShadow": true,
+    "bCastDynamicShadow": false,
+    "bCastFarShadow": false,
+    "bCastHiddenShadow": false,
+    "bCastInsetShadow": false,
+    "bCastShadowAsTwoSided": false,
+    "bCastStaticShadow": true,
+    "bCastVolumetricTranslucentShadow": false,
+    "bConsiderForActorPlacementWhenHidden": false,
+    "bDynamicObstacle": false,
+    "bEditableWhenInherited": true,
+    "bEmissiveLightSource": false,
+    "bEnableAutoLODGeneration": true,
+    "bExcludeFromLightAttachmentGroup": true,
+    "bFillCollisionUnderneathForNavmesh": false,
+    "bForceMipStreaming": false,
+    "bGenerateOverlapEvents": false,
+    "bHasPerInstanceHitProxies": false,
+    "bHiddenInGame": true,
+    "bHiddenInSceneCapture": false,
+    "bHoldout": false,
+    "bIgnoreRadialForce": false,
+    "bIgnoreRadialImpulse": false,
+    "bIsEditorOnly": false,
+    "bLightAttachmentsAsGroup": false,
+    "bMultiBodyOverlap": false,
+    "bNeverDistanceCull": false,
+    "bOnlyOwnerSee": false,
+    "bOwnerNoSee": false,
+    "bRasterizeAsFilledConvexVolume": false,
+    "bRayTracingFarField": false,
+    "bReceiveMobileCSMShadows": true,
+    "bReceivesDecals": true,
+    "bRenderCustomDepth": false,
+    "bRenderInDepthPass": true,
+    "bRenderInMainPass": true,
+    "bReplicatePhysicsToAutonomousProxy": true,
+    "bReplicateUsingRegisteredSubObjectList": false,
+    "bReplicates": false,
+    "bReturnMaterialOnMove": false,
+    "bSelfShadowOnly": false,
+    "bShouldUpdatePhysicsVolume": false,
+    "bSingleSampleShadowFromStationaryLights": false,
+    "bStaticWhenNotMoveable": true,
+    "bTraceComplexOnMove": false,
+    "bTreatAsBackgroundForOcclusion": false,
+    "bUseAsOccluder": false,
+    "bUseAttachParentBound": false,
+    "bUseSystemDefaultObstacleAreaClass": true,
+    "bVisible": true,
+    "bVisibleInRayTracing": true,
+    "bVisibleInRealTimeSkyCaptures": true,
+    "bVisibleInReflectionCaptures": true,
+    "bVisibleInReflections": true,
+    "bVisibleInSceneCaptureOnly": false,
+    "bodyInstance": {
+     "angularDamping": 0,
+     "bAllowPartialIslandSleep": true,
+     "bAutoWeld": true,
+     "bEnableGravity": true,
+     "bGenerateWakeEvents": false,
+     "bGyroscopicTorqueEnabled": false,
+     "bIgnoreAnalyticCollisions": false,
+     "bInertiaConditioning": true,
+     "bInterpolateWhenSubStepping": true,
+     "bLockRotation": true,
+     "bLockTranslation": true,
+     "bLockXRotation": false,
+     "bLockXTranslation": false,
+     "bLockYRotation": false,
+     "bLockYTranslation": false,
+     "bLockZRotation": false,
+     "bLockZTranslation": false,
+     "bNotifyRigidBodyCollision": false,
+     "bOneWayInteraction": false,
+     "bOverrideIterationCounts": false,
+     "bOverrideMass": false,
+     "bOverrideMaxAngularVelocity": false,
+     "bOverrideMaxDepenetrationVelocity": false,
+     "bOverrideSolverAsyncDeltaTime": false,
+     "bOverrideWalkableSlopeOnInstance": false,
+     "bSimulatePhysics": false,
+     "bSmoothEdgeCollisions": false,
+     "bStartAwake": true,
+     "bUpdateKinematicFromSimulation": false,
+     "bUpdateMassWhenScaleChanges": true,
+     "bUseCCD": false,
+     "bUseMACD": false,
+     "cOMNudge": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "collisionEnabled": "QueryOnly",
+     "collisionProfileName": "Custom",
+     "collisionResponses": {
+      "responseArray": [
+       {
+        "channel": "WorldDynamic",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Pawn",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Visibility",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Camera",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "PhysicsBody",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Vehicle",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Destructible",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel1",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel7",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel8",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel9",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel10",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel11",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel12",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel13",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel14",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel15",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel16",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel17",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel18",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel19",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel20",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel21",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel22",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel23",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel24",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel25",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel26",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel27",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel28",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel29",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel30",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel31",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel32",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel33",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel34",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel35",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel36",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel37",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel38",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel39",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel40",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel41",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel42",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel43",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel44",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel45",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel46",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel47",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel48",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel49",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel50",
+        "response": "ECR_Ignore"
+       }
+      ],
+      "responseToChannels": {
+       "camera": "ECR_Ignore",
+       "destructible": "ECR_Ignore",
+       "engineTraceChannel1": "ECR_Ignore",
+       "engineTraceChannel2": "ECR_Ignore",
+       "engineTraceChannel3": "ECR_Ignore",
+       "engineTraceChannel4": "ECR_Ignore",
+       "engineTraceChannel5": "ECR_Ignore",
+       "engineTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel1": "ECR_Ignore",
+       "gameTraceChannel10": "ECR_Ignore",
+       "gameTraceChannel11": "ECR_Ignore",
+       "gameTraceChannel12": "ECR_Ignore",
+       "gameTraceChannel13": "ECR_Ignore",
+       "gameTraceChannel14": "ECR_Ignore",
+       "gameTraceChannel15": "ECR_Ignore",
+       "gameTraceChannel16": "ECR_Ignore",
+       "gameTraceChannel17": "ECR_Ignore",
+       "gameTraceChannel18": "ECR_Ignore",
+       "gameTraceChannel19": "ECR_Ignore",
+       "gameTraceChannel2": "ECR_Ignore",
+       "gameTraceChannel20": "ECR_Ignore",
+       "gameTraceChannel21": "ECR_Ignore",
+       "gameTraceChannel22": "ECR_Ignore",
+       "gameTraceChannel23": "ECR_Ignore",
+       "gameTraceChannel24": "ECR_Ignore",
+       "gameTraceChannel25": "ECR_Ignore",
+       "gameTraceChannel26": "ECR_Ignore",
+       "gameTraceChannel27": "ECR_Ignore",
+       "gameTraceChannel28": "ECR_Ignore",
+       "gameTraceChannel29": "ECR_Ignore",
+       "gameTraceChannel3": "ECR_Ignore",
+       "gameTraceChannel30": "ECR_Ignore",
+       "gameTraceChannel31": "ECR_Ignore",
+       "gameTraceChannel32": "ECR_Ignore",
+       "gameTraceChannel33": "ECR_Ignore",
+       "gameTraceChannel34": "ECR_Ignore",
+       "gameTraceChannel35": "ECR_Ignore",
+       "gameTraceChannel36": "ECR_Ignore",
+       "gameTraceChannel37": "ECR_Ignore",
+       "gameTraceChannel38": "ECR_Ignore",
+       "gameTraceChannel39": "ECR_Ignore",
+       "gameTraceChannel4": "ECR_Ignore",
+       "gameTraceChannel40": "ECR_Ignore",
+       "gameTraceChannel41": "ECR_Ignore",
+       "gameTraceChannel42": "ECR_Ignore",
+       "gameTraceChannel43": "ECR_Ignore",
+       "gameTraceChannel44": "ECR_Ignore",
+       "gameTraceChannel45": "ECR_Ignore",
+       "gameTraceChannel46": "ECR_Ignore",
+       "gameTraceChannel47": "ECR_Ignore",
+       "gameTraceChannel48": "ECR_Ignore",
+       "gameTraceChannel49": "ECR_Ignore",
+       "gameTraceChannel5": "ECR_Ignore",
+       "gameTraceChannel50": "ECR_Ignore",
+       "gameTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel7": "ECR_Ignore",
+       "gameTraceChannel8": "ECR_Ignore",
+       "gameTraceChannel9": "ECR_Ignore",
+       "pawn": "ECR_Ignore",
+       "physicsBody": "ECR_Ignore",
+       "vehicle": "ECR_Ignore",
+       "visibility": "ECR_Ignore",
+       "worldDynamic": "ECR_Ignore",
+       "worldStatic": "ECR_Block"
+      }
+     },
+     "customDOFPlaneNormal": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "customSleepThresholdMultiplier": 1,
+     "dOFMode": "Default",
+     "gravityGroupIndex": 0,
+     "inertiaTensorScale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "linearDamping": 0.009999999776482582,
+     "massInKgOverride": 100,
+     "massScale": 1,
+     "maxAngularVelocity": 3600,
+     "maxDepenetrationVelocity": 0,
+     "objectType": "ECC_WorldDynamic",
+     "physMaterialOverride": null,
+     "physicsBlendWeight": 0,
+     "positionSolverIterationCount": 8,
+     "projectionSolverIterationCount": 1,
+     "sleepFamily": "Normal",
+     "solverAsyncDeltaTime": 0.01666666753590107,
+     "stabilizationThresholdMultiplier": 1,
+     "velocitySolverIterationCount": 2,
+     "walkableSlopeOverride": {
+      "walkableSlopeAngle": 0,
+      "walkableSlopeBehavior": "WalkableSlope_Default"
+     }
+    },
+    "boundsScale": 1,
+    "cachedMaxDrawDistance": 0,
+    "canCharacterStepUpOn": "ECB_Yes",
+    "castShadow": false,
+    "componentTags": [],
+    "customDepthStencilValue": 0,
+    "customDepthStencilWriteMask": "ERSM_Default",
+    "customPrimitiveData": {
+     "data": []
+    },
+    "detailMode": "DM_Low",
+    "excludeFromHLODLevels": 0,
+    "firstPersonPrimitiveType": "None",
+    "hLODBatchingPolicy": "None",
+    "indirectLightingCacheQuality": "ILCQ_Point",
+    "lDMaxDrawDistance": 0,
+    "lightingChannels": {
+     "bChannel0": true,
+     "bChannel1": false,
+     "bChannel2": false
+    },
+    "lightmapType": "Default",
+    "lineThickness": 0,
+    "minDrawDistance": 0,
+    "mobility": "Movable",
+    "onBeginCursorOver": "()",
+    "onClicked": "()",
+    "onComponentActivated": "()",
+    "onComponentBeginOverlap": "()",
+    "onComponentDeactivated": "()",
+    "onComponentEndOverlap": "()",
+    "onComponentHit": "()",
+    "onComponentPhysicsStateChanged": "()",
+    "onComponentSleep": "()",
+    "onComponentWake": "()",
+    "onEndCursorOver": "()",
+    "onInputTouchBegin": "()",
+    "onInputTouchEnd": "()",
+    "onInputTouchEnter": "()",
+    "onInputTouchLeave": "()",
+    "onReleased": "()",
+    "onTouchBegan": "()",
+    "onTouchEnded": "()",
+    "onTouchEntered": "()",
+    "onTouchExited": "()",
+    "physicsVolumeChangedDelegate": "()",
+    "primaryComponentTick": {
+     "bAllowTickOnDedicatedServer": true,
+     "bCanEverTick": false,
+     "bStartWithTickEnabled": true,
+     "bTickEvenWhenPaused": false,
+     "endTickGroup": "TG_PrePhysics",
+     "tickGroup": "TG_DuringPhysics",
+     "tickInterval": 0
+    },
+    "rayTracingGroupCullingPriority": "CP_4_DEFAULT",
+    "rayTracingGroupId": -1,
+    "relativeLocation": {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    "relativeRotation": {
+     "pitch": 0,
+     "roll": 0,
+     "yaw": 0
+    },
+    "relativeScale3D": {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    "runtimeVirtualTextures": [],
+    "shadowCacheInvalidationBehavior": "Auto",
+    "shapeColor": {
+     "a": 1,
+     "b": 0,
+     "g": 0,
+     "r": 1
+    },
+    "sphereRadius": 4,
+    "subobject": "SphereComponent",
+    "translucencySortDistanceOffset": 0,
+    "translucencySortPriority": 0,
+    "virtualTextureCullMips": 0,
+    "virtualTextureLodBias": 0,
+    "virtualTextureMinCoverage": 0,
+    "virtualTextureRenderPassType": "Exclusive"
+   },
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
@@ -7915,6 +9193,7 @@
    },
    "role": "ROLE_Authority",
    "rootComponent": {
+    "areaClassOverride": null,
     "assetUserData": [],
     "assetUserDataEditorOnly": [],
     "bAbsoluteLocation": false,
@@ -7930,8 +9209,7 @@
     "bCanEverAffectNavigation": true,
     "bCastCinematicShadow": false,
     "bCastContactShadow": true,
-    "bCastDistanceFieldIndirectShadow": false,
-    "bCastDynamicShadow": true,
+    "bCastDynamicShadow": false,
     "bCastFarShadow": false,
     "bCastHiddenShadow": false,
     "bCastInsetShadow": false,
@@ -7939,25 +9217,18 @@
     "bCastStaticShadow": true,
     "bCastVolumetricTranslucentShadow": false,
     "bConsiderForActorPlacementWhenHidden": false,
-    "bDisallowNanite": false,
+    "bDynamicObstacle": false,
     "bEditableWhenInherited": true,
     "bEmissiveLightSource": false,
     "bEnableAutoLODGeneration": true,
-    "bEnableMaterialParameterCaching": false,
-    "bEnableTextureColorMeshPainting": true,
-    "bEnableVertexColorMeshPainting": true,
-    "bEvaluateWorldPositionOffset": true,
-    "bEvaluateWorldPositionOffsetInRayTracing": false,
-    "bExcludeFromLightAttachmentGroup": false,
+    "bExcludeFromLightAttachmentGroup": true,
     "bFillCollisionUnderneathForNavmesh": false,
     "bForceMipStreaming": false,
-    "bForceNaniteForMasked": false,
     "bGenerateOverlapEvents": false,
     "bHasPerInstanceHitProxies": false,
-    "bHiddenInGame": false,
+    "bHiddenInGame": true,
     "bHiddenInSceneCapture": false,
     "bHoldout": false,
-    "bIgnoreInstanceForTextureStreaming": false,
     "bIgnoreRadialForce": false,
     "bIgnoreRadialImpulse": false,
     "bIsEditorOnly": false,
@@ -7965,13 +9236,6 @@
     "bMultiBodyOverlap": false,
     "bNeverDistanceCull": false,
     "bOnlyOwnerSee": false,
-    "bOverrideDistanceFieldSelfShadowBias": false,
-    "bOverrideLightMapRes": false,
-    "bOverrideMeshPaintTextureCoordinateIndex": false,
-    "bOverrideMeshPaintTextureResolution": false,
-    "bOverrideMinLOD": false,
-    "bOverrideNavAreaClass": false,
-    "bOverrideWireframeColor": false,
     "bOwnerNoSee": false,
     "bRasterizeAsFilledConvexVolume": false,
     "bRayTracingFarField": false,
@@ -7984,25 +9248,21 @@
     "bReplicateUsingRegisteredSubObjectList": false,
     "bReplicates": false,
     "bReturnMaterialOnMove": false,
-    "bReverseCulling": false,
     "bSelfShadowOnly": false,
     "bShouldUpdatePhysicsVolume": false,
     "bSingleSampleShadowFromStationaryLights": false,
-    "bSortTriangles": false,
     "bStaticWhenNotMoveable": true,
     "bTraceComplexOnMove": false,
     "bTreatAsBackgroundForOcclusion": false,
-    "bUseAsOccluder": true,
+    "bUseAsOccluder": false,
     "bUseAttachParentBound": false,
-    "bUseDefaultCollision": false,
+    "bUseSystemDefaultObstacleAreaClass": true,
     "bVisible": true,
     "bVisibleInRayTracing": true,
     "bVisibleInRealTimeSkyCaptures": true,
     "bVisibleInReflectionCaptures": true,
     "bVisibleInReflections": true,
     "bVisibleInSceneCaptureOnly": false,
-    "bWorldPositionOffsetWritesVelocity": true,
-    "bWritesToMaterialCache": false,
     "bodyInstance": {
      "angularDamping": 0,
      "bAllowPartialIslandSleep": true,
@@ -8041,10 +9301,18 @@
       "y": 0,
       "z": 0
      },
-     "collisionEnabled": "NoCollision",
-     "collisionProfileName": "NoCollision",
+     "collisionEnabled": "QueryOnly",
+     "collisionProfileName": "Custom",
      "collisionResponses": {
       "responseArray": [
+       {
+        "channel": "WorldDynamic",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Pawn",
+        "response": "ECR_Ignore"
+       },
        {
         "channel": "Visibility",
         "response": "ECR_Ignore"
@@ -8052,72 +9320,304 @@
        {
         "channel": "Camera",
         "response": "ECR_Ignore"
+       },
+       {
+        "channel": "PhysicsBody",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Vehicle",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "Destructible",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "EngineTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel1",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel2",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel3",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel4",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel5",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel6",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel7",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel8",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel9",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel10",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel11",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel12",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel13",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel14",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel15",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel16",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel17",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel18",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel19",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel20",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel21",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel22",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel23",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel24",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel25",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel26",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel27",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel28",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel29",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel30",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel31",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel32",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel33",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel34",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel35",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel36",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel37",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel38",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel39",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel40",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel41",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel42",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel43",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel44",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel45",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel46",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel47",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel48",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel49",
+        "response": "ECR_Ignore"
+       },
+       {
+        "channel": "GameTraceChannel50",
+        "response": "ECR_Ignore"
        }
       ],
       "responseToChannels": {
        "camera": "ECR_Ignore",
-       "destructible": "ECR_Block",
+       "destructible": "ECR_Ignore",
        "engineTraceChannel1": "ECR_Ignore",
-       "engineTraceChannel2": "ECR_Block",
-       "engineTraceChannel3": "ECR_Block",
-       "engineTraceChannel4": "ECR_Block",
-       "engineTraceChannel5": "ECR_Block",
-       "engineTraceChannel6": "ECR_Block",
-       "gameTraceChannel1": "ECR_Block",
-       "gameTraceChannel10": "ECR_Block",
-       "gameTraceChannel11": "ECR_Block",
-       "gameTraceChannel12": "ECR_Block",
-       "gameTraceChannel13": "ECR_Block",
-       "gameTraceChannel14": "ECR_Block",
-       "gameTraceChannel15": "ECR_Block",
-       "gameTraceChannel16": "ECR_Block",
-       "gameTraceChannel17": "ECR_Block",
-       "gameTraceChannel18": "ECR_Block",
-       "gameTraceChannel19": "ECR_Block",
-       "gameTraceChannel2": "ECR_Block",
-       "gameTraceChannel20": "ECR_Block",
-       "gameTraceChannel21": "ECR_Block",
-       "gameTraceChannel22": "ECR_Block",
-       "gameTraceChannel23": "ECR_Block",
-       "gameTraceChannel24": "ECR_Block",
-       "gameTraceChannel25": "ECR_Block",
-       "gameTraceChannel26": "ECR_Block",
-       "gameTraceChannel27": "ECR_Block",
-       "gameTraceChannel28": "ECR_Block",
-       "gameTraceChannel29": "ECR_Block",
-       "gameTraceChannel3": "ECR_Block",
-       "gameTraceChannel30": "ECR_Block",
-       "gameTraceChannel31": "ECR_Block",
-       "gameTraceChannel32": "ECR_Block",
-       "gameTraceChannel33": "ECR_Block",
-       "gameTraceChannel34": "ECR_Block",
-       "gameTraceChannel35": "ECR_Block",
-       "gameTraceChannel36": "ECR_Block",
-       "gameTraceChannel37": "ECR_Block",
-       "gameTraceChannel38": "ECR_Block",
-       "gameTraceChannel39": "ECR_Block",
-       "gameTraceChannel4": "ECR_Block",
-       "gameTraceChannel40": "ECR_Block",
-       "gameTraceChannel41": "ECR_Block",
-       "gameTraceChannel42": "ECR_Block",
-       "gameTraceChannel43": "ECR_Block",
-       "gameTraceChannel44": "ECR_Block",
-       "gameTraceChannel45": "ECR_Block",
-       "gameTraceChannel46": "ECR_Block",
-       "gameTraceChannel47": "ECR_Block",
-       "gameTraceChannel48": "ECR_Block",
-       "gameTraceChannel49": "ECR_Block",
-       "gameTraceChannel5": "ECR_Block",
-       "gameTraceChannel50": "ECR_Block",
-       "gameTraceChannel6": "ECR_Block",
-       "gameTraceChannel7": "ECR_Block",
-       "gameTraceChannel8": "ECR_Block",
-       "gameTraceChannel9": "ECR_Block",
-       "pawn": "ECR_Block",
-       "physicsBody": "ECR_Block",
-       "vehicle": "ECR_Block",
+       "engineTraceChannel2": "ECR_Ignore",
+       "engineTraceChannel3": "ECR_Ignore",
+       "engineTraceChannel4": "ECR_Ignore",
+       "engineTraceChannel5": "ECR_Ignore",
+       "engineTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel1": "ECR_Ignore",
+       "gameTraceChannel10": "ECR_Ignore",
+       "gameTraceChannel11": "ECR_Ignore",
+       "gameTraceChannel12": "ECR_Ignore",
+       "gameTraceChannel13": "ECR_Ignore",
+       "gameTraceChannel14": "ECR_Ignore",
+       "gameTraceChannel15": "ECR_Ignore",
+       "gameTraceChannel16": "ECR_Ignore",
+       "gameTraceChannel17": "ECR_Ignore",
+       "gameTraceChannel18": "ECR_Ignore",
+       "gameTraceChannel19": "ECR_Ignore",
+       "gameTraceChannel2": "ECR_Ignore",
+       "gameTraceChannel20": "ECR_Ignore",
+       "gameTraceChannel21": "ECR_Ignore",
+       "gameTraceChannel22": "ECR_Ignore",
+       "gameTraceChannel23": "ECR_Ignore",
+       "gameTraceChannel24": "ECR_Ignore",
+       "gameTraceChannel25": "ECR_Ignore",
+       "gameTraceChannel26": "ECR_Ignore",
+       "gameTraceChannel27": "ECR_Ignore",
+       "gameTraceChannel28": "ECR_Ignore",
+       "gameTraceChannel29": "ECR_Ignore",
+       "gameTraceChannel3": "ECR_Ignore",
+       "gameTraceChannel30": "ECR_Ignore",
+       "gameTraceChannel31": "ECR_Ignore",
+       "gameTraceChannel32": "ECR_Ignore",
+       "gameTraceChannel33": "ECR_Ignore",
+       "gameTraceChannel34": "ECR_Ignore",
+       "gameTraceChannel35": "ECR_Ignore",
+       "gameTraceChannel36": "ECR_Ignore",
+       "gameTraceChannel37": "ECR_Ignore",
+       "gameTraceChannel38": "ECR_Ignore",
+       "gameTraceChannel39": "ECR_Ignore",
+       "gameTraceChannel4": "ECR_Ignore",
+       "gameTraceChannel40": "ECR_Ignore",
+       "gameTraceChannel41": "ECR_Ignore",
+       "gameTraceChannel42": "ECR_Ignore",
+       "gameTraceChannel43": "ECR_Ignore",
+       "gameTraceChannel44": "ECR_Ignore",
+       "gameTraceChannel45": "ECR_Ignore",
+       "gameTraceChannel46": "ECR_Ignore",
+       "gameTraceChannel47": "ECR_Ignore",
+       "gameTraceChannel48": "ECR_Ignore",
+       "gameTraceChannel49": "ECR_Ignore",
+       "gameTraceChannel5": "ECR_Ignore",
+       "gameTraceChannel50": "ECR_Ignore",
+       "gameTraceChannel6": "ECR_Ignore",
+       "gameTraceChannel7": "ECR_Ignore",
+       "gameTraceChannel8": "ECR_Ignore",
+       "gameTraceChannel9": "ECR_Ignore",
+       "pawn": "ECR_Ignore",
+       "physicsBody": "ECR_Ignore",
+       "vehicle": "ECR_Ignore",
        "visibility": "ECR_Ignore",
-       "worldDynamic": "ECR_Block",
+       "worldDynamic": "ECR_Ignore",
        "worldStatic": "ECR_Block"
       }
      },
@@ -8139,7 +9639,7 @@
      "massScale": 1,
      "maxAngularVelocity": 3600,
      "maxDepenetrationVelocity": 0,
-     "objectType": "ECC_WorldStatic",
+     "objectType": "ECC_WorldDynamic",
      "physMaterialOverride": null,
      "physicsBlendWeight": 0,
      "positionSolverIterationCount": 8,
@@ -8164,11 +9664,8 @@
      "data": []
     },
     "detailMode": "DM_Low",
-    "distanceFieldIndirectShadowMinVisibility": 0.10000000149011612,
-    "distanceFieldSelfShadowBias": 0,
     "excludeFromHLODLevels": 0,
     "firstPersonPrimitiveType": "None",
-    "forcedLodModel": 0,
     "hLODBatchingPolicy": "None",
     "indirectLightingCacheQuality": "ILCQ_Point",
     "lDMaxDrawDistance": 0,
@@ -8178,40 +9675,9 @@
      "bChannel2": false
     },
     "lightmapType": "Default",
-    "lightmassSettings": {
-     "bShadowIndirectOnly": false,
-     "bUseEmissiveForStaticLighting": false,
-     "bUseTwoSidedLighting": false,
-     "bUseVertexNormalForHemisphereGather": false,
-     "diffuseBoost": 1,
-     "emissiveBoost": 1,
-     "emissiveLightExplicitInfluenceRadius": 0,
-     "emissiveLightFalloffExponent": 8,
-     "fullyOccludedSamplesFraction": 1
-    },
-    "materialCacheTileCount": {
-     "x": 8,
-     "y": 8
-    },
-    "materialCacheUVCoordinateIndex": 0,
-    "materialCacheUVRegion": {
-     "bIsValid": true,
-     "max": {
-      "x": 1,
-      "y": 1
-     },
-     "min": {
-      "x": 0,
-      "y": 0
-     }
-    },
-    "materialSlotsOverlayMaterial": [],
-    "meshPaintTexture": null,
+    "lineThickness": 0,
     "minDrawDistance": 0,
-    "minLOD": 0,
     "mobility": "Movable",
-    "nanitePixelProgrammableDistance": 0,
-    "navAreaClass": null,
     "onBeginCursorOver": "()",
     "onClicked": "()",
     "onComponentActivated": "()",
@@ -8232,14 +9698,6 @@
     "onTouchEnded": "()",
     "onTouchEntered": "()",
     "onTouchExited": "()",
-    "overlayMaterial": null,
-    "overlayMaterialMaxDrawDistance": 0,
-    "overriddenLightMapRes": 64,
-    "overriddenMeshPaintTextureCoordinateIndex": 0,
-    "overriddenMeshPaintTextureResolution": 0,
-    "overrideMaterials": [
-     "/Game/mats/MI_FireBall.MI_FireBall"
-    ],
     "physicsVolumeChangedDelegate": "()",
     "primaryComponentTick": {
      "bAllowTickOnDedicatedServer": true,
@@ -8263,28 +9721,26 @@
      "yaw": 0
     },
     "relativeScale3D": {
-     "x": 0.20000000298023224,
-     "y": 0.20000000298023224,
-     "z": 0.20000000298023224
+     "x": 1,
+     "y": 1,
+     "z": 1
     },
     "runtimeVirtualTextures": [],
     "shadowCacheInvalidationBehavior": "Auto",
-    "staticMesh": "/Engine/EngineMeshes/Sphere.Sphere",
-    "streamingDistanceMultiplier": 1,
-    "subobject": "StaticMeshComponent",
+    "shapeColor": {
+     "a": 1,
+     "b": 0,
+     "g": 0,
+     "r": 1
+    },
+    "sphereRadius": 4,
+    "subobject": "SphereComponent",
     "translucencySortDistanceOffset": 0,
     "translucencySortPriority": 0,
     "virtualTextureCullMips": 0,
     "virtualTextureLodBias": 0,
     "virtualTextureMinCoverage": 0,
-    "virtualTextureRenderPassType": "Exclusive",
-    "wireframeColorOverride": {
-     "a": 1,
-     "b": 1,
-     "g": 1,
-     "r": 1
-    },
-    "worldPositionOffsetDisableDistance": 0
+    "virtualTextureRenderPassType": "Exclusive"
    },
    "runtimeGrid": "None",
    "spawnCollisionHandlingMethod": "AdjustIfPossibleButDontSpawnIfColliding",
