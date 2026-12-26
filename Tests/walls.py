@@ -9,6 +9,8 @@ is started by hand.
   gone          and the shot never gets past the wall's near side
   box           nor does it reach someone behind a box 2 m high
   platform      but it clears the edge of one 1 m high, and hits who stands on it
+  door_shut     nothing gets through the boss's locked door either way (the player outside)
+  door_open     and once it is open, the same shots hit
 """
 import json
 
@@ -53,6 +55,17 @@ def shot(who, at, target, seconds=2.4):
     for path in tool("actors_of_class", class_path=SHOT):
         tool("destroy_actor", actor_path=path)
     return dict(lost=lost, seen=[round(min(way)), round(max(way))] if way else None)
+
+
+def through_the_door(level):
+    """The boss's door, from 2 m outside it to 2 m inside: (outside, inside)."""
+    sx, sy = level["tile_size"]
+    door = next(d["at"] for d in level["doors"] if d["locked"])
+    boss = next(t["coord"] for t in level["tiles"] if "Boss" in t["map"])
+    axis = 0 if abs(door[0] / sx % 1 - 0.5) < 0.1 else 1  # it stands on the edge between two tiles
+    way = 1 if boss[axis] * level["tile_size"][axis] > door[axis] else -1
+    spot = lambda off: tuple(v + (off * way if i == axis else 0.0) for i, v in enumerate(door))
+    return spot(-200.0), spot(200.0)
 
 
 def behind_a_box(level):
@@ -102,5 +115,13 @@ def suite(ctx):
     check("box", 195 <= high <= 205 and all(s["seen"] and not s["lost"] for s in seen.values()), dict(near=near, far=far, high=high, **seen))
     seen = {w: shot(w, (50.0, -800.0), (250.0, -800.0)) for w in who}
     check("platform", all(s["lost"] > 0 for s in seen.values()), seen)
+    outside, inside = through_the_door(level)
+    both = lambda: {w: shot(w, *((outside, inside) if w == "player" else (inside, outside))) for w in who}
+    seen = both()
+    check("door_shut", not any(s["lost"] for s in seen.values()), dict(outside=outside, inside=inside, **seen))
+    tool("add_fact", tag="fact.bosskey", count=1)
+    wait_game(0.5)
+    seen = both()
+    check("door_open", all(s["lost"] > 0 for s in seen.values()), dict(doors=[d for d in tool("level_state")["doors"] if not d["open"]], **seen))
     (ctx.out / "walls.json").write_text(json.dumps(record, indent=1))
     return {"ok": not problems, "checks": checks, "problems": problems, "files": {}}
