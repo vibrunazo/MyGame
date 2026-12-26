@@ -80,9 +80,10 @@ def suite(ctx):
 
     level = start_run(6032)
     kd.PLAYER[0] = next(c["path"] for c in tool("list_characters") if c["team"] == 0)
+    # killed, not taken away: a room sets all of its enemies on the player at the first hit in it, and would look for them
     for c in tool("list_characters"):
         if c["team"] != 0:
-            tool("destroy_actor", actor_path=c["path"])
+            tool("kill_character", actor_path=c["path"])
     tool("learn_item_abilities", item_asset_path=FIREBALL)
     who = ["player", *SHOOTERS]
     here = lambda away: (WALL - away, Y)
