@@ -390,7 +390,7 @@ def gunner():
     """His shot: an attack within the parry's reach and a straight retreat are answered with it, as he answers them, and a
     player who only waits is shot at too. After a shot of his own choosing he stands still; then he walks round, slowly."""
     b = _Boss2Moves()
-    sees = dict(bRequiresLineOfSight=True)
+    sees = dict(LineOfSight="Clear")
     parry = b.combo("Shoot the attacker", [b.use("Shot")], Conditions=b.attacked(), bReaction=True, Cooldown=4.0)
     runner = b.combo("Shoot the runner", [b.use("Shot")], bReaction=True, Cooldown=4.0,
                      Conditions=[_trigger(MinRange=B2["runner"][0], MaxRange=B2["runner"][1], TargetMotion="Retreating", **sees)])
