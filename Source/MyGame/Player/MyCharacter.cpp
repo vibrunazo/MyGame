@@ -854,8 +854,13 @@ void AMyCharacter::OnDelayedLaunch2()
 {
 	float rx = FMath::RandRange(-100.f, 100.f);
 	float ry = FMath::RandRange(-100.f, 100.f);
-	GetMesh()->AddImpulse(FVector(8.0f*rx, 8.0f*ry, 2200.0f + 5.f*rx), NAME_None, true);
-	GetMesh()->AddForce(FVector(800.0f*rx, 800.0f*ry, 200000.0f), NAME_None, true);
+	// a body a kick has already sent flying isn't thrown on top of that, and one killed while the kick still pushed it, which
+	// nothing slows down as it does the living, keeps no more than a kick's flight
+	const FVector Speed = GetMesh()->GetPhysicsLinearVelocity();
+	const float Share = FMath::GetMappedRangeValueClamped(DeathThrowFades, FVector2D(1.0, 0.0), Speed.Size());
+	if (Speed.Size() > DeathThrowFades.Y) GetMesh()->SetAllPhysicsLinearVelocity(Speed.GetClampedToMaxSize(DeathThrowFades.Y));
+	GetMesh()->AddImpulse(Share * FVector(8.0f*rx, 8.0f*ry, 2200.0f + 5.f*rx), NAME_None, true);
+	GetMesh()->AddForce(Share * FVector(800.0f*rx, 800.0f*ry, 200000.0f), NAME_None, true);
 	// LaunchCharacter(FVector(200.f, 0.f, 5000.f), true, true);
 }
 void AMyCharacter::OnDelayedDeath()
