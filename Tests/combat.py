@@ -95,12 +95,13 @@ def thrown_body(check):
         try:
             lives = body(lambda e: kick)
             air = [body(lambda e, t=t: kick + kill(t)(e)) for t in ((0.47, 0.5, 0.53) if fps == 60 else ()) + (0.57, 0.65, 0.8)]  # the kick pushes him until 0.55
-            kicked, stands[fps] = body(lambda e: kick, health=1.0), [body(kill(0.2)) for _ in range(4)]
+            kicked, stands[fps] = body(lambda e: kick, health=1.0), [body(kill(0.2)) for _ in range(6)]
         finally:
             ue.call_tool(PLAY, "PopFixedStep", {})
         check(f"thrown_in_the_air_{fps}", all(far <= lives[0] * 1.15 and up <= lives[1] + 40 for far, up in air), dict(lives=lives, killed_in_the_air=air, killed_by_the_kick=kicked))
     up = {fps: sum(u for _, u in s) / len(s) for fps, s in stands.items()}
-    check("thrown_standing", all(u >= 100 for u in up.values()) and 0.7 <= up[30] / up[60] <= 1.4, dict(stands=stands, up=up))
+    # 170 cm on average, as before the throw was a speed (20 bodies at 60 frames a second; 434 at 30 then)
+    check("thrown_standing", all(130 <= u <= 210 for u in up.values()), dict(stands=stands, up=up))
 
 
 def fire_hands(check):

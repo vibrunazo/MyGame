@@ -286,6 +286,9 @@ public:
 	class USoundBase* AggroSound;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
 	class USoundBase* DeathSound;
+	// The speed (cm/s) death throws its body's hips at: sideways at most, either way, and up. The rest of it hangs on them
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
+	FVector2D DeathThrow = FVector2D(2130.0, 5350.0);
 	// How fast (cm/s) its body already flies when death throws it: up to the first it gets the whole throw, from the
 	// second on none, and less and less in between (issue #23)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")

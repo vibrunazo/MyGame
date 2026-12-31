@@ -855,8 +855,8 @@ void AMyCharacter::OnDie()
 
 void AMyCharacter::OnDelayedLaunch2()
 {
-	float rx = FMath::RandRange(-100.f, 100.f);
-	float ry = FMath::RandRange(-100.f, 100.f);
+	const float X = FMath::RandRange(-1.f, 1.f);
+	const float Y = FMath::RandRange(-1.f, 1.f);
 	// how fast the body flies as a whole: right after a hit its parts still go every way
 	FVector Speed = FVector::ZeroVector;
 	float Mass = 0.f;
@@ -871,7 +871,7 @@ void AMyCharacter::OnDelayedLaunch2()
 	// a body a kick has already sent flying isn't thrown on top of that
 	const float Share = FMath::GetMappedRangeValueClamped(DeathThrowFades, FVector2D(1.0, 0.0), Speed.Size());
 	// a change of the hips' speed, not a force, which lasts a frame and throws twice as hard at half the frame rate
-	GetMesh()->AddImpulse(Share * FVector(21.3f*rx, 21.3f*ry, 5530.0f + 5.f*rx), NAME_None, true);
+	GetMesh()->AddImpulse(Share * FVector(DeathThrow.X * X, DeathThrow.X * Y, DeathThrow.Y), NAME_None, true);
 	// LaunchCharacter(FVector(200.f, 0.f, 5000.f), true, true);
 }
 void AMyCharacter::OnDelayedDeath()
