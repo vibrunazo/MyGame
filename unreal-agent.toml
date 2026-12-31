@@ -44,6 +44,11 @@ kind = "pie"
 run = "Tests/knockdown.py:suite"    # knocked down by certain moves and by too many stuns, on the floor, the ways up
 
 [[suite]]
+name = "combat"
+kind = "pie"
+run = "Tests/combat.py:suite"       # a jump in an attack, a killed attacker, a thrown body, the fire fists, effects' bars, a big floor
+
+[[suite]]
 name = "touch"
 kind = "pie"
 run = "Tests/touch.py:suite"        # a phone's fingers: the stick, the buttons, the pause menu, the switch from other devices

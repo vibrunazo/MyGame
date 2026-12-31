@@ -95,7 +95,8 @@ def play(inputs, duration, *enemies):
 
 
 class Watched:
-    """A character's frames: [t, x, y, z, yaw, montage:section, health, bones the physics moves, the lower toe joint's height]."""
+    """A character's frames: [t, x, y, z, yaw, montage:section, health, bones the physics moves, the lower toe joint's height,
+    where the pelvis is]."""
 
     def __init__(self, rows):
         self.rows = rows

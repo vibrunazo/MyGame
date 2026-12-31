@@ -49,6 +49,12 @@ def _toes(char):
     return round(min(mesh.get_socket_location(toe).z for toe in ("ball_l", "ball_r")), 1) if mesh else 0.0
 
 
+def _body(char):
+    """Where a character's body is, by its pelvis: once it is dead the physics takes it away from its capsule."""
+    at = char.get_editor_property("mesh").get_socket_location("pelvis") if char else unreal.Vector()
+    return [round(at.x, 1), round(at.y, 1), round(at.z, 1)]
+
+
 def _tl_start(world):
     """Starts an armed timeline: the seeds, the recorder and the clock, between two world ticks."""
     sp = _tl["spec"]
@@ -159,7 +165,7 @@ def _tl_tick(delta_seconds):
                                                 round(loc.x, 1), round(loc.y, 1), round(loc.z, 2),
                                                 bool(player.get_movement_component().is_falling())])
         for path in spec.get("watch", []):
-            # one row per frame per watched character, unrounded: [t, x, y, z, yaw, montage:section, health, loose limbs, lower toe joint]
+            # one row per frame per watched character, unrounded: [t, x, y, z, yaw, montage:section, health, loose limbs, lower toe joint, body]
             c = _char(path)
             ca = c.get_editor_property("mesh").get_anim_instance() if c else None
             cm = ca.get_current_active_montage() if ca else None
@@ -167,7 +173,7 @@ def _tl_tick(delta_seconds):
             rec.setdefault("watch", {}).setdefault(path, []).append(
                 [now, l.x, l.y, l.z, c.get_actor_rotation().yaw if c else 0.0,
                  f"{cm.get_name()}:{ca.montage_get_current_section(cm)}" if cm else "",
-                 json.loads(MyGameTools.character_state(path))["health"] if c else 0.0, _loose(c), _toes(c)])
+                 json.loads(MyGameTools.character_state(path))["health"] if c else 0.0, _loose(c), _toes(c), _body(c)])
         if now >= spec["duration"]:
             _tl["phase"], _tl["settle_from"] = "settle", now
     elif _tl["phase"] == "settle":
@@ -974,11 +980,12 @@ class MyGameTools(unreal.ToolsetDefinition):
 
     @toolset_registry.tool_call
     @staticmethod
-    def run_action(action: str) -> str:
+    def run_action(action: str, floor: int = 0) -> str:
         """Calls the game instance's run flow, as the menu buttons do.
 
         Args:
-            action: start_new_run, next_floor or quit_to_main_menu.
+            action: start_new_run, next_floor, go_to_floor (the dev command GoToFloor) or quit_to_main_menu.
+            floor: go_to_floor's number.
 
         Returns:
             JSON {"called": action}.
@@ -986,9 +993,9 @@ class MyGameTools(unreal.ToolsetDefinition):
         world = _pie_world()
         if not world:
             raise RuntimeError("PIE is not running")
-        if action not in ("start_new_run", "next_floor", "quit_to_main_menu"):
+        if action not in ("start_new_run", "next_floor", "go_to_floor", "quit_to_main_menu"):
             raise ValueError(f"unknown action {action}")
-        getattr(unreal.GameplayStatics.get_game_instance(world), action)()
+        getattr(unreal.GameplayStatics.get_game_instance(world), action)(*([floor] if action == "go_to_floor" else []))
         return json.dumps({"called": action})
 
     @toolset_registry.tool_call
@@ -1057,7 +1064,7 @@ class MyGameTools(unreal.ToolsetDefinition):
             spec: JSON {"dummy": actor path or null, "duration": game seconds, "trace": true for a per-frame trace
                 [t, montage section, dummy health, player-dummy distance,
                 player time dilation, montage position], "watch": [actor paths] recorded every frame unrounded
-                ([t, x, y, z, yaw, montage:section, health, bones the physics moves]), "seed": seed_random's seed, set as the
+                ([t, x, y, z, yaw, montage:section, health, bones the physics moves, lower toe joint, pelvis]), "seed": seed_random's seed, set as the
                 timeline starts and again at the start of every tick from the seed and the tick's number
                 (SeedEveryTickForTest), and the current state of the run's shared stream, which loot draws from,
                 "step_seed": the uneven fixed step in force (PushFixedStep with longFrameEvery) restarts its pattern
@@ -1750,7 +1757,8 @@ class MyGameTools(unreal.ToolsetDefinition):
             actor_path: Full path of a MyCharacter in the PIE world (see list_characters).
 
         Returns:
-            JSON list of bars: widget class, parent panel, effect UI name, icon texture and color.
+            JSON list of bars: widget class, whether it is up, how full it is drawn (only a rendering editor draws it), icon
+            texture and color.
         """
         char = unreal.find_object(None, actor_path)
         if not char:
@@ -1759,21 +1767,13 @@ class MyGameTools(unreal.ToolsetDefinition):
         if not widget:
             return json.dumps({"error": "health bar widget not created"})
         bars = []
-        for handle, bar in widget.get_editor_property("map_of_bars").items():
-            if not bar:
-                bars.append({"bar": None})  # effects without UI data get no bar
-                continue
-            entry = {"bar": bar.get_class().get_name(), "in_panel": bool(bar.get_parent())}
-            with contextlib.suppress(Exception):
-                ui = bar.get_editor_property("BuffUI")  # the widget's variable: the effect's UI data component
-                buff = ui.get_buff_ui() if ui else None
-                if buff:
-                    icon = buff.get_editor_property("icon")
-                    res = icon.get_editor_property("resource_object")
-                    entry.update({"ui_class": ui.get_class().get_name(), "name": str(buff.get_editor_property("name")),
-                                  "icon": res.get_path_name() if res else None,
-                                  "color": str(buff.get_editor_property("color"))})
-            bars.append(entry)
+        for bar in widget.get_editor_property("durations").values():
+            icon = bar.get_editor_property("buff_icon")
+            res = icon.get_editor_property("brush").get_editor_property("resource_object")
+            bars.append({"bar": bar.get_class().get_name(), "in_panel": bool(bar.get_parent()),
+                         "full": round(bar.get_editor_property("Bar").get_editor_property("percent"), 3),
+                         "icon": res.get_path_name() if res else None,
+                         "color": str(icon.get_editor_property("color_and_opacity"))})
         return json.dumps(bars)
 
     @toolset_registry.tool_call
