@@ -152,7 +152,22 @@ void AMyPlayerController::PressJumpOrDash(FVector2D Held)
     if (!MyChar) return;
     const FJumpOrDash Does = AutoTarget->ChooseJumpOrDash(Held);
     if (!Does.bJump) OnDash(FInputActionValue(Held));
+    else if (MyChar->IsHeldByAttack()) JumpWaiting = EJumpWaiting::JumpOrDash;
     else if (Does.Landing) MyChar->JumpTo(*Does.Landing);
+    else MyChar->Jump();
+}
+
+void AMyPlayerController::PlayerTick(float DeltaTime)
+{
+    Super::PlayerTick(DeltaTime);
+    AMyCharacter* MyChar = GetControlledChar();
+    if (JumpWaiting == EJumpWaiting::None || (MyChar && MyChar->IsHeldByAttack())) return;
+    const EJumpWaiting Waited = JumpWaiting;
+    JumpWaiting = EJumpWaiting::None;
+    if (!MyChar) return;
+    // where the leap goes is chosen again: the hit may have thrown its target. It waited to jump, so it never dashes
+    const FJumpOrDash Does = Waited == EJumpWaiting::JumpOrDash ? AutoTarget->ChooseJumpOrDash(MyChar->GetHeldDirection()) : FJumpOrDash();
+    if (Does.Landing) MyChar->JumpTo(*Does.Landing);
     else MyChar->Jump();
 }
 
@@ -227,12 +242,15 @@ void AMyPlayerController::Jump()
 {
     UpdateHUDAbilityKey(EInput::Jump, true);
     AMyCharacter* MyChar = GetPawn<AMyCharacter>();
-    if (MyChar) MyChar->Jump();
+    if (!MyChar) return;
+    if (MyChar->IsHeldByAttack()) JumpWaiting = EJumpWaiting::Jump;
+    else MyChar->Jump();
 }
 
 void AMyPlayerController::StopJump()
 {
     UpdateHUDAbilityKey(EInput::Jump, false);
+    JumpWaiting = EJumpWaiting::None;
     AMyCharacter* MyChar = GetPawn<AMyCharacter>();
     if (MyChar) MyChar->StopJumping();
 }

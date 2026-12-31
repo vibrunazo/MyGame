@@ -184,6 +184,9 @@ private:
 	// The controls written on the start room's floor (the persistent map's only texts): the keys, or TouchInstructions
 	void ShowInstructions(bool bTouch);
 	FText KeyInstructions;
+	// A jump pressed in an attack that hasn't hit waits while its button is held, as a move's press does (issue #39)
+	enum class EJumpWaiting : uint8 { None, Jump, JumpOrDash };
+	EJumpWaiting JumpWaiting = EJumpWaiting::None;
 	// Holds an action at Value, as a key or a stick would, until called with bHeld = false
 	void HoldAction(const UInputAction* Action, FVector2D Value, bool bHeld);
 	void OnEnterBackground();
@@ -195,6 +198,7 @@ protected:
 	// The player's character gets the attack tokens enemies on patterns take (Ass Step 7): one, kept until death
 	void OnPossess(APawn* InPawn) override;
 	virtual void SetupInputComponent() override;
+	void PlayerTick(float DeltaTime) override;
 	// Every key, button and stick reaches the controller here first: the last one pressed says which device is in use
 	virtual bool InputKey(const FInputKeyEventArgs& Params) override;
 	virtual bool InputTouch(const FTouchId TouchId, const ETouchType::Type Type, const FVector2D& TouchLocation, const float Force, const uint64 Timestamp) override;

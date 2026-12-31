@@ -57,6 +57,8 @@ public:
 
 	void Tick(float DeltaSeconds) override;
 	void Jump() override;
+	/** In the middle of an attack that hasn't hit: a jump can't cut it, one that has hit gives way to a jump (issue #39). */
+	bool IsHeldByAttack() const;
 	void FellOutOfWorld(const UDamageType& dmgType) override;
 	void OnConstruction(const FTransform& Transform) override;
 	void MoveBlockedBy(const FHitResult& Impact) override;
@@ -312,6 +314,8 @@ public:
 	/** Base look up/down rate, in deg/sec. Other scaling may affect final rate. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category=Camera)
 	float BaseLookUpRate;
+protected:
+	bool CanJumpInternal_Implementation() const override;
 private:
 	
 	void OnDelayedDeath();

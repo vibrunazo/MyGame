@@ -378,6 +378,17 @@ void AMyCharacter::Jump()
 	Super::Jump();
 }
 
+bool AMyCharacter::IsHeldByAttack() const
+{
+	return AbilitySystem && AbilitySystem->HasMatchingGameplayTag(AssTags::State_Attacking)
+		&& !AbilitySystem->HasMatchingGameplayTag(AssTags::Combo_CanCancel);
+}
+
+bool AMyCharacter::CanJumpInternal_Implementation() const
+{
+	return Super::CanJumpInternal_Implementation() && !IsHeldByAttack();
+}
+
 void AMyCharacter::JumpTo(const FVector& Point)
 {
 	UCharacterMovementComponent* Move = GetCharacterMovement();
