@@ -6,7 +6,7 @@
 #include "VolumeOptions.generated.h"
 
 UENUM(BlueprintType)
-enum class EVolume : uint8
+enum class EVolumeKind : uint8
 {
 	Music,
 	// Every sound that isn't music: the project's default sound class
@@ -27,10 +27,10 @@ public:
 	void Deinitialize() override;
 
 	UFUNCTION(BlueprintPure, Category = "Volume")
-	float GetVolume(EVolume Volume) const { return Volume == EVolume::Music ? Music : Effects; }
+	float GetVolume(EVolumeKind Volume) const { return Volume == EVolumeKind::Music ? Music : Effects; }
 	/** Heard at once; kept once SaveConfig is called. */
 	UFUNCTION(BlueprintCallable, Category = "Volume")
-	void SetVolume(EVolume Volume, float Value);
+	void SetVolume(EVolumeKind Volume, float Value);
 
 private:
 	void OnWorldStarts(const FActorsInitializedParams& Params);

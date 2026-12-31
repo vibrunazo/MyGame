@@ -17,9 +17,9 @@ void UVolumeOptions::Deinitialize()
 	Super::Deinitialize();
 }
 
-void UVolumeOptions::SetVolume(EVolume Volume, float Value)
+void UVolumeOptions::SetVolume(EVolumeKind Volume, float Value)
 {
-	(Volume == EVolume::Music ? Music : Effects) = FMath::Clamp(Value, 0.f, 1.f);
+	(Volume == EVolumeKind::Music ? Music : Effects) = FMath::Clamp(Value, 0.f, 1.f);
 	Apply(GetWorld());
 }
 

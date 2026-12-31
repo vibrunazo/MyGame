@@ -328,7 +328,7 @@ class MyGameTools(unreal.ToolsetDefinition):
         """
         game = unreal.GameplayStatics.get_game_instance(_pie_world())
         options = next(o for o in unreal.ObjectIterator(unreal.VolumeOptions) if o.get_outer() == game)
-        kinds = {"music": unreal.Volume.MUSIC, "effects": unreal.Volume.EFFECTS}
+        kinds = {"music": unreal.VolumeKind.MUSIC, "effects": unreal.VolumeKind.EFFECTS}
         for name, value in (("music", music), ("effects", effects)):
             if value >= 0.0:
                 options.set_volume(kinds[name], value)

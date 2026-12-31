@@ -14,8 +14,8 @@ void UOptionsMenu::NativeConstruct()
 {
 	Super::NativeConstruct();
 	const UVolumeOptions* Volumes = GetGameInstance()->GetSubsystem<UVolumeOptions>();
-	MusicSlider->SetValue(Volumes->GetVolume(EVolume::Music));
-	EffectsSlider->SetValue(Volumes->GetVolume(EVolume::Effects));
+	MusicSlider->SetValue(Volumes->GetVolume(EVolumeKind::Music));
+	EffectsSlider->SetValue(Volumes->GetVolume(EVolumeKind::Effects));
 	MusicSlider->OnValueChanged.AddUniqueDynamic(this, &UOptionsMenu::OnMusicChanged);
 	EffectsSlider->OnValueChanged.AddUniqueDynamic(this, &UOptionsMenu::OnEffectsChanged);
 	EffectsSlider->OnMouseCaptureEnd.AddUniqueDynamic(this, &UOptionsMenu::PlayEffectsSample);
@@ -54,14 +54,14 @@ void UOptionsMenu::Close()
 
 void UOptionsMenu::OnMusicChanged(float Value)
 {
-	GetGameInstance()->GetSubsystem<UVolumeOptions>()->SetVolume(EVolume::Music, Value);
+	GetGameInstance()->GetSubsystem<UVolumeOptions>()->SetVolume(EVolumeKind::Music, Value);
 	if (MusicSample && !MusicSampleRef && !URunSubsystem::GetFloorBuilder(this)) MusicSampleRef = UGameplayStatics::SpawnSound2D(this, MusicSample);
 	ShowVolumes();
 }
 
 void UOptionsMenu::OnEffectsChanged(float Value)
 {
-	GetGameInstance()->GetSubsystem<UVolumeOptions>()->SetVolume(EVolume::Effects, Value);
+	GetGameInstance()->GetSubsystem<UVolumeOptions>()->SetVolume(EVolumeKind::Effects, Value);
 	// a drag plays it once, where it ends
 	if (!EffectsSlider->HasMouseCapture()) PlayEffectsSample();
 	ShowVolumes();
