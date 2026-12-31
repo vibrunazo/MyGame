@@ -2,7 +2,9 @@
 
 
 #include "MyHealthBar.h"
+#include "DurationBarWidget.h"
 
+#include "Components/VerticalBox.h"
 #include "GameplayEffect.h"
 
 void UMyHealthBar::GetRatioFromHealth(float NewHealth)
@@ -15,20 +17,18 @@ float UMyHealthBar::GetHealth()
     return Health;
 }
 
-/// <summary>
-/// Adds a new Duration Bar to the panel of bars in this Health Bar.
-/// </summary>
-/// <param name="Duration"></param>
-/// <param name="ActiveEffectHandle"></param>
-void UMyHealthBar::AddDurationToHealthBar(float Duration, const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle ActiveEffectHandle)
+void UMyHealthBar::AddDuration(const UAbilitySystemComponent* AbilitySystem, const FActiveGameplayEffect& Effect)
 {
-    UUserWidget** OldWidget = MapOfBars.Find(ActiveEffectHandle);
-    if (OldWidget)
-    {
-        BP_ResetDurationBar(Duration, *OldWidget);
-        return;
-    }
-    const UMyGameplayEffectUIData* MyUI = EffectSpec.Def->FindComponent<UMyGameplayEffectUIData>();
-    UUserWidget* NewWidget = BP_AddNewDurationBar(Duration, MyUI);
-    MapOfBars.Add(ActiveEffectHandle, NewWidget);
+    const UMyGameplayEffectUIData* UIData = Effect.Spec.Def->FindComponent<UMyGameplayEffectUIData>();
+    if (!UIData || !DurationBar || Durations.Contains(Effect.Handle)) return;
+    UDurationBarWidget* Bar = CreateWidget<UDurationBarWidget>(this, DurationBar);
+    Bar->SetEffect(AbilitySystem, Effect, *UIData);
+    PanelOfDurations->AddChildToVerticalBox(Bar);
+    Durations.Add(Effect.Handle, Bar);
+}
+
+void UMyHealthBar::RemoveDuration(FActiveGameplayEffectHandle Handle)
+{
+    TObjectPtr<UDurationBarWidget> Bar;
+    if (Durations.RemoveAndCopyValue(Handle, Bar) && Bar) Bar->RemoveFromParent();
 }

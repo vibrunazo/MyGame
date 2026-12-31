@@ -106,8 +106,6 @@ public:
 	void Dash(FVector2D Direction);
 	UFUNCTION(BlueprintCallable, Category = Abilities)
 	void UpdateHealthBar();
-	UFUNCTION(BlueprintCallable, Category = Abilities)
-	void AddDurationToHealthBar(float Duration, const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle ActiveEffectHandle);
 	/*UPROPERTY(BlueprintAssignable, Category="Abilities")
 	FHealthUpdateSignature OnUpdatedHealth;*/
 	// The AI controller's perception saw SeenPawn (players only)
@@ -204,6 +202,7 @@ public:
 	void OnRotSpeedChange(const FOnAttributeChangeData& Data);
 	void UpdateRotationRate();
 	void OnEffectApplied(UAbilitySystemComponent* SourceComp, const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle ActiveEffect);
+	void OnEffectRemoved(const FActiveGameplayEffect& Effect);
 	void RemoveOutline();
 
 	UAbilitySystemComponent* GetAbilitySystemComponent() const override;

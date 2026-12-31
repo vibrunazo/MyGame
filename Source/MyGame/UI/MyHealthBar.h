@@ -26,16 +26,21 @@ public:
 	void GetRatioFromHealth(float Health);
 	UFUNCTION(BlueprintCallable)
 	float GetHealth();
-	UFUNCTION(BlueprintImplementableEvent)
-	UUserWidget* BP_AddNewDurationBar(float Duration, const class UMyGameplayEffectUIData* UIData);
-	UFUNCTION(BlueprintImplementableEvent)
-	void BP_ResetDurationBar(float Duration, UUserWidget* BarRef);
-	void AddDurationToHealthBar(float Duration, const FGameplayEffectSpec& EffectSpec, struct FActiveGameplayEffectHandle ActiveEffectHandle);
+	/** A bar for how long an effect still lasts, until RemoveDuration; none for an effect with no UI data. */
+	void AddDuration(const class UAbilitySystemComponent* AbilitySystem, const FActiveGameplayEffect& Effect);
+	void RemoveDuration(FActiveGameplayEffectHandle Handle);
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category ="HealthBar")
 	float Health;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HealthBar")
-	TMap<struct FActiveGameplayEffectHandle, UUserWidget*> MapOfBars;
-	
+	UPROPERTY(EditDefaultsOnly, Category = "HealthBar")
+	TSubclassOf<class UDurationBarWidget> DurationBar;
+
+protected:
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<class UVerticalBox> PanelOfDurations;
+
+private:
+	UPROPERTY(BlueprintReadOnly, Category = "HealthBar", meta = (AllowPrivateAccess))
+	TMap<FActiveGameplayEffectHandle, TObjectPtr<UDurationBarWidget>> Durations;
 };

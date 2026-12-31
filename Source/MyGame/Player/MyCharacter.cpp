@@ -247,6 +247,7 @@ void AMyCharacter::BeginPlay()
 	AbilitySystem->GetGameplayAttributeValueChangeDelegate(Attributes->GetMoveSpeedAttribute()).AddUObject(this, &AMyCharacter::OnSpeedChange);
 	AbilitySystem->GetGameplayAttributeValueChangeDelegate(AttributeSetBase->GetRotSpeedAttribute()).AddUObject(this, &AMyCharacter::OnRotSpeedChange);
 	AbilitySystem->OnGameplayEffectAppliedDelegateToSelf.AddUObject(this, &AMyCharacter::OnEffectApplied);
+	AbilitySystem->OnAnyGameplayEffectRemovedDelegate().AddUObject(this, &AMyCharacter::OnEffectRemoved);
 	// if (IsPlayerControlled()) 
 	// {
 	// 	Team = 1;
@@ -691,17 +692,6 @@ void AMyCharacter::UpdateHealthBar()
 
 }
 
-
-void AMyCharacter::AddDurationToHealthBar(float Duration, const FGameplayEffectSpec& EffectSpec, FActiveGameplayEffectHandle ActiveEffectHandle)
-{
-	UUserWidget* Widget = HealthBarComp->GetUserWidgetObject();
-	UMyHealthBar* HealthBar = Cast<UMyHealthBar>(Widget);
-	if (HealthBar)
-	{
-		HealthBar->AddDurationToHealthBar(Duration, EffectSpec, ActiveEffectHandle);
-	}
-}
-
 void AMyCharacter::OnSpeedChange(const FOnAttributeChangeData& Data)
 {
 	GetCharacterMovement()->MaxWalkSpeed = Attributes->GetMoveSpeed();
@@ -730,11 +720,13 @@ void AMyCharacter::OnEffectApplied(UAbilitySystemComponent* SourceComp, const FG
 	//UE_LOG(LogTemp, Warning, TEXT("On Effect Applied of duration: %f"), Duration);
 	// a knockdown's stagger has no bar: it lasts until the character is up (issue #52)
 	if (EffectSpec.Def->IsA<UAssStaggerEffect>()) return;
-	if (Duration > 1.f) AddDurationToHealthBar(Duration, EffectSpec, ActiveEffectHandle);
+	UMyHealthBar* HealthBar = Cast<UMyHealthBar>(HealthBarComp->GetUserWidgetObject());
+	if (HealthBar && Duration > 1.f) HealthBar->AddDuration(AbilitySystem, *ActiveEffect);
+}
 
-	auto ContextHandle = EffectSpec.GetEffectContext();
-	auto Context = ContextHandle.Get();
-
+void AMyCharacter::OnEffectRemoved(const FActiveGameplayEffect& Effect)
+{
+	if (UMyHealthBar* HealthBar = Cast<UMyHealthBar>(HealthBarComp->GetUserWidgetObject())) HealthBar->RemoveDuration(Effect.Handle);
 }
 
 FActiveGameplayEffectHandle AMyCharacter::OnGetHitByEffect(FGameplayEffectSpecHandle NewEffect)
