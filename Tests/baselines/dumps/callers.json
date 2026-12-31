@@ -15,7 +15,6 @@
  "AssHitBox.OnOwnerDestroyed": [],
  "MyCharacter.ActivateAbilityByInput": [],
  "MyCharacter.ActivateTemplateForTest": [],
- "MyCharacter.AddDurationToHealthBar": [],
  "MyCharacter.AddItemToInventory": [],
  "MyCharacter.Dash": [],
  "MyCharacter.FindAndRemoveOverlappingAbilities": [],
@@ -25,6 +24,8 @@
   "/Game/UI/WBP_GameOver :: EventGraph",
   "/Game/UI/WBP_PauseMenu :: EventGraph"
  ],
+ "MyCharacter.GetPunchSlash": [],
+ "MyCharacter.GetPunchWeakWoosh": [],
  "MyCharacter.GetSpeedMultiplier": [],
  "MyCharacter.GetTagsForTest": [],
  "MyCharacter.GetTargetEnemy": [],

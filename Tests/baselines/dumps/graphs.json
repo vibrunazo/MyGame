@@ -526,12 +526,10 @@
  "/Game/FX/GC_FireHands": {
   "graphs": {
    "EventGraph": "(event `self.ReceiveTick`\n  (params (DeltaSeconds :type \"Float (single-precision)\")))\n",
-   "OnActive": "(fn `OnActive`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _asmy_character (cast `MyCharacter` MyTarget))\n  (bind _mesh (`Character.Mesh` _asmy_character))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (bind _returnvalue (`NiagaraFunctionLibrary.SpawnSystemAttached` \"/Game/FX/FX_FireHands.FX_FireHands\" _mesh \"middle_01_r\" (0.0 0.0 0.0) (struct) \"SnapToTarget\" true))\n      (set `self.Part_rRef` _returnvalue)\n      (bind _returnvalue_2 (`NiagaraFunctionLibrary.SpawnSystemAttached` \"/Game/FX/FX_FireHands.FX_FireHands\" _mesh \"middle_01_l\" (0.0 0.0 0.0) (struct) \"SnapToTarget\" true))\n      (set `self.Part_lRef` _returnvalue_2))\n    (:`then_1`\n      (set `MyCharacter.PunchSlash` _asmy_character \"/Game/FX/FX_TrailFire.FX_TrailFire\"))\n    (:`then_2`\n      (set `MyCharacter.PunchWeakWoosh` _asmy_character \"/Game/Audio/FireWhoosh_Cue.FireWhoosh_Cue\"))\n    (:`then_3`\n      (return true))))\n",
-   "OnRemove": "(fn `OnRemove`\n  (params (MyTarget :type \"Actor Object Reference\") (Parameters :type \"GameplayCueParameters Structure (by ref)\"))\n  (returns (ReturnValue :type Boolean))\n  (bind _part_rref (`self.Part_rRef`))\n  (bind _part_lref (`self.Part_lRef`))\n  (`|ExecutionSequence`\n    (:`then_0`\n      (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _part_rref\n        (:`Is Valid`\n          (`ActorComponent.Deactivate` _part_rref))))\n    (:`then_1`\n      (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _part_lref\n        (:`Is Valid`\n          (`ActorComponent.Deactivate` _part_lref))))\n    (:`then_2`\n      (return true))))\n",
    "UserConstructionScript": "(fn `UserConstructionScript`)\n"
   },
   "kind": "Blueprint",
-  "parent": "/Script/GameplayAbilities.GameplayCueNotify_Actor"
+  "parent": "/Script/MyGame.PunchLookCue"
  },
  "/Game/FX/GC_Horns": {
   "graphs": {
@@ -650,12 +648,9 @@
   "parent": "/Script/UMG.UserWidget"
  },
  "/Game/UI/WBP_DurationBar": {
-  "graphs": {
-   "EventGraph": "(event `self.Construct`\n  (`self.SetIcon`)\n  (`self.ResetDuration` (`self.EffectDuration`))\n  (`self.PlayAnimation` (`self.IconIni`) 0.0 0))\n\n(event `ResetDuration`\n  (params (NewDuration :type \"Float (double-precision)\"))\n  (`|PlayAnimation` self (`self.BarDrain`) 0.0 1 \"Forward\" (/ 1.0 NewDuration)\n    (:`Finished`\n      (`self.RemoveFromParent`))))\n",
-   "SetIcon": "(fn `SetIcon`\n  (bind _buffui (`self.BuffUI`))\n  (bind (_name _description _color _icon) (break `BuffUI` (`MyGameplayEffectUIData.GetBuffUI` _buffui)))\n  (bind _bufficon (`self.BuffIcon`))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` _buffui\n    (:`Is Valid`\n      (`Image.SetBrush` _bufficon _icon)\n      (`Image.SetColorAndOpacity` _bufficon _color)\n      (`ProgressBar.SetFillColorAndOpacity` (`self.Bar`) _color))))\n"
-  },
+  "graphs": {},
   "kind": "WidgetBlueprint",
-  "parent": "/Script/UMG.UserWidget"
+  "parent": "/Script/MyGame.DurationBarWidget"
  },
  "/Game/UI/WBP_GameOver": {
   "graphs": {
@@ -674,8 +669,7 @@
  },
  "/Game/UI/WBP_Healthbar": {
   "graphs": {
-   "BP_AddNewDurationBar": "(fn `BP_AddNewDurationBar`\n  (params (Duration :type \"Float (single-precision)\") (UIData :type \"MyGameplayEffectUIData Object Reference\"))\n  (returns (ReturnValue :type \"UserWidget Object Reference\"))\n  (`/Engine/EditorBlueprintResources/StandardMacros.IsValid` UIData\n    (:`Is Valid`\n      (bind _returnvalue (`|CreateWidget` \"/Game/UI/WBP_DurationBar.WBP_DurationBar_C\" null Duration UIData))\n      (`VerticalBox.AddChildToVerticalBox` (`self.PanelOfDurations`) _returnvalue)\n      (return _returnvalue))))\n",
-   "EventGraph": "(event `self.PreConstruct`\n  (params (IsDesignTime :type Boolean)))\n\n(event `self.Construct`)\n\n(event `self.SetHealth`\n  (params (NewHealth :type \"Float (single-precision)\"))\n  (bind _thebar (`self.TheBar`))\n  (bind _output_get (set `self.Health` NewHealth))\n  (`self.SetHealthText` _output_get)\n  (`self.SetBarSizeFromHealth`)\n  (`ProgressBar.SetPercent` _thebar (`self.GetRatio`))\n  (`self.ScaleBar`)\n  (`ProgressBar.SetFillColorAndOpacity` _thebar (`self.GetCurrentColor`))\n  (`self.SetBarBgColor`))\n\n(event `self.SetMaxHealth`\n  (params (NewMaxHealth :type \"Float (single-precision)\"))\n  (set `self.PlayerMaxHealth` NewMaxHealth))\n\n(event `self.BP_ResetDurationBar`\n  (params (Duration :type \"Float (single-precision)\") (BarRef :type \"UserWidget Object Reference\"))\n  (bind _aswbp_duration_bar (cast `/Game/UI/WBP_DurationBar` BarRef))\n  (`/Game/UI/WBP_DurationBar.ResetDuration` _aswbp_duration_bar Duration))\n",
+   "EventGraph": "(event `self.PreConstruct`\n  (params (IsDesignTime :type Boolean)))\n\n(event `self.Construct`)\n\n(event `self.SetHealth`\n  (params (NewHealth :type \"Float (single-precision)\"))\n  (bind _thebar (`self.TheBar`))\n  (bind _output_get (set `self.Health` NewHealth))\n  (`self.SetHealthText` _output_get)\n  (`self.SetBarSizeFromHealth`)\n  (`ProgressBar.SetPercent` _thebar (`self.GetRatio`))\n  (`self.ScaleBar`)\n  (`ProgressBar.SetFillColorAndOpacity` _thebar (`self.GetCurrentColor`))\n  (`self.SetBarBgColor`))\n\n(event `self.SetMaxHealth`\n  (params (NewMaxHealth :type \"Float (single-precision)\"))\n  (set `self.PlayerMaxHealth` NewMaxHealth))\n",
    "GetColorFromLevel": "(fn `GetColorFromLevel`\n  (params (Level :type Integer))\n  (returns (Output :type \"LinearColor Structure (by ref)\"))\n  (bind _colors (`self.Colors`))\n  (return (`|GetArrayItem` _colors (`KismetMathLibrary.Clamp` Level 0 (- (`KismetArrayLibrary.Array_Length` _colors) 1)))))\n",
    "GetCurrentColor": "(fn `GetCurrentColor`\n  (returns (Colors :type \"LinearColor Structure\"))\n  (return (`self.GetColorFromLevel` (+ (`self.GetLevel`) 1))))\n",
    "GetLevel": "(fn `GetLevel`\n  (returns (ReturnValue :type Integer))\n  (return (`KismetMathLibrary.FFloor` (/ (`KismetMathLibrary.FMax` (- (`self.Health`) 1.0)) (`self.BarSize`)))))\n",
@@ -710,6 +704,11 @@
   },
   "kind": "WidgetBlueprint",
   "parent": "/Script/MyGame.MainMenu"
+ },
+ "/Game/UI/WBP_Options": {
+  "graphs": {},
+  "kind": "WidgetBlueprint",
+  "parent": "/Script/MyGame.OptionsMenu"
  },
  "/Game/UI/WBP_PauseMenu": {
   "graphs": {

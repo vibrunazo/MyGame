@@ -74,7 +74,6 @@
   "/Game/Blueprints/Chars/EWizard/AT_EWizard_Cast1"
  ],
  "/Game/Abilities/GE_Damage": [
-  "/Game/Blueprints/BP_MyGI",
   "/Game/Blueprints/Items/DA_ItemHeart"
  ],
  "/Game/Abilities/GE_Defense": [
@@ -97,7 +96,6 @@
   "/Game/Blueprints/Chars/EMelee1/AT_EMelee1_DamageEnemy1",
   "/Game/Blueprints/Chars/EMelee2/AT_EMelee2_DamageEnemy1",
   "/Game/Blueprints/Chars/EMelee3/AT_EMelee3_DamageEnemy2",
-  "/Game/FX/GC_FireHands",
   "/Game/FX/GC_OnFire"
  ],
  "/Game/Abilities/GE_FirePunch": [

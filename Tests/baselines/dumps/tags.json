@@ -1645,7 +1645,6 @@
    "/Game/Abilities/GE_Damage",
    "/Game/Abilities/GE_FireDot",
    "/Game/Blueprints/Items/DA_ItemHeart",
-   "/Game/FX/GC_FireHands",
    "/Game/FX/GC_OnFire"
   ],
   "children": [],

@@ -1292,6 +1292,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": "/Game/HumanVocalizations/HumanMaleC/Cues/voice_male_c_death_09_Cue1.voice_male_c_death_09_Cue1",
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -1760,6 +1764,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 100,
    "maxPoise": 4,
    "mesh": {
@@ -4190,6 +4195,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -4653,6 +4662,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 100,
    "maxPoise": 5,
    "mesh": {
@@ -11071,6 +11081,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": "/Game/HumanVocalizations/HumanMaleD/Cues/voice_male_d_death_02_Cue.voice_male_d_death_02_Cue",
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -11534,6 +11548,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 400,
    "maxPoise": 0,
    "mesh": {
@@ -14327,6 +14342,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": "/Game/HumanVocalizations/HumanMaleD/Cues/voice_male_d_death_02_Cue.voice_male_d_death_02_Cue",
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -14790,6 +14809,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 500,
    "maxPoise": 0,
    "mesh": {
@@ -17543,6 +17563,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -18011,6 +18035,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 200,
    "maxPoise": 5,
    "mesh": {
@@ -20753,6 +20778,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -21221,6 +21250,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 120,
    "maxPoise": 5,
    "mesh": {
@@ -23963,6 +23993,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -24431,6 +24465,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 80,
    "maxPoise": 5,
    "mesh": {
@@ -27173,6 +27208,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -27641,6 +27680,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 150,
    "maxPoise": 5,
    "mesh": {
@@ -30082,6 +30122,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -30562,6 +30606,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 100,
    "maxPoise": 5,
    "mesh": {
@@ -33003,6 +33048,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -33483,6 +33532,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 120,
    "maxPoise": 5,
    "mesh": {
@@ -35924,6 +35974,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -36404,6 +36458,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 70,
    "maxPoise": 5,
    "mesh": {
@@ -39146,6 +39201,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrowFades": {
+    "x": 100,
+    "y": 400
+   },
    "defaultUpdateOverlapsMethodDuringLevelStreaming": "OnlyUpdateMovable",
    "defense": 1,
    "doubleTapAxisDepth": 0.6000000238418579,
@@ -39614,6 +39673,7 @@
     },
     "subobject": "LootComponent"
    },
+   "maxDeathFlight": 700,
    "maxHealth": 60,
    "maxPoise": 5,
    "mesh": {
