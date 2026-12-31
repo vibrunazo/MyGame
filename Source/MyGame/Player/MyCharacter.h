@@ -26,6 +26,20 @@
 
 
 
+// What an effect lends a character's punches: the trail they leave and the sound of the weak ones
+USTRUCT()
+struct FPunchLook
+{
+	GENERATED_BODY()
+
+	UPROPERTY()
+	TWeakObjectPtr<UObject> Source;
+	UPROPERTY()
+	TObjectPtr<class UNiagaraSystem> Slash;
+	UPROPERTY()
+	TObjectPtr<class USoundBase> Woosh;
+};
+
 UCLASS(config=Game)
 class AMyCharacter : public ACharacter, public IAbilitySystemInterface, public IAssCombatant, public IGetHit, public IAssProjectileSpawner, public IReportDeath, public IAssAbilitySlots
 {
@@ -157,9 +171,17 @@ public:
 	UFUNCTION(BlueprintCallable, Category = Abilities)
 	void SetTargetEnemy(AActor* NewTarget) override;
 	UPrimitiveComponent* GetTargetDetection() override;
-	// PunchSlash and KickSlash
+	// PunchSlash, or what an effect on it lends the punches, and KickSlash
 	UNiagaraSystem* GetSlashEffect(EAssSlashKind Kind) override;
-	// the punches' sounds are PunchWeakWoosh and PunchStrongWoosh; the kicks play their notify's own
+	/** The punches leave Slash behind them and the weak ones sound like Woosh until Source takes that back; the last to
+	 * lend counts, and either may be none (issue #9). */
+	void LendPunchLook(UObject* Source, UNiagaraSystem* Slash, USoundBase* Woosh);
+	void TakeBackPunchLook(const UObject* Source);
+	UFUNCTION(BlueprintPure, Category = NiagaraSystem)
+	UNiagaraSystem* GetPunchSlash() const;
+	UFUNCTION(BlueprintPure, Category = "Woosh Sound")
+	USoundBase* GetPunchWeakWoosh() const;
+	// the punches' sounds are PunchWeakWoosh (or what an effect lends) and PunchStrongWoosh; the kicks play their notify's own
 	bool GetStrikeSound(EAssSoundKind Kind, USoundBase*& OutSound) override;
 	// GA_Summon's graph: the spawner in this tile's box farthest from the target spawns; none with no target or spawner
 	bool Summon(const struct FAssSummon& Summon) override;
@@ -302,6 +324,8 @@ private:
 	
 	UPROPERTY()
 	TObjectPtr<UAnimMontage> GetHitMontage;
+	UPROPERTY()
+	TArray<FPunchLook> PunchLooks;
 	float ForwardAxis = 0.0f;
 	float RightAxis = 0.0f;
 	bool bLeaping = false;  // on its way to where JumpTo lands

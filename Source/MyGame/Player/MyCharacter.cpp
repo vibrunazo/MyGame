@@ -992,7 +992,30 @@ UPrimitiveComponent* AMyCharacter::GetTargetDetection()
 
 UNiagaraSystem* AMyCharacter::GetSlashEffect(EAssSlashKind Kind)
 {
-	return Kind == EAssSlashKind::Kick ? KickSlash : PunchSlash;
+	return Kind == EAssSlashKind::Kick ? KickSlash : GetPunchSlash();
+}
+
+void AMyCharacter::LendPunchLook(UObject* Source, UNiagaraSystem* Slash, USoundBase* Woosh)
+{
+	TakeBackPunchLook(Source);
+	PunchLooks.Add({ Source, Slash, Woosh });
+}
+
+void AMyCharacter::TakeBackPunchLook(const UObject* Source)
+{
+	PunchLooks.RemoveAll([Source](const FPunchLook& Look) { return !Look.Source.IsValid() || Look.Source == Source; });
+}
+
+UNiagaraSystem* AMyCharacter::GetPunchSlash() const
+{
+	const int32 Last = PunchLooks.FindLastByPredicate([](const FPunchLook& Look) { return Look.Source.IsValid() && Look.Slash; });
+	return Last != INDEX_NONE ? PunchLooks[Last].Slash.Get() : PunchSlash;
+}
+
+USoundBase* AMyCharacter::GetPunchWeakWoosh() const
+{
+	const int32 Last = PunchLooks.FindLastByPredicate([](const FPunchLook& Look) { return Look.Source.IsValid() && Look.Woosh; });
+	return Last != INDEX_NONE ? PunchLooks[Last].Woosh.Get() : PunchWeakWoosh;
 }
 
 bool AMyCharacter::Summon(const FAssSummon& /*Summon*/)
@@ -1027,7 +1050,7 @@ bool AMyCharacter::GetStrikeSound(EAssSoundKind Kind, USoundBase*& OutSound)
 	switch (Kind)
 	{
 	case EAssSoundKind::PunchWeak:
-		OutSound = PunchWeakWoosh;
+		OutSound = GetPunchWeakWoosh();
 		return true;
 	case EAssSoundKind::PunchStrong:
 		OutSound = PunchStrongWoosh;
