@@ -1292,6 +1292,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": "/Game/HumanVocalizations/HumanMaleC/Cues/voice_male_c_death_09_Cue1.voice_male_c_death_09_Cue1",
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -4195,6 +4199,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -11081,6 +11089,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": "/Game/HumanVocalizations/HumanMaleD/Cues/voice_male_d_death_02_Cue.voice_male_d_death_02_Cue",
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -14342,6 +14354,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": "/Game/HumanVocalizations/HumanMaleD/Cues/voice_male_d_death_02_Cue.voice_male_d_death_02_Cue",
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -17563,6 +17579,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -20778,6 +20798,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -23993,6 +24017,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -27208,6 +27236,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -30122,6 +30154,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -33048,6 +33084,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -35974,6 +36014,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
@@ -39201,6 +39245,10 @@
    "customTimeDilation": 1,
    "dataLayerAssets": [],
    "deathSound": null,
+   "deathThrow": {
+    "x": 2130,
+    "y": 5350
+   },
    "deathThrowFades": {
     "x": 100,
     "y": 400
