@@ -287,8 +287,8 @@ class MyGameTools(unreal.ToolsetDefinition):
             on: A touch button by its slot (Punch, SuperKick, Dash, Pause...) or a shown menu's widget by its name
                 (ResumeButton); empty for the point x, y.
             x: The point across the screen, 0 (left) to 1; on a touch button, how far right of its center, in 1080ths of
-                the screen's height.
-            y: The point down the screen, 0 (top) to 1; on a touch button, how far below its center.
+                the screen's height; on a menu's widget, how far right of its center, in widths of it.
+            y: The point down the screen, 0 (top) to 1; on a touch button or a widget, how far below its center.
 
         Returns:
             JSON {"at": [x, y] in the desktop's pixels}.
@@ -302,11 +302,31 @@ class MyGameTools(unreal.ToolsetDefinition):
                 unit = (bottom.y - top.y) / 1080.0
                 point = unreal.Vector2D(point.x + x * unit, point.y + y * unit)
         else:
-            point = pc.get_screen_point_for_test(on, unreal.Vector2D(0.5, 0.5) if on else unreal.Vector2D(x, y))
+            point = pc.get_screen_point_for_test(on, unreal.Vector2D(0.5 + x, 0.5 + y) if on else unreal.Vector2D(x, y))
         if on and not (point.x or point.y):
             raise RuntimeError(f"no {on} on the screen")
         pc.touch_for_test(finger, point, phase)
         return json.dumps({"at": [round(point.x, 1), round(point.y, 1)]})
+
+    @toolset_registry.tool_call
+    @staticmethod
+    def volumes(music: float = -1.0, effects: float = -1.0) -> str:
+        """The options' volumes, 0 to 1, as the game plays them (what the options saved stays). Optionally sets them.
+
+        Args:
+            music: The music's; below 0 it stays.
+            effects: The other sounds'; below 0 it stays.
+
+        Returns:
+            JSON {"music": volume, "effects": volume}.
+        """
+        game = unreal.GameplayStatics.get_game_instance(_pie_world())
+        options = next(o for o in unreal.ObjectIterator(unreal.VolumeOptions) if o.get_outer() == game)
+        kinds = {"music": unreal.Volume.MUSIC, "effects": unreal.Volume.EFFECTS}
+        for name, value in (("music", music), ("effects", effects)):
+            if value >= 0.0:
+                options.set_volume(kinds[name], value)
+        return json.dumps({name: round(options.get_volume(kind), 3) for name, kind in kinds.items()})
 
     @toolset_registry.tool_call
     @staticmethod

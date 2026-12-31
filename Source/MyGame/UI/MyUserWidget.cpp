@@ -91,9 +91,20 @@ void UMyUserWidget::NativeConstruct()
     });
 }
 
+void UMyUserWidget::FocusNextFrame(UWidget* Widget)
+{
+    // a widget only takes focus once it's in the viewport's hierarchy
+    FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(Widget, [this, Widget](float)
+    {
+        if (APlayerController* PC = GetOwningPlayer()) Widget->SetUserFocus(PC);
+        else Widget->SetKeyboardFocus();
+        return false;  // once
+    }));
+}
+
 void UMyUserWidget::FocusFirstButton()
 {
-    // next frame: a widget only takes focus once it's in the viewport's hierarchy
+    // next frame: whether a button is visible is only known once it's in the viewport's hierarchy
     FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this, [this](float)
     {
         UButton* First = nullptr;
@@ -110,6 +121,6 @@ void UMyUserWidget::FocusFirstButton()
             if (APlayerController* PC = GetOwningPlayer()) First->SetUserFocus(PC);
             else First->SetKeyboardFocus();
         }
-        return false;  // once
+        return false;
     }));
 }

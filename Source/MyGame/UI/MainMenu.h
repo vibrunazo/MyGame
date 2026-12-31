@@ -17,11 +17,27 @@ class MYGAME_API UMainMenu : public UMyUserWidget
 protected:
 	virtual void NativeConstruct() override;
 
+	// Shows Options in this menu's place until they close
+	UPROPERTY(BlueprintReadOnly, Category = "Main Menu", meta = (BindWidgetOptional))
+	TObjectPtr<class UButton> OptionsButton;
+	UPROPERTY(EditDefaultsOnly, Category = "Main Menu")
+	TSubclassOf<class UOptionsMenu> Options;
+
 	// The pause menu's: a phone has no pause key to go on with
 	UPROPERTY(BlueprintReadOnly, Category = "Main Menu", meta = (BindWidgetOptional))
 	TObjectPtr<class UButton> ResumeButton;
 
+public:
+	/** Back from the options to this menu; false if they weren't open. */
+	bool CloseOptions();
+
 private:
 	UFUNCTION()
 	void Resume();
+	UFUNCTION()
+	void OpenOptions();
+	void OnOptionsClosed();
+
+	UPROPERTY()
+	TObjectPtr<UOptionsMenu> OptionsRef;
 };

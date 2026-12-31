@@ -68,6 +68,14 @@ public:
 	TSoftObjectPtr<UWorld> RunMap;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = MyGI)
 	TSoftObjectPtr<UWorld> MainMenuMap;
+	// The options' volumes (UVolumeOptions): the music's sound class, every other sound's (the project's default class),
+	// and the mix that holds the volumes (the project's default base mix)
+	UPROPERTY(EditDefaultsOnly, Category = Volume)
+	TObjectPtr<class USoundClass> MusicClass;
+	UPROPERTY(EditDefaultsOnly, Category = Volume)
+	TObjectPtr<class USoundClass> EffectsClass;
+	UPROPERTY(EditDefaultsOnly, Category = Volume)
+	TObjectPtr<class USoundMix> VolumeMix;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = MyGI)
 	uint8 FloorNumber = 0;
 	UPROPERTY(VisibleInstanceOnly, Category = MyGI)

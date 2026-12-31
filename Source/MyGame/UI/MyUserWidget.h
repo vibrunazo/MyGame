@@ -42,6 +42,8 @@ public:
 	void FocusFirstButton();
 
 protected:
+	/** Gives Widget the player's focus on the next frame (see FocusFirstButton). */
+	void FocusNextFrame(UWidget* Widget);
 	// On a touch screen a menu's buttons are tall enough for a thumb
 	virtual void NativeConstruct() override;
 };

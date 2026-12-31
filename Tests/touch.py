@@ -16,6 +16,8 @@
   super         a move learned from a book on Super + Kick gets a button of its own, which starts it, and Kick still kicks
   pause         Pause stops the game and hides the controls; the menu's Resume, touched, goes on and brings them back; a thumb that was on
                 the stick meanwhile doesn't leave him walking
+  options       the pause menu's Options, touched: a thumb on a volume and drawn left lowers it and leaves the other, a thumb's width off
+                the bar counts too, and Back goes back to the pause menu
   gamepad       a gamepad's button hides the controls and brings the action bar back, and a touch the other way round
 """
 import json
@@ -129,9 +131,29 @@ def suite(ctx):
     tool("touch", finger=0, phase="end")
     import time
     time.sleep(1.0)  # the menu's intro plays in real time
-    tool("touch", finger=2, phase="start", on="ResumeButton")
-    time.sleep(0.2)
-    tool("touch", finger=2, phase="end", on="ResumeButton")
+
+    def press(on, **spot):
+        tool("touch", finger=2, phase="start", on=on, **spot)
+        time.sleep(0.2)
+        tool("touch", finger=2, phase="end", on=on, **spot)
+        time.sleep(0.4)
+
+    were = tool("volumes")
+    tool("volumes", music=1.0, effects=1.0)
+    press("OptionsButton")
+    heard = []
+    for slider, off in (("MusicSlider", 0.0), ("EffectsSlider", 0.4)):
+        for phase, x in (("start", 0.45), ("move", 0.2), ("move", 0.0), ("end", 0.0)):
+            tool("touch", finger=2, phase=phase, on=slider, x=x, y=off)
+            time.sleep(0.1)
+        heard.append(tool("volumes"))
+    tool("volumes", **were)  # before Back, which saves them
+    press("BackButton")
+    menu = tool("touch_state")
+    first, then = heard
+    check("options", 0.4 < first["music"] < 0.6 and first["effects"] == 1.0 and then["music"] == first["music"] and 0.4 < then["effects"] < 0.6 and menu["paused"],
+          {"music": first, "effects": then, "menu": menu})
+    press("ResumeButton")
     resumed = wait_until(lambda: not (s := tool("touch_state"))["paused"] and s, timeout=5, what="the game going on")
     wait_game(0.5)
     here = tool("pie_player_state")

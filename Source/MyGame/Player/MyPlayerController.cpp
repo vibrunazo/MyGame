@@ -9,6 +9,7 @@
 #include "MyCharacter.h"
 #include "MyDefaultPawn.h"
 #include "../UI/MyUserWidget.h"
+#include "../UI/MainMenu.h"
 #include "../UI/MyHUDWidget.h"
 #include "../MyGameInstance.h"
 
@@ -272,6 +273,9 @@ void AMyPlayerController::OnPausePressed()
     }
     else
     {
+        // out of the options first
+        UMainMenu* Menu = Cast<UMainMenu>(PauseWidgetRef);
+        if (Menu && Menu->CloseOptions()) return;
         if (PauseWidgetRef) PauseWidgetRef->BPOnEnd();
         // if (PauseWidgetRef) PauseWidgetRef->RemoveFromParent();
         UGameplayStatics::SetGamePaused(GetWorld(), false);
