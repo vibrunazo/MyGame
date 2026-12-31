@@ -818,6 +818,8 @@ void AMyCharacter::OnDie()
 	}
 	Knockdown->Stop();
 	Combat->SetControlEnabled(false);
+	// its attack dies with it: what hasn't hit yet never does (issue #8)
+	if (AbilitySystem) AbilitySystem->CancelAllAbilities();
 	DisableInput(nullptr);
 	if (HealthBarComp) HealthBarComp->SetVisibility(false);
 	AMyPlayerController* MyCont = Cast<AMyPlayerController>(GetController());
