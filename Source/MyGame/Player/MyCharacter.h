@@ -287,9 +287,12 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
 	class USoundBase* DeathSound;
 	// How fast (cm/s) its body already flies when death throws it: up to the first it gets the whole throw, from the
-	// second on none, and less and less in between; it flies on no faster than the second (issue #23)
+	// second on none, and less and less in between (issue #23)
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
-	FVector2D DeathThrowFades = FVector2D(200.0, 700.0);
+	FVector2D DeathThrowFades = FVector2D(100.0, 400.0);
+	// The fastest its body flies on (cm/s): a kick's flight, not the push before it, which nothing slows down as it does the living
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Abilities")
+	float MaxDeathFlight = 700.f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement")
 	FRotator WalkRotationRate = FRotator(0.f, 600.f, 0.f);
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Character Movement")

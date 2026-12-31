@@ -5,12 +5,15 @@
                 an uppercut isn't cut either
   dead_attack   an enemy killed in the middle of his punch, by a burn or at once, no longer hits (MyGame#8)
   thrown_body   death throws a body that lies or stands, not one a kick has already sent flying: killed in the air it goes
-                about as far as one that lives (MyGame#23)
+                about as far and as high as one that lives (MyGame#23), and the throw is the same at 30 and 60 frames a second
   fire_hands    the fire fists' trail and sound go with the effect (MyGame#9), and one of two that go leaves the other's
   duration_bar  an effect's bar is up as long as the effect, on the screen or off it (MyGame#34); one taken away early too
   crowd         every enemy of floor 26 walks (MyGame#32: the crowd had fewer places than the floor had enemies)
 """
 import json
+
+from unreal_agent_tools.testing import PLAY
+
 import mygame
 from mygame import objects, start_run, tool, wait_game, wait_loaded, wait_until
 import knockdown as kd
@@ -77,21 +80,27 @@ def dead_attack(check):
 
 
 def thrown_body(check):
-    def body(inputs, health=1000.0, seconds=2.4):
-        """How far along the floor its pelvis went, at most."""
+    def body(inputs, health=1000.0, seconds=2.0):
+        """[how far along the floor its hips went, how high above where they were], at most"""
         setup(FAR, 0.0)
         e = spawn(kd.PUNCHER[0], FAR[0] + 90.0, FAR[1], 180.0, health=health)
         setup(FAR, 0.0)
         _, w = play(inputs(e), seconds, e)
         tool("destroy_actor", actor_path=e)
-        return round(max(moved(w.rows[0][9], r[9]) for r in w.rows))
+        return [round(max(moved(w.rows[0][9], r[9]) for r in w.rows)), round(max(r[9][2] for r in w.rows) - w.rows[0][9][2])]
     kick, kill = tap("Kick", 0.0), lambda t: (lambda e: [at(t, "kill_character", actor_path=e)])
-    lives = body(lambda e: kick)
-    air = [body(lambda e, t=t: kick + kill(t)(e)) for t in (0.47, 0.5, 0.53, 0.65, 0.65)]  # the kick pushes him until 0.55
-    kicked = [body(lambda e: kick, health=1.0) for _ in range(3)]
-    stands = [body(kill(0.2)) for _ in range(3)]
-    check("thrown_in_the_air", max(air) <= lives * 1.15, dict(lives=lives, killed_in_the_air=air, killed_by_the_kick=kicked))
-    check("thrown_standing", max(stands) >= 90, dict(stands=stands))
+    ue, stands = mygame._ctx.ue, {}
+    for fps in (60, 30):
+        ue.call_tool(PLAY, "PushFixedStep", {"fps": float(fps)})
+        try:
+            lives = body(lambda e: kick)
+            air = [body(lambda e, t=t: kick + kill(t)(e)) for t in ((0.47, 0.5, 0.53) if fps == 60 else ()) + (0.57, 0.65, 0.8)]  # the kick pushes him until 0.55
+            kicked, stands[fps] = body(lambda e: kick, health=1.0), [body(kill(0.2)) for _ in range(4)]
+        finally:
+            ue.call_tool(PLAY, "PopFixedStep", {})
+        check(f"thrown_in_the_air_{fps}", all(far <= lives[0] * 1.15 and up <= lives[1] + 40 for far, up in air), dict(lives=lives, killed_in_the_air=air, killed_by_the_kick=kicked))
+    up = {fps: sum(u for _, u in s) / len(s) for fps, s in stands.items()}
+    check("thrown_standing", all(u >= 100 for u in up.values()) and 0.7 <= up[30] / up[60] <= 1.4, dict(stands=stands, up=up))
 
 
 def fire_hands(check):

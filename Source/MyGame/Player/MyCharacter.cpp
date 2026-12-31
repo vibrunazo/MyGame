@@ -857,13 +857,21 @@ void AMyCharacter::OnDelayedLaunch2()
 {
 	float rx = FMath::RandRange(-100.f, 100.f);
 	float ry = FMath::RandRange(-100.f, 100.f);
-	// a body a kick has already sent flying isn't thrown on top of that, and one killed while the kick still pushed it, which
-	// nothing slows down as it does the living, keeps no more than a kick's flight
-	const FVector Speed = GetMesh()->GetPhysicsLinearVelocity();
+	// how fast the body flies as a whole: right after a hit its parts still go every way
+	FVector Speed = FVector::ZeroVector;
+	float Mass = 0.f;
+	for (const FBodyInstance* Body : GetMesh()->Bodies)
+	{
+		if (!Body) continue;
+		Mass += Body->GetBodyMass();
+		Speed += Body->GetBodyMass() * Body->GetUnrealWorldVelocity();
+	}
+	if (Mass > 0.f) Speed /= Mass;
+	if (Speed.Size() > MaxDeathFlight) GetMesh()->SetAllPhysicsLinearVelocity(Speed.GetClampedToMaxSize(MaxDeathFlight) - Speed, true);
+	// a body a kick has already sent flying isn't thrown on top of that
 	const float Share = FMath::GetMappedRangeValueClamped(DeathThrowFades, FVector2D(1.0, 0.0), Speed.Size());
-	if (Speed.Size() > DeathThrowFades.Y) GetMesh()->SetAllPhysicsLinearVelocity(Speed.GetClampedToMaxSize(DeathThrowFades.Y));
-	GetMesh()->AddImpulse(Share * FVector(8.0f*rx, 8.0f*ry, 2200.0f + 5.f*rx), NAME_None, true);
-	GetMesh()->AddForce(Share * FVector(800.0f*rx, 800.0f*ry, 200000.0f), NAME_None, true);
+	// a change of the hips' speed, not a force, which lasts a frame and throws twice as hard at half the frame rate
+	GetMesh()->AddImpulse(Share * FVector(21.3f*rx, 21.3f*ry, 5530.0f + 5.f*rx), NAME_None, true);
 	// LaunchCharacter(FVector(200.f, 0.f, 5000.f), true, true);
 }
 void AMyCharacter::OnDelayedDeath()
