@@ -200,6 +200,9 @@ MyGame knows, and what `guide` doesn't list a command for yet:
   - What only Android does is in `Config/Android/AndroidEngine.ini`: no fog (the phone's renderer draws it as a bright cyan
     haze over the room) and twice the sky light, which keeps the PC's mood. In a Development build, `adb shell "am broadcast
     -a android.intent.action.RUN -e cmd 'r.Fog 1'"` runs a console command, to try such settings live.
+  - What the game saves (the options' volumes) is in the app's own storage (`bUseExternalFilesDir`, `Config/DefaultEngine.ini`):
+    an update of the APK keeps it, an uninstall doesn't. Without the setting Android refuses the write and nothing says so, so
+    a new thing to save is checked on the emulator: change it, `am force-stop`, start again.
   - No phone at hand: the Android emulator runs the APK. Start it with `-read-only -no-snapshot`, so the virtual phone stays
     as it was, and turn its network off (`svc wifi disable; svc data disable`), or its Play Store fills the disk. It says
     nothing about a real phone's speed.
